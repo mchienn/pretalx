@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="490" viewBox="0 0 840 490">
+<title>C4 integration step 3</title>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="24" y="32" font-family="Segoe UI, sans-serif" font-size="20" font-weight="700">C4 — bước 3; module thật tô xanh, module còn stub tô xám</text>
+<line x1="210.0" y1="288" x2="280.0" y2="396" stroke="#64748b" stroke-width="2"/>
+<line x1="420.0" y1="288" x2="560.0" y2="396" stroke="#64748b" stroke-width="2"/>
+<line x1="630.0" y1="288" x2="280.0" y2="396" stroke="#64748b" stroke-width="2"/>
+<line x1="420.0" y1="128" x2="210.0" y2="236" stroke="#64748b" stroke-width="2"/>
+<line x1="420.0" y1="128" x2="420.0" y2="236" stroke="#64748b" stroke-width="2"/>
+<line x1="420.0" y1="128" x2="630.0" y2="236" stroke="#64748b" stroke-width="2"/>
+<rect x="308.0" y="76" width="224" height="56" rx="10" fill="#bbf7d0" stroke="#475569"/>
+<text x="420.0" y="104" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#14532d">submission.domain.queries.question</text>
+<rect x="98.0" y="236" width="224" height="56" rx="10" fill="#bbf7d0" stroke="#475569"/>
+<text x="210.0" y="264" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#14532d">orga.rules</text>
+<rect x="308.0" y="236" width="224" height="56" rx="10" fill="#bbf7d0" stroke="#475569"/>
+<text x="420.0" y="264" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#14532d">person.domain.queries.profile</text>
+<rect x="518.0" y="236" width="224" height="56" rx="10" fill="#bbf7d0" stroke="#475569"/>
+<text x="630.0" y="264" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#14532d">person.rules</text>
+<rect x="168.0" y="396" width="224" height="56" rx="10" fill="#e2e8f0" stroke="#475569"/>
+<text x="280.0" y="424" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#334155">event.domain.queries.team</text>
+<rect x="448.0" y="396" width="224" height="56" rx="10" fill="#e2e8f0" stroke="#475569"/>
+<text x="560.0" y="424" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#334155">submission.models.submission</text>
+</svg>

@@ -1,0 +1,146 @@
+{
+  "cluster": "C4",
+  "coverage_file": ".wb_cache\\.coverage_C4",
+  "interface_count": 8,
+  "covered_interfaces": 8,
+  "coverage_percent": 100.0,
+  "all_interfaces_covered": true,
+  "interfaces": [
+    {
+      "id": "C4-IF-01",
+      "caller": "orga.rules.can_view_speaker_names",
+      "callee": "event.domain.queries.team.user_reviewer_teams_in_event",
+      "source": "src/pretalx/orga/rules.py",
+      "line": 13,
+      "real_from_step": 4,
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B4-G-KQ-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B4-L-G-TS-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B5-G-KQ-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B5-L-G-TS-01]"
+      ]
+    },
+    {
+      "id": "C4-IF-02",
+      "caller": "person.domain.queries.profile.speaker_by_email",
+      "callee": "submission.models.submission.SpeakerRole.objects.filter",
+      "source": "src/pretalx/person/domain/queries/profile.py",
+      "line": 22,
+      "real_from_step": 5,
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_speaker_email_query_prefers_profile_with_submission[C4-B5-L-G-TS-03]"
+      ]
+    },
+    {
+      "id": "C4-IF-03",
+      "caller": "person.rules.is_reviewer",
+      "callee": "event.domain.queries.team.user_reviewer_teams_in_event",
+      "source": "src/pretalx/person/rules.py",
+      "line": 25,
+      "real_from_step": 4,
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_nonreviewer_questions_remain_hidden_regression[C4-B4-L-G-KQ-02]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_nonreviewer_questions_remain_hidden_regression[C4-B5-L-G-KQ-02]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B4-G-KQ-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B4-L-G-TS-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B5-G-KQ-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B5-L-G-TS-01]"
+      ]
+    },
+    {
+      "id": "C4-IF-04",
+      "caller": "submission.domain.queries.question.questions_for_user",
+      "callee": "person.rules.is_reviewer",
+      "source": "src/pretalx/submission/domain/queries/question.py",
+      "line": 63,
+      "real_from_step": 3,
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_nonreviewer_questions_remain_hidden_regression[C4-B3-L-G-KQ-02]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_nonreviewer_questions_remain_hidden_regression[C4-B4-L-G-KQ-02]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_nonreviewer_questions_remain_hidden_regression[C4-B5-L-G-KQ-02]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B3-G-KQ-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B3-L-G-TS-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B4-G-KQ-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B4-L-G-TS-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B5-G-KQ-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B5-L-G-TS-01]"
+      ]
+    },
+    {
+      "id": "C4-IF-05",
+      "caller": "submission.domain.queries.question.questions_for_user",
+      "callee": "orga.rules.can_view_speaker_names",
+      "source": "src/pretalx/submission/domain/queries/question.py",
+      "line": 65,
+      "real_from_step": 1,
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_nonreviewer_questions_remain_hidden_regression[C4-B1-L-G-KQ-02]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_nonreviewer_questions_remain_hidden_regression[C4-B2-L-G-KQ-02]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_nonreviewer_questions_remain_hidden_regression[C4-B3-L-G-KQ-02]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_nonreviewer_questions_remain_hidden_regression[C4-B4-L-G-KQ-02]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_nonreviewer_questions_remain_hidden_regression[C4-B5-L-G-KQ-02]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B1-G-KQ-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B1-L-G-TS-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B2-G-KQ-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B2-L-G-TS-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B3-G-KQ-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B3-L-G-TS-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B4-G-KQ-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B4-L-G-TS-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B5-G-KQ-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_reviewer_questions_follow_real_rules_regression[C4-B5-L-G-TS-01]"
+      ]
+    },
+    {
+      "id": "C4-IF-06",
+      "caller": "submission.domain.queries.question.question_scope_speakers",
+      "callee": "person.domain.queries.profile.submitters_for_event",
+      "source": "src/pretalx/submission/domain/queries/question.py",
+      "line": 114,
+      "real_from_step": 2,
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_scope_without_submissions_includes_eligible_bare_speakers_regression[C4-B2-L-G-TS-02]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_scope_without_submissions_includes_eligible_bare_speakers_regression[C4-B3-L-G-TS-02]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_scope_without_submissions_includes_eligible_bare_speakers_regression[C4-B4-L-G-TS-02]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_scope_without_submissions_includes_eligible_bare_speakers_regression[C4-B5-L-G-TS-02]"
+      ]
+    },
+    {
+      "id": "C4-IF-07",
+      "caller": "submission.domain.queries.question.question_scope_speakers",
+      "callee": "person.domain.queries.profile.submitters_for_event",
+      "source": "src/pretalx/submission/domain/queries/question.py",
+      "line": 115,
+      "real_from_step": 2,
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_scope_filters_submitters_to_selected_submissions_regression[C4-B2-G-KQ-03]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_scope_filters_submitters_to_selected_submissions_regression[C4-B3-G-KQ-03]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_scope_filters_submitters_to_selected_submissions_regression[C4-B4-G-KQ-03]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_scope_filters_submitters_to_selected_submissions_regression[C4-B5-G-KQ-03]"
+      ]
+    },
+    {
+      "id": "C4-IF-08",
+      "caller": "submission.domain.queries.question.count_missing_answers",
+      "callee": "person.domain.queries.profile.submitters_for_event",
+      "source": "src/pretalx/submission/domain/queries/question.py",
+      "line": 204,
+      "real_from_step": 2,
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_missing_speaker_answers_use_integration_scope_regression[C4-B2-L-G-HU-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_missing_speaker_answers_use_integration_scope_regression[C4-B3-L-G-HU-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_missing_speaker_answers_use_integration_scope_regression[C4-B4-L-G-HU-01]",
+        "Integration_v2/test_C4_submission_domain_queries_question.py::test_C4_missing_speaker_answers_use_integration_scope_regression[C4-B5-L-G-HU-01]"
+      ]
+    }
+  ],
+  "dossier": "integration_v2/C4_submission.domain.queries.question"
+}

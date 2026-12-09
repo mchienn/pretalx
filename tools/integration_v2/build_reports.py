@@ -58,6 +58,7 @@ def build_cluster(cluster: str) -> dict:
     total = len(cases)
     passed = results["Pass"]
     failed = results["Fail"]
+    interface_total = len(interface_report["interfaces"])
     all_pass = (
         len(csv_ids) == len(set(csv_ids))
         and set(csv_ids) == junit_ids
@@ -106,7 +107,7 @@ def build_cluster(cluster: str) -> dict:
         },
         "module_coverage_note": (
             "The aggregate statement/branch report includes unrelated functions; "
-            "acceptance is measured by the six call-site contexts above."
+            f"acceptance is measured by the {interface_total} call-site contexts above."
         ),
         "artifacts": {
             "test_matrix_csv": str((dossier / "bo_test_tich_hop.csv").relative_to(ROOT)),
@@ -202,7 +203,7 @@ def write_process_doc(results: dict[str, dict]) -> None:
         "- Stub chỉ dùng cho module ngoài cụm và tác vụ có side effect; helper thuộc module đã lắp thật được chạy thật.",
         "- Coverage dòng/nhánh của nhiều module không thay thế tiêu chí phủ call-site bằng coverage context.",
         "",
-        "Chi tiết có trong `integration_v2/C1_api.views.access_code/result.json`, `phu_cho_noi.json` và `bao_cao_tong_hop.csv`.",
+        "Mỗi cụm có `result.json`, `phu_cho_noi.json`, bảng ca và minh chứng JUnit/log trong thư mục hồ sơ `integration_v2/Cx_*`; bảng CSV tổng hợp nằm tại `integration_v2/bao_cao_tong_hop.csv`.",
         "",
     ])
     (INTEGRATION / "QUY_TRINH_TICH_HOP.md").write_text("\n".join(rows), encoding="utf-8")

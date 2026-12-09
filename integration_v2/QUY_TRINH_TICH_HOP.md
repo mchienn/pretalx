@@ -7,11 +7,11 @@ Tài liệu này tổng hợp phạm vi đã chạy; trạng thái không đư�
 | Cụm | Trạng thái | Test | Chỗ nối |
 |---|---|---:|---:|
 | C1 | FAIL | 41/43 pass | 6/6 |
+| C4 | PASS | 31/31 pass | 8/8 |
 | C2 | Chưa có kết quả I4–I8 | — | — |
 | C3 | Chưa có kết quả I4–I8 | — | — |
-| C4 | Chưa có kết quả I4–I8 | — | — |
 
-Cụm đã tổng hợp: C1. Cụm còn lại: C2, C3, C4.
+Cụm đã tổng hợp: C1, C4. Cụm còn lại: C2, C3.
 
 ## Quy trình thực hiện
 
@@ -27,7 +27,8 @@ Cụm đã tổng hợp: C1. Cụm còn lại: C2, C3, C4.
 
 - C1: 41/43 ca pass, 2 ca fail; phủ 6/6 call-site.
 - C1 có ca fail; xem cột Phân tích trong CSV và chi tiết JUnit. Trạng thái báo cáo phản ánh kết quả chạy, không sửa mã sản phẩm.
+- C4: 31/31 ca pass, 0 ca fail; phủ 8/8 call-site.
 - Stub chỉ dùng cho module ngoài cụm và tác vụ có side effect; helper thuộc module đã lắp thật được chạy thật.
 - Coverage dòng/nhánh của nhiều module không thay thế tiêu chí phủ call-site bằng coverage context.
 
-Chi tiết có trong `integration_v2/C1_api.views.access_code/result.json`, `phu_cho_noi.json` và `bao_cao_tong_hop.csv`.
+Mỗi cụm có `result.json`, `phu_cho_noi.json`, bảng ca và minh chứng JUnit/log trong thư mục hồ sơ `integration_v2/Cx_*`; bảng CSV tổng hợp nằm tại `integration_v2/bao_cao_tong_hop.csv`.

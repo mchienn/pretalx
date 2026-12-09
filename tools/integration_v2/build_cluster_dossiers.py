@@ -136,7 +136,7 @@ def _render_stub_config(cluster: str, install_order: list[str], tree_calls: list
         "    return INSTALL_ORDER[: step + 1]",
         "",
         "def stubbed_modules(step: int) -> tuple[str, ...]:",
-        '    """C1 modules still stubbed after this zero-based step."""',
+        f'    """{cluster} modules still stubbed after this zero-based step."""',
         "    real = set(real_modules(step))",
         "    return tuple(module for module in CLUSTER_MODULES if module not in real)",
         "",

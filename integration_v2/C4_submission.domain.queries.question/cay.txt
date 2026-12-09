@@ -1,0 +1,32 @@
+C4 — submission.domain.queries.question
+
+Tầng 0
+└── submission.domain.queries.question
+Tầng 1
+└── orga.rules
+├── person.domain.queries.profile
+├── person.rules
+Tầng 2
+└── event.domain.queries.team
+├── submission.models.submission
+
+6 cạnh cây / 8 lời gọi trong hàm:
+1. orga.rules.can_view_speaker_names
+   -> event.domain.queries.team.user_reviewer_teams_in_event (L13)
+2. person.domain.queries.profile.speaker_by_email
+   -> submission.models.submission.SpeakerRole.objects.filter (L22)
+3. person.rules.is_reviewer
+   -> event.domain.queries.team.user_reviewer_teams_in_event (L25)
+4. submission.domain.queries.question.questions_for_user
+   -> person.rules.is_reviewer (L63)
+5. submission.domain.queries.question.questions_for_user
+   -> orga.rules.can_view_speaker_names (L65)
+6. submission.domain.queries.question.question_scope_speakers
+   -> person.domain.queries.profile.submitters_for_event (L114)
+7. submission.domain.queries.question.question_scope_speakers
+   -> person.domain.queries.profile.submitters_for_event (L115)
+8. submission.domain.queries.question.count_missing_answers
+   -> person.domain.queries.profile.submitters_for_event (L204)
+
+Cạnh ngược (không tạo thêm bước lắp):
+- submission.models.submission -> submission.domain.queries.question
