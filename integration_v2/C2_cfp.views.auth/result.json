@@ -1,0 +1,138 @@
+{
+  "cluster_id": "C2",
+  "status": "FAIL",
+  "root_module": "cfp.views.auth",
+  "module_count": 8,
+  "tree_interface_count": 11,
+  "unit_evidence": {
+    "required_units": 14,
+    "proven_units": 14,
+    "complete": true
+  },
+  "integration_tests": {
+    "csv_case_count": 87,
+    "junit_case_count": 87,
+    "passed": 86,
+    "failed": 1,
+    "skipped": 0,
+    "groups": {
+      "G-HU": 32,
+      "G-KQ": 32,
+      "G-TS": 23,
+      "L": 47
+    },
+    "cases_by_step": {
+      "0": 4,
+      "1": 6,
+      "2": 11,
+      "3": 11,
+      "4": 11,
+      "5": 12,
+      "6": 15,
+      "7": 17
+    }
+  },
+  "interface_coverage": {
+    "covered": 11,
+    "total": 11,
+    "percent": 100.0,
+    "all_covered": true,
+    "interfaces": [
+      {
+        "id": "C2-IF-01",
+        "caller": "cfp.views.auth.VerifyView.get_success_url",
+        "callee": "common.views.redirect.build_login_redirect_url",
+        "line": 51,
+        "covered": true,
+        "contexts": 7
+      },
+      {
+        "id": "C2-IF-02",
+        "caller": "cfp.views.auth.RecoverView.form_valid",
+        "callee": "person.domain.user.change_password_after_reset",
+        "line": 127,
+        "covered": true,
+        "contexts": 12
+      },
+      {
+        "id": "C2-IF-03",
+        "caller": "common.views.redirect.get_login_redirect",
+        "callee": "common.views.helpers.is_htmx",
+        "line": 99,
+        "covered": true,
+        "contexts": 9
+      },
+      {
+        "id": "C2-IF-04",
+        "caller": "common.views.redirect.get_login_redirect",
+        "callee": "common.views.helpers.get_htmx_current_url",
+        "line": 100,
+        "covered": true,
+        "contexts": 9
+      },
+      {
+        "id": "C2-IF-05",
+        "caller": "common.views.redirect.get_login_redirect",
+        "callee": "common.views.helpers.htmx_redirect",
+        "line": 112,
+        "covered": true,
+        "contexts": 6
+      },
+      {
+        "id": "C2-IF-06",
+        "caller": "person.domain.user.deactivate_user",
+        "callee": "person.signals.delete_user.send",
+        "line": 101,
+        "covered": true,
+        "contexts": 2
+      },
+      {
+        "id": "C2-IF-07",
+        "caller": "person.domain.user.shred_user",
+        "callee": "common.exceptions.UserDeletionError",
+        "line": 119,
+        "covered": true,
+        "contexts": 4
+      },
+      {
+        "id": "C2-IF-08",
+        "caller": "person.domain.user.shred_user",
+        "callee": "common.domain.queries.log.actions_by",
+        "line": 123,
+        "covered": true,
+        "contexts": 6
+      },
+      {
+        "id": "C2-IF-09",
+        "caller": "person.domain.user.shred_user",
+        "callee": "person.signals.delete_user.send",
+        "line": 130,
+        "covered": true,
+        "contexts": 2
+      },
+      {
+        "id": "C2-IF-10",
+        "caller": "person.domain.user.reset_password",
+        "callee": "mail.domain.send.send_system_mail",
+        "line": 161,
+        "covered": true,
+        "contexts": 6
+      },
+      {
+        "id": "C2-IF-11",
+        "caller": "person.domain.user.change_password",
+        "callee": "mail.domain.send.send_system_mail",
+        "line": 186,
+        "covered": true,
+        "contexts": 6
+      }
+    ]
+  },
+  "module_coverage_note": "The aggregate statement/branch report includes unrelated functions; acceptance is measured by the 11 call-site contexts above.",
+  "artifacts": {
+    "test_matrix_csv": "integration_v2\\C2_cfp.views.auth\\bo_test_tich_hop.csv",
+    "junit": "integration_v2\\C2_cfp.views.auth\\minh_chung\\junit.xml",
+    "pytest_log": "integration_v2\\C2_cfp.views.auth\\minh_chung\\pytest.log",
+    "interface_coverage": "integration_v2\\C2_cfp.views.auth\\phu_cho_noi.json"
+  }
+}

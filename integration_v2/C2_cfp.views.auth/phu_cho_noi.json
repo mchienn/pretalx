@@ -1,0 +1,201 @@
+{
+  "cluster": "C2",
+  "coverage_file": ".wb_cache\\.coverage_C2",
+  "interface_count": 11,
+  "covered_interfaces": 11,
+  "coverage_percent": 100.0,
+  "all_interfaces_covered": true,
+  "interfaces": [
+    {
+      "id": "C2-IF-01",
+      "caller": "cfp.views.auth.VerifyView.get_success_url",
+      "callee": "common.views.redirect.build_login_redirect_url",
+      "source": "src/pretalx/cfp/views/auth.py",
+      "line": 51,
+      "real_from_step": 1,
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_verify_view_different_user_redirects_to_login[C2-B1-L-01]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_verify_view_different_user_redirects_to_login[C2-B2-L-01]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_verify_view_different_user_redirects_to_login[C2-B3-L-01]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_verify_view_different_user_redirects_to_login[C2-B4-L-01]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_verify_view_different_user_redirects_to_login[C2-B5-L-01]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_verify_view_different_user_redirects_to_login[C2-B6-L-01]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_verify_view_different_user_redirects_to_login[C2-B7-L-01]"
+      ]
+    },
+    {
+      "id": "C2-IF-02",
+      "caller": "cfp.views.auth.RecoverView.form_valid",
+      "callee": "person.domain.user.change_password_after_reset",
+      "source": "src/pretalx/cfp/views/auth.py",
+      "line": 127,
+      "real_from_step": 2,
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_recover_view_expired_token_calls_token_invalid[C2-B2-G-KQ-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_recover_view_expired_token_calls_token_invalid[C2-B3-G-KQ-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_recover_view_expired_token_calls_token_invalid[C2-B4-G-KQ-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_recover_view_expired_token_calls_token_invalid[C2-B5-G-KQ-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_recover_view_expired_token_calls_token_invalid[C2-B6-G-KQ-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_recover_view_expired_token_calls_token_invalid[C2-B7-G-KQ-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_recover_view_valid_token_resets_password[C2-B2-L-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_recover_view_valid_token_resets_password[C2-B3-L-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_recover_view_valid_token_resets_password[C2-B4-L-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_recover_view_valid_token_resets_password[C2-B5-L-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_recover_view_valid_token_resets_password[C2-B6-L-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_recover_view_valid_token_resets_password[C2-B7-L-02]"
+      ]
+    },
+    {
+      "id": "C2-IF-03",
+      "caller": "common.views.redirect.get_login_redirect",
+      "callee": "common.views.helpers.is_htmx",
+      "source": "src/pretalx/common/views/redirect.py",
+      "line": 99,
+      "real_from_step": 5,
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_htmx_external_host_falls_back[C2-B5-G-KQ-03]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_htmx_external_host_falls_back[C2-B6-G-KQ-03]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_htmx_external_host_falls_back[C2-B7-G-KQ-03]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_htmx_valid_current_url[C2-B5-G-TS-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_htmx_valid_current_url[C2-B6-G-TS-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_htmx_valid_current_url[C2-B7-G-TS-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_non_htmx_returns_302[C2-B5-G-TS-01]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_non_htmx_returns_302[C2-B6-G-TS-01]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_non_htmx_returns_302[C2-B7-G-TS-01]"
+      ]
+    },
+    {
+      "id": "C2-IF-04",
+      "caller": "common.views.redirect.get_login_redirect",
+      "callee": "common.views.helpers.get_htmx_current_url",
+      "source": "src/pretalx/common/views/redirect.py",
+      "line": 100,
+      "real_from_step": 5,
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_htmx_external_host_falls_back[C2-B5-G-KQ-03]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_htmx_external_host_falls_back[C2-B6-G-KQ-03]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_htmx_external_host_falls_back[C2-B7-G-KQ-03]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_htmx_valid_current_url[C2-B5-G-TS-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_htmx_valid_current_url[C2-B6-G-TS-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_htmx_valid_current_url[C2-B7-G-TS-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_non_htmx_returns_302[C2-B5-G-TS-01]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_non_htmx_returns_302[C2-B6-G-TS-01]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_non_htmx_returns_302[C2-B7-G-TS-01]"
+      ]
+    },
+    {
+      "id": "C2-IF-05",
+      "caller": "common.views.redirect.get_login_redirect",
+      "callee": "common.views.helpers.htmx_redirect",
+      "source": "src/pretalx/common/views/redirect.py",
+      "line": 112,
+      "real_from_step": 5,
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_htmx_external_host_falls_back[C2-B5-G-KQ-03]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_htmx_external_host_falls_back[C2-B6-G-KQ-03]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_htmx_external_host_falls_back[C2-B7-G-KQ-03]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_htmx_valid_current_url[C2-B5-G-TS-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_htmx_valid_current_url[C2-B6-G-TS-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_get_login_redirect_htmx_valid_current_url[C2-B7-G-TS-02]"
+      ]
+    },
+    {
+      "id": "C2-IF-06",
+      "caller": "person.domain.user.deactivate_user",
+      "callee": "person.signals.delete_user.send",
+      "source": "src/pretalx/person/domain/user.py",
+      "line": 101,
+      "real_from_step": 7,
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_deactivate_user_anonymises_and_emits_signal[C2-B7-G-HU-04]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_deactivate_user_signal_db_delete_flag_contract[C2-B7-G-TS-03]"
+      ]
+    },
+    {
+      "id": "C2-IF-07",
+      "caller": "person.domain.user.shred_user",
+      "callee": "common.exceptions.UserDeletionError",
+      "source": "src/pretalx/person/domain/user.py",
+      "line": 119,
+      "real_from_step": 4,
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_shred_user_blocked_by_submission_raises_user_deletion_error[C2-B4-G-KQ-04]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_shred_user_blocked_by_submission_raises_user_deletion_error[C2-B5-G-KQ-04]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_shred_user_blocked_by_submission_raises_user_deletion_error[C2-B6-G-KQ-04]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_shred_user_blocked_by_submission_raises_user_deletion_error[C2-B7-G-KQ-04]"
+      ]
+    },
+    {
+      "id": "C2-IF-08",
+      "caller": "person.domain.user.shred_user",
+      "callee": "common.domain.queries.log.actions_by",
+      "source": "src/pretalx/person/domain/user.py",
+      "line": 123,
+      "real_from_step": 3,
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_shred_user_clears_actions_sends_signal_and_deletes[C2-B3-G-HU-01]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_shred_user_clears_actions_sends_signal_and_deletes[C2-B4-G-HU-01]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_shred_user_clears_actions_sends_signal_and_deletes[C2-B5-G-HU-01]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_shred_user_clears_actions_sends_signal_and_deletes[C2-B6-G-HU-01]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_shred_user_clears_actions_sends_signal_and_deletes[C2-B7-G-HU-01]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_shred_user_signal_receiver_error_rolls_back[C2-B7-G-KQ-05]"
+      ]
+    },
+    {
+      "id": "C2-IF-09",
+      "caller": "person.domain.user.shred_user",
+      "callee": "person.signals.delete_user.send",
+      "source": "src/pretalx/person/domain/user.py",
+      "line": 130,
+      "real_from_step": 7,
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_shred_user_clears_actions_sends_signal_and_deletes[C2-B7-G-HU-01]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_shred_user_signal_receiver_error_rolls_back[C2-B7-G-KQ-05]"
+      ]
+    },
+    {
+      "id": "C2-IF-10",
+      "caller": "person.domain.user.reset_password",
+      "callee": "mail.domain.send.send_system_mail",
+      "source": "src/pretalx/person/domain/user.py",
+      "line": 161,
+      "real_from_step": 6,
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_reset_password_empty_email_raises_value_error_and_rolls_back[C2-B6-G-KQ-07]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_reset_password_empty_email_raises_value_error_and_rolls_back[C2-B7-G-KQ-07]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_reset_password_mints_token_sends_mail_and_logs[C2-B6-G-HU-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_reset_password_mints_token_sends_mail_and_logs[C2-B7-G-HU-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_reset_password_swallows_broker_oserror[C2-B6-G-KQ-06]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_reset_password_swallows_broker_oserror[C2-B7-G-KQ-06]"
+      ]
+    },
+    {
+      "id": "C2-IF-11",
+      "caller": "person.domain.user.change_password",
+      "callee": "mail.domain.send.send_system_mail",
+      "source": "src/pretalx/person/domain/user.py",
+      "line": 186,
+      "real_from_step": 6,
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_change_password_swallows_broker_oserror[C2-B6-G-KQ-08]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_change_password_swallows_broker_oserror[C2-B7-G-KQ-08]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_change_password_updates_clears_token_sends_mail_and_logs[C2-B6-G-HU-03]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_change_password_updates_clears_token_sends_mail_and_logs[C2-B7-G-HU-03]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_recover_view_valid_token_resets_password[C2-B6-L-02]",
+        "Integration_v2/test_C2_cfp_views_auth.py::test_c2_recover_view_valid_token_resets_password[C2-B7-L-02]"
+      ]
+    }
+  ],
+  "dossier": "integration_v2/C2_cfp.views.auth"
+}

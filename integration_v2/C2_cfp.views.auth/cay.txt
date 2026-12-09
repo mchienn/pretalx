@@ -1,0 +1,37 @@
+C2 — cfp.views.auth
+
+Tầng 0
+└── cfp.views.auth
+Tầng 1
+└── common.views.redirect
+├── person.domain.user
+Tầng 2
+└── common.domain.queries.log
+├── common.exceptions
+├── common.views.helpers
+├── mail.domain.send
+├── person.signals
+
+7 cạnh cây / 11 lời gọi trong hàm:
+1. cfp.views.auth.VerifyView.get_success_url
+   -> common.views.redirect.build_login_redirect_url (L51)
+2. cfp.views.auth.RecoverView.form_valid
+   -> person.domain.user.change_password_after_reset (L127)
+3. common.views.redirect.get_login_redirect
+   -> common.views.helpers.is_htmx (L99)
+4. common.views.redirect.get_login_redirect
+   -> common.views.helpers.get_htmx_current_url (L100)
+5. common.views.redirect.get_login_redirect
+   -> common.views.helpers.htmx_redirect (L112)
+6. person.domain.user.deactivate_user
+   -> person.signals.delete_user.send (L101)
+7. person.domain.user.shred_user
+   -> common.exceptions.UserDeletionError (L119)
+8. person.domain.user.shred_user
+   -> common.domain.queries.log.actions_by (L123)
+9. person.domain.user.shred_user
+   -> person.signals.delete_user.send (L130)
+10. person.domain.user.reset_password
+   -> mail.domain.send.send_system_mail (L161)
+11. person.domain.user.change_password
+   -> mail.domain.send.send_system_mail (L186)
