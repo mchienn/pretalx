@@ -1,0 +1,36 @@
+# Cấu hình coverage dùng riêng cho các đơn vị bị cấu hình gốc của pretalx loại cả hàm
+# (dòng `def` có chú thích `noqa`, vd IU-021 create_connection).
+# Giống hệt [tool.coverage] trong pyproject.toml, chỉ bỏ hai quy tắc loại "NOQA"/"noqa".
+
+[tool.coverage.run]
+branch = true
+omit = [
+  "*/__init__.py",
+  "*/__main__.py",
+  "*/_build.py",
+  "*/celery_app.py",
+  "*/legacy.py",
+  "*/legacy-tests/*",
+  "*/local/*",
+  "*/manage.py",
+  "*/management/commands/devserver.py",
+  "*/management/commands/makemessages.py",
+  "*/management/commands/rebuild.py",
+  "*/migrations/*",
+  "*/screenshots/*",
+  "*/settings*",
+  "*/shims.py",
+  "*/test_settings*",
+  "*/urls.py",
+  "*/wsgi.py",
+  "*/tests/services/test_documentation.py",
+]
+relative_files = true
+
+[tool.coverage.report]
+exclude_also = [
+  "def __repr__",
+  "def __str__",
+  "if settings.DEBUG",
+  "NotImplementedError",
+]

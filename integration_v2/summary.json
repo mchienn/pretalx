@@ -289,7 +289,7 @@
     "rules": {
       "tree_edges_require_interface_call": true,
       "import_edges_total": 1753,
-      "import_edges_with_calls": 1008,
+      "import_edges_with_calls": 894,
       "medium_complexity": "module_count va interface_call_count deu nam trong [Q1, Q3] cua toan bo ung vien",
       "medium_bounds": {
         "module_count": {
@@ -298,12 +298,12 @@
           "q3": 9.0
         },
         "interface_call_count": {
-          "q1": 5.0,
+          "q1": 4.0,
           "median": 7.0,
-          "q3": 15.0
+          "q3": 14.25
         }
       },
-      "medium_candidate_count": 51,
+      "medium_candidate_count": 43,
       "max_depth_levels": 3,
       "require_all_3_levels": true,
       "max_modules_per_cluster": 12,
@@ -314,71 +314,14 @@
       "max_pairwise_module_overlap": 2
     },
     "candidate_count_check": {
-      "expected": 108,
-      "measured": 108,
+      "expected": 106,
+      "measured": 106,
       "match": true
     },
     "selected_clusters": [
       {
         "cluster_id": "C1",
-        "rank": 17,
-        "root_module": "cfp.forms",
-        "root_pkg": "cfp",
-        "module_count": 6,
-        "unit_v2_module_count": 6,
-        "level_counts": {
-          "level0": 1,
-          "level1": 2,
-          "level2": 3
-        },
-        "levels": {
-          "level0": [
-            "cfp.forms"
-          ],
-          "level1": [
-            "common.templatetags.rich_text",
-            "submission.models.cfp"
-          ],
-          "level2": [
-            "common.models.fields",
-            "common.views.redirect",
-            "submission.domain.cfp"
-          ]
-        },
-        "tree_edges": [
-          {
-            "source": "cfp.forms",
-            "target": "common.templatetags.rich_text",
-            "interface_call_count": 1
-          },
-          {
-            "source": "cfp.forms",
-            "target": "submission.models.cfp",
-            "interface_call_count": 1
-          },
-          {
-            "source": "common.templatetags.rich_text",
-            "target": "common.views.redirect",
-            "interface_call_count": 1
-          },
-          {
-            "source": "submission.models.cfp",
-            "target": "common.models.fields",
-            "interface_call_count": 2
-          },
-          {
-            "source": "submission.models.cfp",
-            "target": "submission.domain.cfp",
-            "interface_call_count": 1
-          }
-        ],
-        "back_or_same_level_edges": [],
-        "tree_interface_call_count": 6,
-        "back_edge_interface_call_count": 0
-      },
-      {
-        "cluster_id": "C2",
-        "rank": 18,
+        "rank": 15,
         "root_module": "api.views.access_code",
         "root_pkg": "api",
         "module_count": 7,
@@ -461,93 +404,77 @@
         "back_edge_interface_call_count": 7
       },
       {
-        "cluster_id": "C3",
-        "rank": 21,
-        "root_module": "person.interfaces.filters",
-        "root_pkg": "person",
+        "cluster_id": "C2",
+        "rank": 17,
+        "root_module": "cfp.views.auth",
+        "root_pkg": "cfp",
         "module_count": 8,
         "unit_v2_module_count": 6,
         "level_counts": {
           "level0": 1,
-          "level1": 3,
-          "level2": 4
+          "level1": 2,
+          "level2": 5
         },
         "levels": {
           "level0": [
-            "person.interfaces.filters"
+            "cfp.views.auth"
           ],
           "level1": [
-            "common.tables.filters",
-            "person.domain.queries.profile",
-            "submission.interfaces.filters"
+            "common.views.redirect",
+            "person.domain.user"
           ],
           "level2": [
-            "common.forms.fields",
-            "submission.domain.queries.question",
-            "submission.models.resource",
-            "submission.models.submission"
+            "common.domain.queries.log",
+            "common.exceptions",
+            "common.views.helpers",
+            "mail.domain.send",
+            "person.signals"
           ]
         },
         "tree_edges": [
           {
-            "source": "common.tables.filters",
-            "target": "common.forms.fields",
+            "source": "cfp.views.auth",
+            "target": "common.views.redirect",
             "interface_call_count": 1
           },
           {
-            "source": "person.domain.queries.profile",
-            "target": "submission.models.submission",
+            "source": "cfp.views.auth",
+            "target": "person.domain.user",
             "interface_call_count": 1
           },
           {
-            "source": "person.interfaces.filters",
-            "target": "common.tables.filters",
-            "interface_call_count": 8
-          },
-          {
-            "source": "person.interfaces.filters",
-            "target": "person.domain.queries.profile",
-            "interface_call_count": 1
-          },
-          {
-            "source": "person.interfaces.filters",
-            "target": "submission.interfaces.filters",
-            "interface_call_count": 1
-          },
-          {
-            "source": "submission.interfaces.filters",
-            "target": "submission.domain.queries.question",
-            "interface_call_count": 2
-          },
-          {
-            "source": "submission.interfaces.filters",
-            "target": "submission.models.resource",
-            "interface_call_count": 1
-          }
-        ],
-        "back_or_same_level_edges": [
-          {
-            "source": "submission.domain.queries.question",
-            "target": "person.domain.queries.profile",
+            "source": "common.views.redirect",
+            "target": "common.views.helpers",
             "interface_call_count": 3
           },
           {
-            "source": "submission.interfaces.filters",
-            "target": "common.tables.filters",
-            "interface_call_count": 25
+            "source": "person.domain.user",
+            "target": "common.domain.queries.log",
+            "interface_call_count": 1
           },
           {
-            "source": "submission.models.submission",
-            "target": "submission.domain.queries.question",
+            "source": "person.domain.user",
+            "target": "common.exceptions",
             "interface_call_count": 1
+          },
+          {
+            "source": "person.domain.user",
+            "target": "mail.domain.send",
+            "interface_call_count": 2
+          },
+          {
+            "source": "person.domain.user",
+            "target": "person.signals",
+            "interface_call_count": 2
           }
         ],
-        "tree_interface_call_count": 15,
-        "back_edge_interface_call_count": 29
+        "back_or_same_level_edges": [],
+        "tree_interface_call_count": 11,
+        "back_edge_interface_call_count": 0
       },
       {
-        "cluster_id": "C4",
-        "rank": 22,
+        "cluster_id": "C3",
+        "rank": 20,
         "root_module": "mail.domain.smtp",
         "root_pkg": "mail",
         "module_count": 9,
@@ -630,32 +557,98 @@
         ],
         "tree_interface_call_count": 14,
         "back_edge_interface_call_count": 2
+      },
+      {
+        "cluster_id": "C4",
+        "rank": 30,
+        "root_module": "submission.domain.queries.question",
+        "root_pkg": "submission",
+        "module_count": 6,
+        "unit_v2_module_count": 5,
+        "level_counts": {
+          "level0": 1,
+          "level1": 3,
+          "level2": 2
+        },
+        "levels": {
+          "level0": [
+            "submission.domain.queries.question"
+          ],
+          "level1": [
+            "orga.rules",
+            "person.domain.queries.profile",
+            "person.rules"
+          ],
+          "level2": [
+            "event.domain.queries.team",
+            "submission.models.submission"
+          ]
+        },
+        "tree_edges": [
+          {
+            "source": "orga.rules",
+            "target": "event.domain.queries.team",
+            "interface_call_count": 1
+          },
+          {
+            "source": "person.domain.queries.profile",
+            "target": "submission.models.submission",
+            "interface_call_count": 1
+          },
+          {
+            "source": "person.rules",
+            "target": "event.domain.queries.team",
+            "interface_call_count": 1
+          },
+          {
+            "source": "submission.domain.queries.question",
+            "target": "orga.rules",
+            "interface_call_count": 1
+          },
+          {
+            "source": "submission.domain.queries.question",
+            "target": "person.domain.queries.profile",
+            "interface_call_count": 3
+          },
+          {
+            "source": "submission.domain.queries.question",
+            "target": "person.rules",
+            "interface_call_count": 1
+          }
+        ],
+        "back_or_same_level_edges": [
+          {
+            "source": "submission.models.submission",
+            "target": "submission.domain.queries.question",
+            "interface_call_count": 1
+          }
+        ],
+        "tree_interface_call_count": 8,
+        "back_edge_interface_call_count": 1
       }
     ],
     "pairwise_overlaps": [
       {
         "cluster_a": "C1",
         "cluster_b": "C2",
-        "overlap_count": 0,
-        "shared_modules": []
+        "overlap_count": 2,
+        "shared_modules": [
+          "common.exceptions",
+          "mail.domain.send"
+        ]
       },
       {
         "cluster_a": "C1",
         "cluster_b": "C3",
-        "overlap_count": 0,
-        "shared_modules": []
+        "overlap_count": 2,
+        "shared_modules": [
+          "common.exceptions",
+          "mail.domain.render"
+        ]
       },
       {
         "cluster_a": "C1",
         "cluster_b": "C4",
-        "overlap_count": 1,
-        "shared_modules": [
-          "common.templatetags.rich_text"
-        ]
-      },
-      {
-        "cluster_a": "C2",
-        "cluster_b": "C3",
         "overlap_count": 1,
         "shared_modules": [
           "person.domain.queries.profile"
@@ -663,12 +656,17 @@
       },
       {
         "cluster_a": "C2",
-        "cluster_b": "C4",
-        "overlap_count": 2,
+        "cluster_b": "C3",
+        "overlap_count": 1,
         "shared_modules": [
-          "common.exceptions",
-          "mail.domain.render"
+          "common.exceptions"
         ]
+      },
+      {
+        "cluster_a": "C2",
+        "cluster_b": "C4",
+        "overlap_count": 0,
+        "shared_modules": []
       },
       {
         "cluster_a": "C3",
@@ -679,12 +677,28 @@
     ],
     "skipped_top_candidates": [
       {
-        "rank": 19,
-        "root_module": "cfp.views.auth",
-        "root_pkg": "cfp",
+        "rank": 16,
+        "root_module": "api.views.team",
+        "root_pkg": "api",
         "module_count": 8,
         "unit_v2_module_count": 6,
-        "skip_reason": "Trùng package cấp 2 'cfp' với C1"
+        "skip_reason": "Trùng package cấp 2 'api' với C1"
+      },
+      {
+        "rank": 21,
+        "root_module": "submission.models.type",
+        "root_pkg": "submission",
+        "module_count": 9,
+        "unit_v2_module_count": 6,
+        "skip_reason": "Dùng chung > 2 module với C1 (6 module chung: common.exceptions, mail.domain.queue, mail.domain.render, mail.domain.send, person.domain.queries.profile, submission.domain.access_code)"
+      },
+      {
+        "rank": 29,
+        "root_module": "cfp.forms",
+        "root_pkg": "cfp",
+        "module_count": 5,
+        "unit_v2_module_count": 5,
+        "skip_reason": "Trùng package cấp 2 'cfp' với C2"
       }
     ]
   }

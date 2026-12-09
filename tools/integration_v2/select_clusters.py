@@ -15,13 +15,14 @@ Rules (see integration_v2/KE_HOACH_KIEM_THU_TICH_HOP.md, mục 4):
 from __future__ import annotations
 
 import argparse
+import ast
 import csv
 import json
 import statistics
 from collections import defaultdict
 from pathlib import Path
 
-EXPECTED_CANDIDATE_COUNT = 108
+EXPECTED_CANDIDATE_COUNT = 106
 MAX_CLUSTER_MODULES = 12
 TARGET_CLUSTER_COUNT = 4
 MAX_PAIRWISE_OVERLAP = 2
@@ -49,15 +50,45 @@ def load_edges(edges_csv: Path) -> list[tuple[str, str]]:
     return edges
 
 
-def load_call_counts(calls_csv: Path) -> dict[tuple[str, str], int]:
+def function_qualnames(file_path: Path) -> set[str]:
+    """Qualified names of every function/method defined in a source file."""
+    tree = ast.parse(file_path.read_text(encoding="utf-8"))
+    names: set[str] = set()
+
+    def walk(node: ast.AST, prefix: str) -> None:
+        for child in ast.iter_child_nodes(node):
+            if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                qn = f"{prefix}{child.name}"
+                names.add(qn)
+                walk(child, qn + ".")
+            elif isinstance(child, ast.ClassDef):
+                walk(child, f"{prefix}{child.name}.")
+
+    walk(tree, "")
+    return names
+
+
+def load_call_counts(
+    calls_csv: Path, modules_csv: Path
+) -> dict[tuple[str, str], int]:
+    """Count calls per import edge, keeping only calls made inside a function.
+
+    Module-level calls (decorators such as @app.task) and class-body calls
+    (Django field declarations such as DateTimeField(...)) are declarations,
+    not function-to-function interfaces, so they do not count.
+    """
+    with modules_csv.open(encoding="utf-8", newline="") as f:
+        paths = {r["module"]: Path(r["file_path"]) for r in csv.DictReader(f)}
+    func_cache: dict[str, set[str]] = {}
     counts: dict[tuple[str, str], int] = defaultdict(int)
     with calls_csv.open(encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
-            # Module-level calls (decorators such as @app.task, registrations)
-            # are not function-to-function interfaces, so they do not count.
-            if row["caller_qualname"] == "<module>":
+            src = row["source_module"]
+            if src not in func_cache:
+                func_cache[src] = function_qualnames(paths[src])
+            if row["caller_qualname"] not in func_cache[src]:
                 continue
-            counts[(row["source_module"], row["target_module"])] += 1
+            counts[(src, row["target_module"])] += 1
     return counts
 
 
@@ -242,7 +273,9 @@ def main() -> None:
     graph_dir = args.out_dir / "do_thi"
     modules = load_modules(graph_dir / "modules.csv")
     edges = load_edges(graph_dir / "canh_import.csv")
-    call_counts = load_call_counts(graph_dir / "loi_goi_cho_noi.csv")
+    call_counts = load_call_counts(
+        graph_dir / "loi_goi_cho_noi.csv", graph_dir / "modules.csv"
+    )
 
     call_edges = [e for e in edges if call_counts.get(e, 0) > 0]
     candidates = build_candidate_trees(modules, call_edges)
