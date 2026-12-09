@@ -614,6 +614,13 @@ def write_interactive_html(
     edges = data["edges"]
     summary = data["summary"]
     clusters = summary["cluster_selection"]["selected_clusters"]
+    # Cluster buttons are generated from summary.json so they always match the selection.
+    cluster_buttons = "\n".join(
+        '          <button data-cluster="{cid}">{cid} · {root}</button>'.format(
+            cid=c["cluster_id"], root=html.escape(c["root_module"])
+        )
+        for c in clusters
+    )
 
     nodes_payload = [
         {
@@ -713,10 +720,7 @@ def write_interactive_html(
         <div class="section-title">Tô sáng cụm tích hợp</div>
         <div class="btn-grid" id="clusterBtns">
           <button data-cluster="">Toàn bộ đồ thị</button>
-          <button data-cluster="C1">C1 · common.models.log</button>
-          <button data-cluster="C2">C2 · cfp.views.wizard</button>
-          <button data-cluster="C3">C3 · access_code form</button>
-          <button data-cluster="C4">C4 · schedule.models.room</button>
+{cluster_buttons}
         </div>
       </div>
 

@@ -1,15 +1,27 @@
 #!/usr/bin/env python3
-"""Select 4 representative 3-level integration clusters from the project dependency graph."""
+"""Select 4 representative 3-level integration clusters from the project dependency graph.
+
+Rules (see integration_v2/KE_HOACH_KIEM_THU_TICH_HOP.md, mục 4):
+  1. Trees are built only over import edges that carry >= 1 real call made
+     from inside a function (loi_goi_cho_noi.csv, caller != <module>);
+     import-only edges and module-level decorator calls have no interface to test.
+  2. 3 levels, <= 12 modules, base modules excluded.
+  3. "Medium" complexity: module_count and interface-call count both inside
+     the inter-quartile range [Q1, Q3] of all candidates.
+  4. Rank by (-unit_v2_module_count, module_count, root_module); pick 4 with
+     distinct root packages and pairwise overlap <= 2 modules.
+"""
 
 from __future__ import annotations
 
 import argparse
 import csv
 import json
+import statistics
 from collections import defaultdict
 from pathlib import Path
 
-EXPECTED_CANDIDATE_COUNT = 125
+EXPECTED_CANDIDATE_COUNT = 108
 MAX_CLUSTER_MODULES = 12
 TARGET_CLUSTER_COUNT = 4
 MAX_PAIRWISE_OVERLAP = 2
@@ -41,6 +53,10 @@ def load_call_counts(calls_csv: Path) -> dict[tuple[str, str], int]:
     counts: dict[tuple[str, str], int] = defaultdict(int)
     with calls_csv.open(encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
+            # Module-level calls (decorators such as @app.task, registrations)
+            # are not function-to-function interfaces, so they do not count.
+            if row["caller_qualname"] == "<module>":
+                continue
             counts[(row["source_module"], row["target_module"])] += 1
     return counts
 
@@ -121,10 +137,32 @@ def build_candidate_trees(
     return candidates
 
 
-def select_clusters(
+def medium_bounds(
     candidates: list[dict], call_counts: dict[tuple[str, str], int]
+) -> dict:
+    """Inter-quartile ranges of module_count and interface-call count."""
+    for cand in candidates:
+        cand["tree_call_count"] = sum(call_counts[e] for e in cand["tree_edges"])
+    mods = statistics.quantiles([c["module_count"] for c in candidates], n=4)
+    calls = statistics.quantiles([c["tree_call_count"] for c in candidates], n=4)
+    return {
+        "module_count": {"q1": mods[0], "median": mods[1], "q3": mods[2]},
+        "interface_call_count": {"q1": calls[0], "median": calls[1], "q3": calls[2]},
+    }
+
+
+def is_medium(cand: dict, bounds: dict) -> bool:
+    m, k = bounds["module_count"], bounds["interface_call_count"]
+    return (
+        m["q1"] <= cand["module_count"] <= m["q3"]
+        and k["q1"] <= cand["tree_call_count"] <= k["q3"]
+    )
+
+
+def select_clusters(
+    candidates: list[dict], call_counts: dict[tuple[str, str], int], bounds: dict
 ) -> tuple[list[dict], list[dict]]:
-    """Greedily pick 4 clusters with distinct root packages and overlap <= 2."""
+    """Greedily pick 4 medium clusters with distinct root packages and overlap <= 2."""
     selected: list[dict] = []
     skipped_top: list[dict] = []
 
@@ -132,8 +170,12 @@ def select_clusters(
         cand["selected"] = False
         cand["cluster_id"] = ""
         cand["skip_reason"] = ""
+        cand["is_medium"] = is_medium(cand, bounds)
 
         if len(selected) >= TARGET_CLUSTER_COUNT:
+            continue
+        if not cand["is_medium"]:
+            cand["skip_reason"] = "Ngoài mức trung bình (IQR số module / số lời gọi)"
             continue
 
         reasons: list[str] = []
@@ -202,8 +244,10 @@ def main() -> None:
     edges = load_edges(graph_dir / "canh_import.csv")
     call_counts = load_call_counts(graph_dir / "loi_goi_cho_noi.csv")
 
-    candidates = build_candidate_trees(modules, edges)
-    selected, skipped_top = select_clusters(candidates, call_counts)
+    call_edges = [e for e in edges if call_counts.get(e, 0) > 0]
+    candidates = build_candidate_trees(modules, call_edges)
+    bounds = medium_bounds(candidates, call_counts)
+    selected, skipped_top = select_clusters(candidates, call_counts, bounds)
 
     selected_rows = [
         {
@@ -261,6 +305,8 @@ def main() -> None:
             "level0_count": len(c["level0_modules"]),
             "level1_count": len(c["level1_modules"]),
             "level2_count": len(c["level2_modules"]),
+            "interface_call_count": c["tree_call_count"],
+            "is_medium": c["is_medium"],
             "selected": c["selected"],
             "cluster_id": c["cluster_id"],
             "skip_reason": c["skip_reason"],
@@ -279,6 +325,8 @@ def main() -> None:
             "level0_count",
             "level1_count",
             "level2_count",
+            "interface_call_count",
+            "is_medium",
             "selected",
             "cluster_id",
             "skip_reason",
@@ -305,6 +353,12 @@ def main() -> None:
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     summary["cluster_selection"] = {
         "rules": {
+            "tree_edges_require_interface_call": True,
+            "import_edges_total": len(edges),
+            "import_edges_with_calls": len(call_edges),
+            "medium_complexity": "module_count va interface_call_count deu nam trong [Q1, Q3] cua toan bo ung vien",
+            "medium_bounds": bounds,
+            "medium_candidate_count": sum(1 for c in candidates if c["is_medium"]),
             "max_depth_levels": 3,
             "require_all_3_levels": True,
             "max_modules_per_cluster": MAX_CLUSTER_MODULES,
