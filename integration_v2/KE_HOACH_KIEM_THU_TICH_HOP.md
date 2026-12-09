@@ -9,6 +9,8 @@ Tài liệu này là kế hoạch, viết trước khi làm. Các số liệu �
 | 1 | 2026-12-08 | Viết trước khi làm I1. Cụm được dựng trên mọi cạnh import và xếp hạng theo số module có unit v2. |
 | 2 | 2026-12-09 | Sửa sau khi chạy I1. Kết quả I1 cho thấy 3/4 cụm có nhiều cạnh trong cây **không có lời gọi hàm nào**: C1 7/11 cạnh, C2 6/10, C4 5/12. Đó là các import để re-export, kế thừa lớp hoặc khai báo kiểu, nên không có giao diện để kiểm thử. Quy tắc chọn được sửa ở mục 4.1: chỉ dựng cây trên cạnh có lời gọi từ bên trong hàm, và chỉ chọn cụm có độ phức tạp trung bình. I1 và I2 đã được chạy lại theo quy tắc mới. |
 
+| 3 | 2026-12-09 | Lọc chặt hơn: lời gọi trong thân lớp (khai báo trường Django như `DateTimeField(...)`) cũng không tính là giao diện, chỉ tính lời gọi bên trong hàm. Bộ 4 cụm đổi theo (mục 4.2). Mục 5: chỉ dùng bộ test do nhóm tự sinh, không dùng test có sẵn của pretalx. |
+
 Phiên bản 1 không được commit trước I1 và I2: các commit `d70a993fc` (I1) và `bed77c32c` (I2) có trước kế hoạch. Từ phiên bản 2 trở đi, kế hoạch được commit trước mọi bước tiếp theo.
 
 ## 1. Căn cứ và quyết định đã chốt
@@ -58,7 +60,7 @@ Kiểm thử tích hợp không kiểm lại các nhánh bên trong từng hàm,
 | Cạnh giữa các package | 86, trong đó 32 cặp phụ thuộc hai chiều |
 | Module chứa ít nhất 1 trong 400 unit v2 | 175 |
 | Module "nền", có từ 25 module khác import trở lên | 12 |
-| Cạnh import có ít nhất 1 lời gọi từ bên trong hàm | 1.008 / 1.753 |
+| Cạnh import có ít nhất 1 lời gọi từ bên trong hàm | 894 / 1.753 |
 
 12 module nền gồm: `submission.models`, `person.models`, `event.models`, `schedule.models`, `common.text.phrases`, `common.models.mixins`, `submission.domain.queries.submission`, `submission.enums`, `common.signals`, `common.urls`, `mail.enums`, `common.forms.widgets`.
 
@@ -88,7 +90,7 @@ Quy tắc được cài trong `tools/integration_v2/select_clusters.py` và ghi 
 
 1. **Chỉ dùng cạnh có giao diện để kiểm thử.** Cây chỉ đi theo các cạnh import có ít nhất 1 lời gọi từ **bên trong một hàm** của module trên sang module dưới (`loi_goi_cho_noi.csv`). Hai loại cạnh bị bỏ:
    - cạnh chỉ có import, không có lời gọi (re-export, kế thừa lớp, khai báo kiểu);
-   - cạnh chỉ có lời gọi ở mức module, ví dụ decorator `@app.task` để đăng ký task. Đó không phải giao diện giữa hai hàm.
+   - cạnh chỉ có lời gọi ở mức module (ví dụ decorator `@app.task`) hoặc trong thân lớp (ví dụ khai báo trường `DateTimeField(...)` của model). Đó là khai báo, không phải giao diện giữa hai hàm.
 2. **Cây của một module gốc:** gốc cùng các module nó gọi, đi xuống tối đa 3 tầng, bỏ module nền.
 3. **Kích thước:** cây có đủ 3 tầng và không quá 12 module.
 4. **Độ phức tạp trung bình:** số module và số lời gọi qua chỗ nối trong cây đều phải nằm trong khoảng tứ phân vị giữa [Q1, Q3] của toàn bộ ứng viên. Không chọn cụm quá nhỏ (khó thấy thứ tự lắp), cũng không chọn cụm quá lớn hay quá nhiều lời gọi (khó làm hết).
@@ -97,61 +99,61 @@ Quy tắc được cài trong `tools/integration_v2/select_clusters.py` và ghi 
    - gốc thuộc 4 package khác nhau;
    - hai cụm dùng chung không quá 2 module.
 
-### 4.2. Kết quả (bước I1, phiên bản 2)
+### 4.2. Kết quả (bước I1, phiên bản 3)
 
 | | Giá trị |
 |---|---:|
-| Cạnh import có lời gọi từ trong hàm | 1.008 / 1.753 |
-| Cây ứng viên (đủ 3 tầng, không quá 12 module) | 108 |
+| Cạnh import có lời gọi từ bên trong hàm | 894 / 1.753 |
+| Cây ứng viên (đủ 3 tầng, không quá 12 module) | 106 |
 | Tứ phân vị số module (Q1 / trung vị / Q3) | 4 / 6 / 9 |
-| Tứ phân vị số lời gọi qua chỗ nối (Q1 / trung vị / Q3) | 5 / 7 / 15 |
-| Ứng viên ở mức trung bình | 51 |
+| Tứ phân vị số lời gọi qua chỗ nối (Q1 / trung vị / Q3) | 4 / 7 / 14,25 |
+| Ứng viên ở mức trung bình | 43 |
 
-**4 cụm được chọn** (danh sách đầy đủ trong `cum_tich_hop.csv`; bảng xếp hạng toàn bộ ứng viên và lý do bỏ qua trong `do_thi/cum_ung_vien.csv`):
+**4 cụm được chọn** (đầy đủ trong `cum_tich_hop.csv`; xếp hạng và lý do bỏ qua trong `do_thi/cum_ung_vien.csv`):
 
 | Cụm | Gốc | Package | Số module (tầng 0/1/2) | Module có unit v2 | Cạnh trong cây | Lời gọi qua chỗ nối |
 |---|---|---|---|---:|---:|---:|
-| C1 | `cfp.forms` | cfp | 6 (1/2/3) | 6 | 5 | 6 |
-| C2 | `api.views.access_code` | api | 7 (1/1/5) | 6 | 6 | 6 |
-| C3 | `person.interfaces.filters` | person | 8 (1/3/4) | 6 | 7 | 15 |
-| C4 | `mail.domain.smtp` | mail | 9 (1/3/5) | 6 | 8 | 14 |
-
-Mọi cạnh trong cây của 4 cụm đều có ít nhất 1 lời gọi thật từ trong hàm.
+| C1 | `api.views.access_code` | api | 7 (1/1/5) | 6 | 6 | 6 |
+| C2 | `cfp.views.auth` | cfp | 8 (1/2/5) | 6 | 7 | 11 |
+| C3 | `mail.domain.smtp` | mail | 9 (1/3/5) | 6 | 8 | 14 |
+| C4 | `submission.domain.queries.question` | submission | 6 (1/3/2) | 5 | 6 | 8 |
 
 ```
-C1 cfp.forms                                  C2 api.views.access_code
-├── common.templatetags.rich_text             └── submission.domain.access_code
-│     └── common.views.redirect                     ├── common.exceptions
-└── submission.models.cfp                           ├── mail.domain.queue
-      ├── common.models.fields                      ├── mail.domain.render
-      └── submission.domain.cfp                     ├── mail.domain.send
-                                                    └── person.domain.queries.profile
-
-C3 person.interfaces.filters                  C4 mail.domain.smtp
-├── common.tables.filters                     ├── common.exceptions
-│     └── common.forms.fields                 ├── mail.domain.render
-├── person.domain.queries.profile             │     ├── common.templatetags.rich_text
-│     └── submission.models.submission        │     ├── common.text.formatting
-└── submission.interfaces.filters             │     ├── mail.domain.context
-      ├── submission.domain.queries.question  │     └── mail.models
-      └── submission.models.resource          └── mail.smtp
-                                                    └── common.ssrf
+C1 api.views.access_code                      C2 cfp.views.auth
+└── submission.domain.access_code             ├── common.views.redirect
+      ├── common.exceptions                   │     └── common.views.helpers
+      ├── mail.domain.queue                   └── person.domain.user
+      ├── mail.domain.render                        ├── common.domain.queries.log
+      ├── mail.domain.send                          ├── common.exceptions
+      └── person.domain.queries.profile             ├── mail.domain.send
+                                                    └── person.signals
+C3 mail.domain.smtp                           C4 submission.domain.queries.question
+├── common.exceptions                         ├── orga.rules
+├── mail.domain.render                        │     └── event.domain.queries.team
+│     ├── common.templatetags.rich_text       ├── person.domain.queries.profile
+│     ├── common.text.formatting              │     └── submission.models.submission
+│     ├── mail.domain.context                 └── person.rules
+│     └── mail.models                               └── event.domain.queries.team (đã có)
+└── mail.smtp
+      └── common.ssrf
 ```
 
-Ảnh của từng cụm, gồm cây riêng và vị trí của cụm trong đồ thị toàn project, nằm ở `do_thi/cum_Cx.svg` và `do_thi/cum_Cx_trong_toan_do_thi.png`.
+Ảnh từng cụm: `do_thi/cum_Cx.svg` (cây riêng) và `do_thi/cum_Cx_trong_toan_do_thi.png` (vị trí trong đồ thị toàn project).
 
-## 5. Chứng minh các module trong cụm không có lỗi ở mức đơn vị
+## 5. Chứng minh các đơn vị trên chỗ nối đã được kiểm thử đơn vị
 
-Chỉ cần chứng minh cho **các hàm nằm trên chỗ nối**: những hàm của module dưới mà module trên thật sự gọi (mục 3.1). Không cần kiểm cả module. Với mỗi hàm như vậy, xét lần lượt:
+Đơn vị cần chứng minh là **mọi hàm nằm hai đầu một chỗ nối**: hàm gọi ở module trên và hàm được gọi ở module dưới (`tools/integration_v2/list_interface_units.py` → `don_vi/danh_sach_don_vi.csv`). Kết quả: 42 đơn vị. Có 9 lời gọi mà đầu được gọi không phải hàm của pretalx (lớp không tự định nghĩa `__init__`, tín hiệu Django, ORM); các lời gọi này ghi trong `don_vi/khong_phai_don_vi.csv` và chỉ được kiểm ở bước tích hợp.
 
-| Trường hợp | Cách chứng minh | Sản phẩm |
-|---|---|---|
-| (a) Hàm thuộc 400 unit v2 | Dùng kết quả v2 có sẵn: đặc tả, hộp đen, C2, `result.json` | Liên kết tới `units_v2/V2-xxx/` |
-| (b) Hàm chưa thuộc v2, nhưng bộ test có sẵn của pretalx (`src/tests/`, 395 tệp) có test chạy qua | Chạy các test đó với coverage theo từng test. Ghi lại: test nào chạy qua hàm, kết quả Pass/Fail, tỉ lệ nhánh của hàm được phủ | `chung_minh_don_vi/<ham>.md` + log/junit |
-| (c) Không có test có sẵn nào chạy qua, hoặc các test chạy qua đều Fail | Sinh bộ test đơn vị mới theo đúng quy trình v2: đặc tả → hộp đen → C2 | `units_tich_hop/IU-xxx/`, cùng cấu trúc với `units_v2` |
+**Mọi đơn vị bắt buộc có đủ bộ test đơn vị riêng của nhóm** (đặc tả → hộp đen → C2). Không dùng bộ test có sẵn của pretalx.
 
-- **Tiêu chí đạt của trường hợp (b):** có ít nhất 1 test Pass chạy qua hàm. Nếu tỉ lệ phủ nhánh của hàm dưới 100%, ghi rõ con số. Tỉ lệ thấp không làm hàm bị chuyển sang (c), vì mục đích chỉ là chứng minh hàm đã được kiểm thử ở mức đơn vị.
-- **Script:** `tools/integration_v2/unit_evidence.py` tự phân loại (a)/(b)/(c) cho từng hàm và xuất bảng `chung_minh_don_vi.csv`.
+| Trường hợp | Số đơn vị | Cách làm | Thư mục |
+|---|---:|---|---|
+| Đã thuộc 400 unit v2 | 9 | Chép nguyên hồ sơ và 2 tệp test từ v2; `sao_chep.json` ghi nguồn, commit, SHA-256 | `don_vi/sao_chep_tu_v2/V2-xxx/` |
+| Chưa thuộc v2 | 33 | Sinh hồ sơ mới theo đúng quy trình v2, mã `IU-001`…`IU-033` | `don_vi/sinh_moi/IU-xxx/` |
+
+Mã test đặt ở `kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/` và `bo_test_c2/`; tên tệp `test_V2_xxx_*` là bản chép, `test_IU_xxx_*` là bản sinh mới.
+
+Ngoại lệ đo C2: cấu hình coverage của pretalx loại mọi dòng có `noqa`. Với `IU-021 create_connection`, dòng `def` có `noqa` nên cả hàm bị loại. Riêng đơn vị này dùng `kiemthu_tests/Integration_v2/coverage_khong_loai_noqa.toml` (giống cấu hình gốc, chỉ bỏ quy tắc `noqa`) để dựng CFG và đo C2.
 
 ## 6. Tích hợp từ trên xuống trong từng cụm
 
@@ -160,7 +162,7 @@ Chỉ cần chứng minh cho **các hàm nằm trên chỗ nối**: những hàm
 - **Sau đó lắp từng module một,** theo chiều rộng: hết tầng 1 rồi đến tầng 2. Các module cùng tầng xếp theo tên.
 - **Sau mỗi bước,** chạy lại toàn bộ ca của các bước trước (kiểm thử hồi quy, tr. 280).
 
-Ví dụ với cụm C4 `mail.domain.smtp`:
+Ví dụ với cụm C3 `mail.domain.smtp`:
 
 | Bước | Thêm module thật | Còn là stub | Chỗ nối kiểm mới | Chạy lại |
 |---|---|---|---|---|
@@ -216,7 +218,7 @@ Commit theo đúng thứ tự bước. Mỗi bước có script hoặc prompt l�
 | I0 | Kế hoạch | (tài liệu này) | `integration_v2/KE_HOACH_KIEM_THU_TICH_HOP.md` |
 | I1 | Dựng đồ thị toàn project, đo độ phức tạp, chọn cụm | `tools/integration_v2/build_graph.py`, `select_clusters.py` | `do_thi/modules.csv`, `do_thi/canh_import.csv`, `do_thi/loi_goi_cho_noi.csv`, `summary.json`, `cum_tich_hop.csv` |
 | I2 | Vẽ đồ thị (3 mức) và ảnh chụp từng cụm | `tools/integration_v2/draw_graph.py` + chụp từ trình duyệt | `do_thi/*.svg`, `02_module.html`, `cum_Cx_trong_toan_do_thi.png` |
-| I3 | Chứng minh mức đơn vị cho các hàm trên chỗ nối | `unit_evidence.py` (a/b); quy trình v2 cho (c) | `chung_minh_don_vi.csv`, `chung_minh_don_vi/`, `units_tich_hop/IU-xxx/` |
+| I3 | Chứng minh mức đơn vị cho các hàm trên chỗ nối | `list_interface_units.py`, `build_don_vi_dossiers.py`; AI viết đặc tả và test theo prompt v2 | `don_vi/danh_sach_don_vi.csv`, `don_vi/sao_chep_tu_v2/`, `don_vi/sinh_moi/IU-xxx/` |
 | I4 | Hồ sơ cụm: thứ tự lắp, stub theo từng bước, ảnh từng bước | `build_cluster_dossiers.py` | `integration_v2/Cx_<gốc>/`: `cay.txt`, `thu_tu_lap.md`, `cum_Cx_buoc_k.svg`, `stubs_Cx.py`, prompt |
 | I5 | Đặc tả giao diện cho từng chỗ nối | AI + `prompt_giao_dien.md` | `dac_ta_giao_dien.md`, `response_giao_dien.md` |
 | I6 | Thiết kế ca và viết test | AI + `prompt_tich_hop.md`; `find_reaching_cases.py` cho nhóm L | `bo_test_tich_hop.md/.csv`, `response_tich_hop.md`, `kiemthu_tests/Integration_v2/test_Cx_*.py` |
@@ -238,5 +240,4 @@ Commit theo đúng thứ tự bước. Mỗi bước có script hoặc prompt l�
 | AST bỏ sót phụ thuộc gián tiếp (tín hiệu Django, `import_string`, plugin) | Ghi rõ giới hạn trong `summary.json`. Chỉ tích hợp các phụ thuộc import trực tiếp. |
 | Phụ thuộc hai chiều làm cây có vòng | Khi xây cây, module đã có ở tầng trên thì không thêm lại ở tầng dưới. Cạnh ngược được ghi riêng, không tạo bước lắp. |
 | `02_module.html` với 466 đỉnh khó đọc | Có bộ lọc theo package, chức năng tô sáng cụm, và ảnh từng cụm ở mức phóng to riêng (mục 3.3) |
-| Bộ test có sẵn của pretalx cần cấu hình riêng (CSDL, settings) | Chạy đúng như cấu hình CI của pretalx (`src/tests/ci_sqlite.cfg`). Ghi lệnh chạy vào `QUY_TRINH_TICH_HOP.md`. |
 | Cụm có quá nhiều hàm thuộc trường hợp (c) | Quy tắc 4.1 ưu tiên cụm có nhiều module chứa unit v2. Nếu vẫn quá nhiều, ghi lại rồi chuyển sang ứng viên kế tiếp trong bảng xếp hạng, có ghi lý do. |
