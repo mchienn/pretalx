@@ -1,0 +1,40 @@
+{
+  "uid": "IU-017",
+  "qualified_name": "send_system_mail",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/domain/send.py",
+  "short_file": "mail/domain/send.py",
+  "module_import": "pretalx.mail.domain.send",
+  "line_start": 156,
+  "line_end": 190,
+  "cc": 0,
+  "batch": "",
+  "signature": "def send_system_mail(*, subject, text, to: str, event=None, locale=None, context_kwargs=None, safe_extra_context=None)",
+  "decorators": [],
+  "docstring": "Render and dispatch a *pretalx → user* notification: password\nresets, password / email change confirmations, organiser team\ninvites, :func:`pretalx.event.domain.mail.send_orga_mail`.\n\nAsync — defers to :func:`task_send_transient`. Always pins to the\nglobal backend (a broken event SMTP must not block password resets);\n``event`` only informs placeholder resolution and body styling. Not\npersisted, not signalled, no audit log.\n\nNot for event-shaped correspondence (speaker invitations, schedule\nnotifications, …) — those want the event's From: line; render via\n:func:`render_to_mail` or :func:`render_template_to_mail` and\ndispatch through :func:`send_draft` (after :func:`save_draft`) or\n:func:`send_transient`.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from pretalx.mail.domain.render import render_to_mail"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "render_to_mail",
+    "send_transient"
+  ],
+  "environment_dependencies": [],
+  "tich_hop": {
+    "cum": [
+      "C2"
+    ],
+    "vai_tro": "duoc_goi",
+    "cho_noi": [
+      "C2: person.domain.user.change_password -> mail.domain.send.send_system_mail (L186)",
+      "C2: person.domain.user.reset_password -> mail.domain.send.send_system_mail (L161)"
+    ]
+  },
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_017_send_system_mail.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_017_send_system_mail.py"
+  }
+}

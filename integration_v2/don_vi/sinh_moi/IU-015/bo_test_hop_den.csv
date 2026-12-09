@@ -1,0 +1,5 @@
+﻿Test Case ID,Test,Kỹ thuật,Biến / Vùng / Biên,Precondition,Input,EO,RO,Result
+IU-015-BB-01,test_bb_01_all_nom,Phân hoạch,All-nom: text_html có (P1),Không,"delivery_html_body(mail(text_html=""<p>Đã render</p>"", text=""**md**""))","SafeString ""<p>Đã render</p>""; không gọi render_markdown_abslinks",Đúng như kết quả mong đợi,Pass
+IU-015-BB-02,test_bb_02_text_html_none,Phân hoạch,text_html: P2 (None),Không,"delivery_html_body(mail(text_html=None, text=""**md**""))","""MD:**md**"" (kết quả render_markdown_abslinks(text))",Đúng như kết quả mong đợi,Pass
+IU-015-BB-03,test_bb_03_len_0,Biên,"Độ dài text_html = 0 (B, chuỗi rỗng)",Không,"delivery_html_body(mail(text_html="""", text=""**md**""))","SafeString """"; không gọi render_markdown_abslinks",Đúng như kết quả mong đợi,Pass
+IU-015-BB-04,test_bb_04_len_1,Cận biên,Độ dài text_html = 1 (B+1),Không,"delivery_html_body(mail(text_html=""x"", text=""**md**""))","SafeString ""x""",Đúng như kết quả mong đợi,Pass

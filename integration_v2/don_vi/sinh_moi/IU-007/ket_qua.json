@@ -1,0 +1,31 @@
+{
+  "unit_id": "IU-007",
+  "nguon": "sinh_moi",
+  "qualified_name": "is_htmx",
+  "source_file": "src/pretalx/common/views/helpers.py",
+  "cum": [
+    "C2"
+  ],
+  "vai_tro": "duoc_goi",
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_007_is_htmx.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_007_is_htmx.py"
+  },
+  "cau_hinh_coverage": "pyproject.toml (pretalx)",
+  "hop_den": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "failed_cases": []
+  },
+  "c2": {
+    "pytest_total": 1,
+    "pytest_passed": 1,
+    "vg": 1,
+    "covered_branches": 0,
+    "total_branches": 0,
+    "c2_pct": null,
+    "statements_hit": 1,
+    "statements_total": 1
+  }
+}

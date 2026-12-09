@@ -1,0 +1,64 @@
+{
+  "uid": "IU-025",
+  "qualified_name": "deactivate_user",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/person/domain/user.py",
+  "short_file": "person/domain/user.py",
+  "module_import": "pretalx.person.domain.user",
+  "line_start": 50,
+  "line_end": 101,
+  "cc": 0,
+  "batch": "",
+  "signature": "def deactivate_user(user)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "Anonymise ``user`` in place: scramble email, blank personal data,\ndrop pictures and team memberships, delete answers flagged as\npersonal data.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db import models",
+    "from django.db import transaction",
+    "from django.utils.crypto import get_random_string",
+    "from pretalx.person.enums import EmailVerificationState",
+    "from pretalx.person.models import SpeakerProfile",
+    "from pretalx.person.models import User",
+    "from pretalx.person.signals import delete_user as delete_user_signal",
+    "from pretalx.submission.models import Answer"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Answer.objects.filter",
+    "Answer.objects.filter(models.Q(speaker__user=user) | models…",
+    "User.objects.filter",
+    "User.objects.filter(email__iexact=user.email).exists",
+    "answer.delete",
+    "delete_user_signal.send",
+    "field.get_default",
+    "get_random_string",
+    "models.Q",
+    "team.members.remove",
+    "user.delete_files",
+    "user.profiles.update",
+    "user.save",
+    "user.set_unusable_password",
+    "user.teams.all"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "tich_hop": {
+    "cum": [
+      "C2"
+    ],
+    "vai_tro": "goi",
+    "cho_noi": [
+      "C2: person.domain.user.deactivate_user -> person.signals.delete_user.send (L101)"
+    ]
+  },
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_025_deactivate_user.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_025_deactivate_user.py"
+  }
+}

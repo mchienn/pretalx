@@ -1,0 +1,20 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 11, E = 13, V(G) = 4)
+
+START → 1
+1   L54: user.email = f"deleted_user_{get_random_string(12)}@localhost"   → 2
+2   L55: while User.objects.filter(email__iexact=user.email).exists():   đúng → 3   sai → 4
+3   L56: user.email = f"deleted_user_{get_random_string(12)}@localhost"   → 2
+4   L57–83: user.name = "Deleted User" … user.profiles.update(   → 5
+5   L90: for answer in (   lặp → 6   thoát vòng lặp → 7
+6   L98: answer.delete() # iterate to delete answer files too   → 5
+7   L99: for team in user.teams.all():   lặp → 8   thoát vòng lặp → 9
+8   L100: team.members.remove(user)   → 7
+9   L101: delete_user_signal.send(None, user=user, db_delete=True)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L55→L56 (Đúng)
+  2. L55→L57 (Sai)
+  3. L90→L98 (lặp)
+  4. L90→L99 (thoát vòng lặp)
+  5. L99→L100 (lặp)
+  6. L99→L101 (thoát vòng lặp)

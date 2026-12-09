@@ -1,0 +1,2 @@
+﻿Test Case ID,Path,Test,Test Path,Nhánh mục tiêu,Input,EO,Nhánh phủ,Result
+IU-010-WB-01,P1,test_c2_p1_single_path,START → 1 → EXIT,Đường duy nhất,"user_reviewer_teams_in_event(user[T thoả, T2 không reviewer], event)",[T],— (không có nhánh đo được),Pass

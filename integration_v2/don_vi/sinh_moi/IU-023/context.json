@@ -1,0 +1,48 @@
+{
+  "uid": "IU-023",
+  "qualified_name": "change_password",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/person/domain/user.py",
+  "short_file": "person/domain/user.py",
+  "module_import": "pretalx.person.domain.user",
+  "line_start": 178,
+  "line_end": 194,
+  "cc": 0,
+  "batch": "",
+  "signature": "def change_password(user, new_password)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "Set ``new_password``, clear any pending reset token, send the\nconfirmation mail and log the change.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db import transaction",
+    "from pretalx.mail.domain.send import send_system_mail",
+    "from pretalx.mail.template_phrases import PASSWORD_CHANGED_SUBJECT",
+    "from pretalx.mail.template_phrases import PASSWORD_CHANGED_TEXT"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "send_system_mail",
+    "user.log_action",
+    "user.save",
+    "user.set_password"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "tich_hop": {
+    "cum": [
+      "C2"
+    ],
+    "vai_tro": "goi",
+    "cho_noi": [
+      "C2: person.domain.user.change_password -> mail.domain.send.send_system_mail (L186)"
+    ]
+  },
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_023_change_password.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_023_change_password.py"
+  }
+}

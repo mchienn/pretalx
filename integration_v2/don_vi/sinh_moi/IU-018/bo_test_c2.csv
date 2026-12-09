@@ -1,0 +1,3 @@
+﻿Test Case ID,Path,Test,Test Path,Nhánh mục tiêu,Input,EO,Nhánh phủ,Result
+IU-018-WB-01,P1,test_c2_p1_no_recipients,START → 1 → 2 → 6 → 7 → EXIT,L250→L259 (thoát vòng lặp); L259→L260 (Đúng),"deliver_persisted(mail(to="""", không speaker))",Ném SendMailException,L250→L259 (thoát vòng lặp); L259→L260 (Đúng),Pass
+IU-018-WB-02,P2,test_c2_p2_speakers_mixed,START → 1 → 2 → 3 → 4 → 2 → 6 → 8 → EXIT ; START → 1 → 2 → 3 → 5 → 2 → 6 → 8 → EXIT,L250→L251 (lặp); L251→L252 (Đúng); L251→L254 (Sai); L250→L259 (thoát vòng lặp); L259→L264 (Sai),"deliver_persisted(mail(to="""", speaker có email ""s@x"", speaker không email))","deliver_payload to [""s@x""]",L250→L251 (lặp); L250→L259 (thoát vòng lặp); L251→L252 (Đúng); L251→L254 (Sai); L259→L264 (Sai),Pass

@@ -1,0 +1,19 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 10, E = 12, V(G) = 4)
+
+START → 1
+1   L79: if event is None:   đúng → 2   sai → 3
+2   L80: login_url = reverse("orga:login")   → 4
+3   L82–83: url = event.orga_urls.login if orga else eve… … login_url = url.full() if absolute else str(…   → 4
+4   L84: if fragment:   đúng → 5   sai → 6
+5   L85: return_path = f"{return_path}#{fragment}"   → 6
+6   L86–87: result = f"{login_url}?next={quote(return_pa… … if extra_params:   đúng → 7   sai → 8
+7   L88: result = f"{result}&{extra_params}"   → 8
+8   L89: return result   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L79→L80 (Đúng)
+  2. L79→L82 (Sai)
+  3. L84→L85 (Đúng)
+  4. L84→L86 (Sai)
+  5. L87→L88 (Đúng)
+  6. L87→L89 (Sai)

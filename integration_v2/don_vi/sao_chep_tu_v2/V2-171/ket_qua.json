@@ -1,0 +1,31 @@
+{
+  "unit_id": "V2-171",
+  "nguon": "sao_chep_tu_v2",
+  "qualified_name": "delivery_text",
+  "source_file": "src/pretalx/mail/domain/render.py",
+  "cum": [
+    "C3"
+  ],
+  "vai_tro": "duoc_goi",
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_V2_171_delivery_text.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_V2_171_delivery_text.py"
+  },
+  "cau_hinh_coverage": "pyproject.toml (pretalx)",
+  "hop_den": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "failed_cases": []
+  },
+  "c2": {
+    "pytest_total": 3,
+    "pytest_passed": 3,
+    "vg": 3,
+    "covered_branches": 4,
+    "total_branches": 4,
+    "c2_pct": 100.0,
+    "statements_hit": 7,
+    "statements_total": 7
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "uid": "IU-032",
+  "qualified_name": "count_missing_answers",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/queries/question.py",
+  "short_file": "submission/domain/queries/question.py",
+  "module_import": "pretalx.submission.domain.queries.question",
+  "line_start": 185,
+  "line_end": 208,
+  "cc": 0,
+  "batch": "",
+  "signature": "def count_missing_answers(question, *, filter_speakers=None, filter_talks=None)",
+  "decorators": [],
+  "docstring": "How many answers are missing for ``question``.\n\nOnly meaningful for submission and speaker questions; reviewer questions\nreturn ``0``. Pass ``filter_speakers`` or ``filter_talks`` (querysets) to\nrestrict the scope.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db.models import Q",
+    "from pretalx.person.domain.queries.profile import submitters_for_event",
+    "from pretalx.person.models import SpeakerProfile",
+    "from pretalx.submission.enums import QuestionTarget",
+    "from pretalx.submission.models import Submission"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Q",
+    "SpeakerProfile.objects.none",
+    "Submission.objects.none",
+    "answers.count",
+    "answers.filter",
+    "max",
+    "question.answers.all",
+    "question.event.submissions.all",
+    "speakers.count",
+    "submissions.count",
+    "submitters_for_event"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "tich_hop": {
+    "cum": [
+      "C4"
+    ],
+    "vai_tro": "goi",
+    "cho_noi": [
+      "C4: submission.domain.queries.question.count_missing_answers -> person.domain.queries.profile.submitters_for_event (L204)"
+    ]
+  },
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_032_count_missing_answers.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_032_count_missing_answers.py"
+  }
+}

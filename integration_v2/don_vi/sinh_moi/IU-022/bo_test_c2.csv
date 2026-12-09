@@ -1,0 +1,3 @@
+﻿Test Case ID,Path,Test,Test Path,Nhánh mục tiêu,Input,EO,Nhánh phủ,Result
+IU-022-WB-01,P1,test_c2_p1_found,START → 1 → 2 → 3 → EXIT,L27→L28 (Đúng),"speaker_by_email(E, ""a@x"") với 1 hồ sơ khớp",Hồ sơ có event = E,L27→L28 (Đúng),Pass
+IU-022-WB-02,P2,test_c2_p2_not_found,START → 1 → 3 → EXIT,L27→L29 (Sai),"speaker_by_email(E, ""a@x"") không hồ sơ",None,L27→L29 (Sai),Pass

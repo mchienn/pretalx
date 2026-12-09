@@ -1,0 +1,43 @@
+{
+  "uid": "IU-013",
+  "qualified_name": "build_trusted_mail",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/domain/render.py",
+  "short_file": "mail/domain/render.py",
+  "module_import": "pretalx.mail.domain.render",
+  "line_start": 105,
+  "line_end": 116,
+  "cc": 0,
+  "batch": "",
+  "signature": "def build_trusted_mail(*, event, to, subject, text, locale=None)",
+  "decorators": [],
+  "docstring": "Unsaved :class:`QueuedMail` from organiser-final content. No\nplaceholder rendering — the caller asserts the strings are trusted.\nMarkdown rendering of the body happens at send time via\n:func:`delivery_html_body`'s fallback.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.utils.safestring import mark_safe",
+    "from pretalx.mail.models import QueuedMail"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "QueuedMail",
+    "mark_safe",
+    "truncate_subject"
+  ],
+  "environment_dependencies": [],
+  "tich_hop": {
+    "cum": [
+      "C1",
+      "C3"
+    ],
+    "vai_tro": "ca_hai",
+    "cho_noi": [
+      "C1: submission.domain.access_code.send_access_code -> mail.domain.render.build_trusted_mail (L64)",
+      "C3: mail.domain.render.build_trusted_mail -> mail.models.QueuedMail (L110)"
+    ]
+  },
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_013_build_trusted_mail.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_013_build_trusted_mail.py"
+  }
+}

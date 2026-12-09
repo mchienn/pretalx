@@ -1,0 +1,3 @@
+﻿Test Case ID,Path,Test,Test Path,Nhánh mục tiêu,Input,EO,Nhánh phủ,Result
+IU-009-WB-01,P1,test_c2_p1_htmx_with_current,START → 1 → 2 → 3 → 4 → EXIT,L100→L103 (Đúng); L111→L112 (Đúng),"get_login_redirect(GET ""/f?x=1"") với is_htmx=True, current=""/cur/""","htmx_redirect(""/login/""); next_url ""/cur/"", extra_params """"",L100→L103 (Đúng); L111→L112 (Đúng),Pass
+IU-009-WB-02,P2,test_c2_p2_not_htmx,START → 1 → 3 → 5 → EXIT,L100→L104 (Sai); L111→L113 (Sai),"get_login_redirect(GET ""/f?x=1"") với is_htmx=False","HTTP 302 tới ""/login/""; next_url ""/f"", extra_params ""x=1""",L100→L104 (Sai); L111→L113 (Sai),Pass

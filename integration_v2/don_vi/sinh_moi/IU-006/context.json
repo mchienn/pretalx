@@ -1,0 +1,39 @@
+{
+  "uid": "IU-006",
+  "qualified_name": "htmx_redirect",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/views/helpers.py",
+  "short_file": "common/views/helpers.py",
+  "module_import": "pretalx.common.views.helpers",
+  "line_start": 45,
+  "line_end": 49,
+  "cc": 0,
+  "batch": "",
+  "signature": "def htmx_redirect(url)",
+  "decorators": [],
+  "docstring": "Tell HTMX to navigate to the redirect URL rather than following and rendering it.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.http import HttpResponse"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "HttpResponse",
+    "str"
+  ],
+  "environment_dependencies": [],
+  "tich_hop": {
+    "cum": [
+      "C2"
+    ],
+    "vai_tro": "duoc_goi",
+    "cho_noi": [
+      "C2: common.views.redirect.get_login_redirect -> common.views.helpers.htmx_redirect (L112)"
+    ]
+  },
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_006_htmx_redirect.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_006_htmx_redirect.py"
+  }
+}

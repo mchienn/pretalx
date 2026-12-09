@@ -1,0 +1,4 @@
+﻿Test Case ID,Test,Kỹ thuật,Biến / Vùng / Biên,Precondition,Input,EO,RO,Result
+IU-022-BB-01,test_bb_01_all_nom,Phân hoạch,All-nom: 1 hồ sơ khớp (P1),Không,"speaker_by_email(E, ""Speaker@Example.org"")","Trả hồ sơ P1 với profile.event = E; submitters_for_event(E, include_bare=True); lọc effective_email__iexact; sắp ""-has_submissions"", ""pk""",Đúng như kết quả mong đợi,Pass
+IU-022-BB-02,test_bb_02_count_0,Biên,Số hồ sơ khớp = 0 (B),Không,"speaker_by_email(E, ""khong@co.org"")",None,Đúng như kết quả mong đợi,Pass
+IU-022-BB-03,test_bb_03_count_2,Cận biên,Số hồ sơ khớp = 2 (B+2),"Thứ tự sau sắp xếp: P_có_đề_xuất, P_không","speaker_by_email(E, ""x@y.org"")",Trả hồ sơ đầu tiên (P_có_đề_xuất),Đúng như kết quả mong đợi,Pass

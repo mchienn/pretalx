@@ -1,0 +1,31 @@
+{
+  "unit_id": "V2-076",
+  "nguon": "sao_chep_tu_v2",
+  "qualified_name": "should_block_access",
+  "source_file": "src/pretalx/common/ssrf.py",
+  "cum": [
+    "C3"
+  ],
+  "vai_tro": "duoc_goi",
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_V2_076_should_block_access.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_V2_076_should_block_access.py"
+  },
+  "cau_hinh_coverage": "pyproject.toml (pretalx)",
+  "hop_den": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "failed_cases": []
+  },
+  "c2": {
+    "pytest_total": 5,
+    "pytest_passed": 5,
+    "vg": 5,
+    "covered_branches": 8,
+    "total_branches": 8,
+    "c2_pct": 100.0,
+    "statements_hit": 11,
+    "statements_total": 11
+  }
+}

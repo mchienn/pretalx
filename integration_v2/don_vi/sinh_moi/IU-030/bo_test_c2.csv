@@ -1,0 +1,3 @@
+﻿Test Case ID,Path,Test,Test Path,Nhánh mục tiêu,Input,EO,Nhánh phủ,Result
+IU-030-WB-01,P1,test_c2_p1_invalid,START → 1 → 2 → EXIT,L31→L32 (Đúng),"redeem_access_code(code), bản ghi khoá None",Ném SubmissionError,L31→L32 (Đúng),Pass
+IU-030-WB-02,P2,test_c2_p2_valid,START → 1 → 3 → EXIT,L31→L33 (Sai),"redeem_access_code(code), bản ghi còn lượt","update 1 lần; refresh_from_db(fields=[""redeemed""])",L31→L33 (Sai),Pass

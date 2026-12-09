@@ -1,0 +1,2 @@
+﻿Test Case ID,Path,Test,Test Path,Nhánh mục tiêu,Input,EO,Nhánh phủ,Result
+IU-007-WB-01,P1,test_c2_p1_single_path,START → 1 → EXIT,Đường duy nhất,"is_htmx(GET / với HX-Request ""true"")",True,— (không có nhánh đo được),Pass

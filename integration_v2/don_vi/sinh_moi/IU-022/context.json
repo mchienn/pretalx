@@ -1,0 +1,50 @@
+{
+  "uid": "IU-022",
+  "qualified_name": "speaker_by_email",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/person/domain/queries/profile.py",
+  "short_file": "person/domain/queries/profile.py",
+  "module_import": "pretalx.person.domain.queries.profile",
+  "line_start": 16,
+  "line_end": 29,
+  "cc": 0,
+  "batch": "",
+  "signature": "def speaker_by_email(event, email)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db.models import Exists",
+    "from django.db.models import OuterRef",
+    "from pretalx.submission.models.submission import SpeakerRole"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "Exists",
+    "OuterRef",
+    "SpeakerRole.objects.filter",
+    "profiles.annotate",
+    "profiles.annotate(has_submissions=Exists(SpeakerRole.object…",
+    "submitters_for_event",
+    "submitters_for_event(event, include_bare=True).filter"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "tich_hop": {
+    "cum": [
+      "C1",
+      "C4"
+    ],
+    "vai_tro": "ca_hai",
+    "cho_noi": [
+      "C1: submission.domain.access_code.send_access_code -> person.domain.queries.profile.speaker_by_email (L63)",
+      "C4: person.domain.queries.profile.speaker_by_email -> submission.models.submission.SpeakerRole.objects.filter (L22)"
+    ]
+  },
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_022_speaker_by_email.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_022_speaker_by_email.py"
+  }
+}

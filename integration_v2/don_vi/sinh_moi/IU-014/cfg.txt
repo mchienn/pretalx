@@ -1,0 +1,13 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 6, E = 7, V(G) = 3)
+
+START → 1
+1   L179–181: event = mail.event … if event:   đúng → 2   sai → 4
+2   L182–183: sig = event.mail_settings["signature"] … if sig.strip().startswith("-- "):   đúng → 3   sai → 4
+3   L184: sig = sig.strip()[3:].strip()   → 4
+4   L185–195: html_context = { … return get_template("mail/mailwrapper.html")…   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L181→L182 (Đúng)
+  2. L181→L185 (Sai)
+  3. L183→L184 (Đúng)
+  4. L183→L185 (Sai)

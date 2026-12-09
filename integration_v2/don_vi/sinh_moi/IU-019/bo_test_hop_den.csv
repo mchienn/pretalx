@@ -1,0 +1,5 @@
+﻿Test Case ID,Test,Kỹ thuật,Biến / Vùng / Biên,Precondition,Input,EO,RO,Result
+IU-019-BB-01,test_bb_01_all_nom,Phân hoạch,"All-nom: dùng SMTP riêng, không ép (P1)",Không,mail_backend_for_event(event(smtp_use_custom=True)),"CustomSMTPBackend(timeout=600, host=""smtp.example.org"", port=587, username=""u"", password=""p"", use_tls=True, use_ssl=False)",Đúng như kết quả mong đợi,Pass
+IU-019-BB-02,test_bb_02_force_custom,Phân hoạch,"force_custom: P2 (True, sự kiện không bật SMTP riêng)",Không,"mail_backend_for_event(event(smtp_use_custom=False), force_custom=True)",CustomSMTPBackend với timeout=10,Đúng như kết quả mong đợi,Pass
+IU-019-BB-03,test_bb_03_global,Phân hoạch,"smtp_use_custom: P3 (False, không ép)",Không,mail_backend_for_event(event(smtp_use_custom=False)),mailers.default,Đúng như kết quả mong đợi,Pass
+IU-019-BB-04,test_bb_04_both,Phân hoạch,"Cả hai: P4 (smtp_use_custom=True, force_custom=True)",Không,"mail_backend_for_event(event(True), force_custom=True)",CustomSMTPBackend với timeout=10,Đúng như kết quả mong đợi,Pass

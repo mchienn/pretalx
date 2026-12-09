@@ -1,0 +1,3 @@
+﻿Test Case ID,Test,Kỹ thuật,Biến / Vùng / Biên,Precondition,Input,EO,RO,Result
+IU-002-BB-01,test_bb_01_all_nom,Phân hoạch,All-nom: person là User (P1),Không,actions_by(User(pk=7)),"QuerySet của ActivityLog lọc person_id = 7, select_related ""event"", prefetch [""person__profile_picture"", ""STUB_GENERIC_PREFETCH""]",Đúng như kết quả mong đợi,Pass
+IU-002-BB-02,test_bb_02_person_none,Phân hoạch,person: P2 (None),Không,actions_by(None),QuerySet của ActivityLog lọc person IS NULL,Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,54 @@
+{
+  "uid": "IU-026",
+  "qualified_name": "reset_password",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/person/domain/user.py",
+  "short_file": "person/domain/user.py",
+  "module_import": "pretalx.person.domain.user",
+  "line_start": 151,
+  "line_end": 174,
+  "cc": 0,
+  "batch": "",
+  "signature": "def reset_password(user, *, event=None, orga=False, log_actor=None, mail_text=None)",
+  "decorators": [
+    "transaction.atomic"
+  ],
+  "docstring": "Mint a fresh ``pw_reset_token`` and queue the recovery mail.\n\n``log_actor`` (orga who triggered the reset on behalf of the user)\nis logged on the activity entry; ``orga=True`` flips the recovery\nURL onto the orga namespace.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.db import transaction",
+    "from django.utils.crypto import get_random_string",
+    "from django.utils.timezone import now",
+    "from pretalx.mail.domain.send import send_system_mail",
+    "from pretalx.mail.template_phrases import PASSWORD_RESET_SUBJECT",
+    "from pretalx.mail.template_phrases import PASSWORD_RESET_TEXT"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "bool",
+    "get_password_reset_url",
+    "get_random_string",
+    "now",
+    "send_system_mail",
+    "user.log_action",
+    "user.save"
+  ],
+  "environment_dependencies": [
+    "Thời gian hiện tại (cố định bằng @freeze_time)",
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "tich_hop": {
+    "cum": [
+      "C2"
+    ],
+    "vai_tro": "goi",
+    "cho_noi": [
+      "C2: person.domain.user.reset_password -> mail.domain.send.send_system_mail (L161)"
+    ]
+  },
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_026_reset_password.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_026_reset_password.py"
+  }
+}

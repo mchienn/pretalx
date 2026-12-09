@@ -1,0 +1,18 @@
+Số điểm rẽ nhánh: 3 (Tổng nhánh C2: 6; N = 9, E = 11, V(G) = 4)
+
+START → 1
+1   L192–195: answers = question.answers.all() … if filter_speakers or filter_talks:   đúng → 2   sai → 3
+2   L196: answers = answers.filter(   → 3
+3   L199–200: answer_count = answers.count() … if question.target == QuestionTarget.SUBMISS…   đúng → 4   sai → 5
+4   L201–202: submissions = filter_talks or question.event… … return max(submissions.count() - answer_coun…   → EXIT
+5   L203: if question.target == QuestionTarget.SPEAKER:   đúng → 6   sai → 7
+6   L204–207: speakers = filter_speakers or submitters_for… … return max(speakers.count() - answer_count, …   → EXIT
+7   L208: return 0   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L195→L196 (Đúng)
+  2. L195→L199 (Sai)
+  3. L200→L201 (Đúng)
+  4. L200→L203 (Sai)
+  5. L203→L204 (Đúng)
+  6. L203→L208 (Sai)

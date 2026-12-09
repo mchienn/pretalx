@@ -1,0 +1,3 @@
+﻿Test Case ID,Path,Test,Test Path,Nhánh mục tiêu,Input,EO,Nhánh phủ,Result
+IU-031-WB-01,P1,test_c2_p1_still_draft,START → 1 → 2 → EXIT,L74→L75 (Đúng),"send_access_code(...), mail vẫn DRAFT",False,L74→L75 (Đúng),Pass
+IU-031-WB-02,P2,test_c2_p2_sent,START → 1 → 3 → EXIT,L74→L76 (Sai),"send_access_code(...), mail chuyển SENT",True; ghi nhật ký,L74→L76 (Sai),Pass

@@ -1,0 +1,59 @@
+{
+  "uid": "IU-001",
+  "qualified_name": "RecoverView.form_valid",
+  "unit_type": "phương thức",
+  "source_file": "src/pretalx/cfp/views/auth.py",
+  "short_file": "cfp/views/auth.py",
+  "module_import": "pretalx.cfp.views.auth",
+  "line_start": 126,
+  "line_end": 134,
+  "cc": 0,
+  "batch": "",
+  "signature": "def form_valid(self, form)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": {
+    "name": "RecoverView",
+    "bases": [
+      "FormView"
+    ],
+    "init_signature": "def __init__(self, **kwargs)"
+  },
+  "imports_referenced": [
+    "from django.contrib import messages",
+    "from django.shortcuts import redirect",
+    "from django.urls import reverse",
+    "from pretalx.common.text.phrases import phrases",
+    "from pretalx.person.domain.user import change_password_after_reset"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [
+    "kwargs",
+    "request",
+    "token_invalid"
+  ],
+  "calls_made": [
+    "change_password_after_reset",
+    "messages.success",
+    "redirect",
+    "reverse",
+    "self.kwargs.get",
+    "self.token_invalid"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "tich_hop": {
+    "cum": [
+      "C2"
+    ],
+    "vai_tro": "goi",
+    "cho_noi": [
+      "C2: cfp.views.auth.RecoverView.form_valid -> person.domain.user.change_password_after_reset (L127)"
+    ]
+  },
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_001_RecoverView_form_valid.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_001_RecoverView_form_valid.py"
+  }
+}

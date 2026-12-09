@@ -1,0 +1,44 @@
+{
+  "uid": "IU-014",
+  "qualified_name": "delivery_html",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/domain/render.py",
+  "short_file": "mail/domain/render.py",
+  "module_import": "pretalx.mail.domain.render",
+  "line_start": 175,
+  "line_end": 195,
+  "cc": 0,
+  "batch": "",
+  "signature": "def delivery_html(mail)",
+  "decorators": [],
+  "docstring": "Build the full HTML payload of ``mail`` for SMTP delivery: the\nbody (via :func:`delivery_html_body`) wrapped in the styled email\nlayout.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.conf import settings",
+    "from django.template.loader import get_template"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "delivery_html_body",
+    "get_template",
+    "get_template('mail/mailwrapper.html').render",
+    "sig.strip",
+    "sig.strip().startswith",
+    "sig.strip()[3:].strip"
+  ],
+  "environment_dependencies": [],
+  "tich_hop": {
+    "cum": [
+      "C3"
+    ],
+    "vai_tro": "duoc_goi",
+    "cho_noi": [
+      "C3: mail.domain.smtp.deliver_persisted -> mail.domain.render.delivery_html (L269)"
+    ]
+  },
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_014_delivery_html.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_014_delivery_html.py"
+  }
+}

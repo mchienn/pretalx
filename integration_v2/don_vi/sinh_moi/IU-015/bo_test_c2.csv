@@ -1,0 +1,3 @@
+﻿Test Case ID,Path,Test,Test Path,Nhánh mục tiêu,Input,EO,Nhánh phủ,Result
+IU-015-WB-01,P1,test_c2_p1_prerendered,START → 1 → 2 → EXIT,Đường text_html có sẵn (dòng bị loại khỏi đo),"delivery_html_body(mail(text_html=""<p>x</p>""))","""<p>x</p>""",— (không có nhánh đo được),Pass
+IU-015-WB-02,P2,test_c2_p2_fallback,START → 1 → 3 → EXIT,Đường dự phòng,"delivery_html_body(mail(text_html=None, text=""t""))","""MD"" (render_markdown_abslinks)",— (không có nhánh đo được),Pass

@@ -1,0 +1,7 @@
+Số điểm rẽ nhánh: 0 (Tổng nhánh C2: 0; N = 5, E = 5, V(G) = 2)
+Ghi chú: coverage.py không ghi nhận nhánh giữa các dòng (C2 = N/A); xem danh sách điều kiện con bên dưới.
+
+START → 1
+1   L127: if not change_password_after_reset(   đúng → 2   sai → 3
+2   L130: return self.token_invalid() # pragma: no cover   → EXIT
+3   L131–132: messages.success(self.request, phrases.cfp.a… … return redirect(   → EXIT

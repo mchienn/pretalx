@@ -1,0 +1,7 @@
+Số điểm rẽ nhánh: 0 (Tổng nhánh C2: 0; N = 5, E = 5, V(G) = 2)
+Ghi chú: coverage.py không ghi nhận nhánh giữa các dòng (C2 = N/A); xem danh sách điều kiện con bên dưới.
+
+START → 1
+1   L82–88: context_kwargs = {**(context_kwargs or {}), … … subject = format_map(subject_template, conte…   nhánh → 2   ngoại lệ → 3
+2   L89–100: text = format_map(text_template, context, mo… … return QueuedMail(   → EXIT
+3   L93–94: except KeyError as e: … raise SendMailException(   → EXIT

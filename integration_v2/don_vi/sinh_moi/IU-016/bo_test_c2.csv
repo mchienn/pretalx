@@ -1,0 +1,3 @@
+﻿Test Case ID,Path,Test,Test Path,Nhánh mục tiêu,Input,EO,Nhánh phủ,Result
+IU-016-WB-01,P1,test_c2_p1_ok,START → 1 → 2 → EXIT,Đường render thành công,"render_to_mail(subject_template=""s"", text_template=""t"")","QueuedMail subject ""s"", text ""t"", text_html ""B""",— (không có nhánh đo được),Pass
+IU-016-WB-02,P2,test_c2_p2_keyerror,START → 1 → 2 → EXIT ; START → 1 → 3 → EXIT,Đường ngoại lệ KeyError,"render_to_mail(...), format_map ném KeyError",Ném SendMailException,— (không có nhánh đo được),Pass

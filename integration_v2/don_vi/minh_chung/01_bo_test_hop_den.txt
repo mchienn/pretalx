@@ -1,0 +1,23 @@
+........................................................................ [ 31%]
+........................................................................ [ 62%]
+........................................................................ [ 93%]
+................                                                         [100%]
+============================== warnings summary ===============================
+Integration_v2\don_vi\bo_test_hop_den\test_V2_171_delivery_text.py:16
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Integration_v2\don_vi\bo_test_hop_den\test_V2_171_delivery_text.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Integration_v2\don_vi\bo_test_hop_den\test_V2_215_SubmitterAccessCodeViewSet_perform_destroy.py:24
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Integration_v2\don_vi\bo_test_hop_den\test_V2_215_SubmitterAccessCodeViewSet_perform_destroy.py:24: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Integration_v2\don_vi\bo_test_hop_den\test_V2_227_VerifyView_get_success_url.py:18
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Integration_v2\don_vi\bo_test_hop_den\test_V2_227_VerifyView_get_success_url.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+Integration_v2\don_vi\bo_test_hop_den\test_V2_359_submitters_for_event.py:22
+  E:\Code\kiemthu\pretalx\kiemthu_tests\Integration_v2\don_vi\bo_test_hop_den\test_V2_359_submitters_for_event.py:22: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+232 passed, 4 warnings in 1.37s

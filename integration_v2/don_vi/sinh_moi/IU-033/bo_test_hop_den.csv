@@ -1,0 +1,5 @@
+﻿Test Case ID,Test,Kỹ thuật,Biến / Vùng / Biên,Precondition,Input,EO,RO,Result
+IU-033-BB-01,test_bb_01_all_nom,Phân hoạch,All-nom: submissions None (P1),Không,question_scope_speakers(E),"submitters_for_event(E, include_bare=True), không lọc thêm",Đúng như kết quả mong đợi,Pass
+IU-033-BB-02,test_bb_02_some,Phân hoạch,submissions: P2 (có 2 đề xuất),Không,"question_scope_speakers(E, [""S1"", ""S2""])","submitters_for_event(E) rồi filter(submissions__in=[""S1"", ""S2""]).distinct()",Đúng như kết quả mong đợi,Pass
+IU-033-BB-03,test_bb_03_len_0,Biên,"Số phần tử submissions = 0 (B, danh sách rỗng)",Không,"question_scope_speakers(E, [])",submitters_for_event(E).filter(submissions__in=[]).distinct(),Đúng như kết quả mong đợi,Pass
+IU-033-BB-04,test_bb_04_len_1,Cận biên,Số phần tử submissions = 1 (B+1),Không,"question_scope_speakers(E, [""S1""])","filter(submissions__in=[""S1""]).distinct()",Đúng như kết quả mong đợi,Pass

@@ -1,0 +1,32 @@
+{
+  "unit_id": "IU-013",
+  "nguon": "sinh_moi",
+  "qualified_name": "build_trusted_mail",
+  "source_file": "src/pretalx/mail/domain/render.py",
+  "cum": [
+    "C1",
+    "C3"
+  ],
+  "vai_tro": "ca_hai",
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_013_build_trusted_mail.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_013_build_trusted_mail.py"
+  },
+  "cau_hinh_coverage": "pyproject.toml (pretalx)",
+  "hop_den": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "failed_cases": []
+  },
+  "c2": {
+    "pytest_total": 1,
+    "pytest_passed": 1,
+    "vg": 1,
+    "covered_branches": 0,
+    "total_branches": 0,
+    "c2_pct": null,
+    "statements_hit": 0,
+    "statements_total": 0
+  }
+}

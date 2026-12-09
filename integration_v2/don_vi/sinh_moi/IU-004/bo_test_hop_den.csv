@@ -1,0 +1,6 @@
+﻿Test Case ID,Test,Kỹ thuật,Biến / Vùng / Biên,Precondition,Input,EO,RO,Result
+IU-004-BB-01,test_bb_01_all_nom,Phân hoạch,All-nom: liên kết markdown tuyệt đối (P1),Không,"render_markdown_abslinks(""Xem [trang](https://example.com/a)"")","Thẻ <a> có href=""https://example.com/a"", không có ""/redirect/""",Đúng như kết quả mong đợi,Pass
+IU-004-BB-02,test_bb_02_bare_url,Phân hoạch,text: P2 (URL trần),Không,"render_markdown_abslinks(""Vào https://example.org nhé"")","Có liên kết tới ""https://example.org"", không có ""/redirect/""",Đúng như kết quả mong đợi,Pass
+IU-004-BB-03,test_bb_03_dangerous_tag,Phân hoạch,text: P3 (thẻ nguy hiểm),Không,"render_markdown_abslinks(""<script>x()</script>"")","Không chứa ""<script>""",Đúng như kết quả mong đợi,Pass
+IU-004-BB-04,test_bb_04_len_0,Biên,Độ dài text = 0 (B),Không,"render_markdown_abslinks("""")","""""",Đúng như kết quả mong đợi,Pass
+IU-004-BB-05,test_bb_05_len_1,Cận biên,Độ dài text = 1 (B+1),Không,"render_markdown_abslinks(""y"")","HTML chứa ""y""",Đúng như kết quả mong đợi,Pass

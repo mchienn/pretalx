@@ -1,0 +1,9 @@
+﻿Test Case ID,Test,Kỹ thuật,Biến / Vùng / Biên,Precondition,Input,EO,RO,Result
+IU-028-BB-01,test_bb_01_all_nom,Phân hoạch,All-nom (P1),1 đội reviewer,"is_reviewer(user đăng nhập, obj có event)","True; gọi user_reviewer_teams_in_event(user, obj.event)",Đúng như kết quả mong đợi,Pass
+IU-028-BB-02,test_bb_02_user_none,Phân hoạch,user: I1 (None),Không,"is_reviewer(None, obj)",False; không gọi tra cứu đội,Đúng như kết quả mong đợi,Pass
+IU-028-BB-03,test_bb_03_anonymous,Phân hoạch,user: I2 (ẩn danh),Không,"is_reviewer(user ẩn danh, obj)",False,Đúng như kết quả mong đợi,Pass
+IU-028-BB-04,test_bb_04_obj_none,Phân hoạch,obj: I3 (None),Không,"is_reviewer(user, None)",False,Đúng như kết quả mong đợi,Pass
+IU-028-BB-05,test_bb_05_obj_without_event,Phân hoạch,obj: I4 (không có thuộc tính event),Không,"is_reviewer(user, obj(name=""x""))",False,Đúng như kết quả mong đợi,Pass
+IU-028-BB-06,test_bb_06_event_none,Phân hoạch,obj.event: I5 (None),Không,"is_reviewer(user, obj(event=None))",False,Đúng như kết quả mong đợi,Pass
+IU-028-BB-07,test_bb_07_teams_0,Biên,Số đội reviewer = 0 (B),tra cứu → [],"is_reviewer(user, obj)",False,Đúng như kết quả mong đợi,Pass
+IU-028-BB-08,test_bb_08_teams_2,Cận biên,Số đội reviewer = 2 (B+2),"tra cứu → [T1, T2]","is_reviewer(user, obj)",True,Đúng như kết quả mong đợi,Pass

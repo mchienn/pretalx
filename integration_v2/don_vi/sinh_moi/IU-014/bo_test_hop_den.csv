@@ -1,0 +1,6 @@
+﻿Test Case ID,Test,Kỹ thuật,Biến / Vùng / Biên,Precondition,Input,EO,RO,Result
+IU-014-BB-01,test_bb_01_all_nom,Phân hoạch,All-nom (P1),Không,"delivery_html(mail(event có, chữ ký ""Ban tổ chức"", màu ""#112233"", locale ""vi""))","""HTML"" render từ ""mail/mailwrapper.html""; body ""<p>BODY</p>"", color ""#112233"", signature ""Ban tổ chức"", rtl False, subject ""Xin chào""",Đúng như kết quả mong đợi,Pass
+IU-014-BB-02,test_bb_02_event_none,Phân hoạch,event: P2 (None),Không,delivery_html(mail(event=None)),signature None; color = settings.DEFAULT_EVENT_PRIMARY_COLOR,Đúng như kết quả mong đợi,Pass
+IU-014-BB-03,test_bb_03_signature_prefix,Phân hoạch,"Chữ ký: P3 (có tiền tố ""-- "")",Không,"delivery_html(mail(chữ ký "" -- Ban tổ chức ""))","signature ""Ban tổ chức""",Đúng như kết quả mong đợi,Pass
+IU-014-BB-04,test_bb_04_no_color,Phân hoạch,primary_color: P4 (rỗng),Không,"delivery_html(mail(màu """"))",color = settings.DEFAULT_EVENT_PRIMARY_COLOR,Đúng như kết quả mong đợi,Pass
+IU-014-BB-05,test_bb_05_rtl,Phân hoạch,"locale: P5 (RTL ""ar"")",Không,"delivery_html(mail(locale=""ar""))",rtl True,Đúng như kết quả mong đợi,Pass

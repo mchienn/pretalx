@@ -1,0 +1,42 @@
+{
+  "uid": "IU-008",
+  "qualified_name": "build_login_redirect_url",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/views/redirect.py",
+  "short_file": "common/views/redirect.py",
+  "module_import": "pretalx.common.views.redirect",
+  "line_start": 76,
+  "line_end": 89,
+  "cc": 0,
+  "batch": "",
+  "signature": "def build_login_redirect_url(event, return_path, *, fragment=None, orga=False, absolute=False, extra_params='')",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.urls import reverse",
+    "from urllib.parse import quote"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "quote",
+    "reverse",
+    "str",
+    "url.full"
+  ],
+  "environment_dependencies": [],
+  "tich_hop": {
+    "cum": [
+      "C2"
+    ],
+    "vai_tro": "duoc_goi",
+    "cho_noi": [
+      "C2: cfp.views.auth.VerifyView.get_success_url -> common.views.redirect.build_login_redirect_url (L51)"
+    ]
+  },
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_008_build_login_redirect_url.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_008_build_login_redirect_url.py"
+  }
+}

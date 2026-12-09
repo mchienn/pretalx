@@ -1,0 +1,4 @@
+﻿Test Case ID,Test,Kỹ thuật,Biến / Vùng / Biên,Precondition,Input,EO,RO,Result
+IU-006-BB-01,test_bb_01_all_nom,Phân hoạch,All-nom: url tương đối (P1),Không,"htmx_redirect(""/democon/me/"")","status 286, header HX-Redirect = ""/democon/me/"", thân rỗng",Đúng như kết quả mong đợi,Pass
+IU-006-BB-02,test_bb_02_absolute,Phân hoạch,url: P2 (URL tuyệt đối),Không,"htmx_redirect(""https://pretalx.example/orga/"")","HX-Redirect = ""https://pretalx.example/orga/""",Đúng như kết quả mong đợi,Pass
+IU-006-BB-03,test_bb_03_object,Phân hoạch,url: P3 (đối tượng không phải str),Không,"htmx_redirect(Obj()) với str(Obj()) = ""/x/""","HX-Redirect = ""/x/""",Đúng như kết quả mong đợi,Pass

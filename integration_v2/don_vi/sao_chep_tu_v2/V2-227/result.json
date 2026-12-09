@@ -1,0 +1,41 @@
+{
+  "v2_uid": "V2-227",
+  "legacy_uid": null,
+  "qualified_name": "VerifyView.get_success_url",
+  "source_file": "src/pretalx/cfp/views/auth.py",
+  "line_start": 45,
+  "line_end": 51,
+  "stratum": "V(G) 2",
+  "vg": 2,
+  "status": "completed",
+  "test_files": {
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_227_VerifyView_get_success_url.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_227_VerifyView_get_success_url.py"
+  },
+  "visual_reports": {
+    "tool": "coverage.py (official html_report with show_contexts=True)",
+    "c2_unit_html": "units_v2/V2-227/c2_html/z_1a220b022d30e5ee_auth_py.html#t45",
+    "c2_unit_index_html": "units_v2/V2-227/c2_html/index.html",
+    "c2_all_index_html": "reports/unitv2/c2_html/index.html"
+  },
+  "blackbox_result": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "pass_rate_pct": 100.0,
+    "fail_rate_pct": 0.0,
+    "weak_ect_tcs": 3,
+    "robust_bva_tcs": 0,
+    "failed_cases": []
+  },
+  "whitebox_c2_result": {
+    "pytest_total": 3,
+    "pytest_passed": 3,
+    "pytest_failed": 0,
+    "pytest_pass_rate_pct": 100.0,
+    "covered_branches": 2,
+    "total_branches": 2,
+    "c2_pct": 100.0,
+    "wb_selected_tcs": 2
+  }
+}

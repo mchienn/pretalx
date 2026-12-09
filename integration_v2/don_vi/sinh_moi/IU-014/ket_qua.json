@@ -1,0 +1,31 @@
+{
+  "unit_id": "IU-014",
+  "nguon": "sinh_moi",
+  "qualified_name": "delivery_html",
+  "source_file": "src/pretalx/mail/domain/render.py",
+  "cum": [
+    "C3"
+  ],
+  "vai_tro": "duoc_goi",
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_014_delivery_html.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_014_delivery_html.py"
+  },
+  "cau_hinh_coverage": "pyproject.toml (pretalx)",
+  "hop_den": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "failed_cases": []
+  },
+  "c2": {
+    "pytest_total": 3,
+    "pytest_passed": 3,
+    "vg": 3,
+    "covered_branches": 4,
+    "total_branches": 4,
+    "c2_pct": 100.0,
+    "statements_hit": 8,
+    "statements_total": 8
+  }
+}

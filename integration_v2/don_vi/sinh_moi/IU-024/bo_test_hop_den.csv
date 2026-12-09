@@ -1,0 +1,6 @@
+﻿Test Case ID,Test,Kỹ thuật,Biến / Vùng / Biên,Precondition,Input,EO,RO,Result
+IU-024-BB-01,test_bb_01_all_nom,Phân hoạch,"All-nom: token hợp lệ, tìm thấy người dùng (P1)",now() = 2026-06-15 12:00 UTC,"change_password_after_reset(""tok-123"", ""Moi#2026"")","True; change_password(U, ""Moi#2026""); lọc pw_reset_token=""tok-123"", pw_reset_time__gte=2026-06-14 12:00 UTC",Đúng như kết quả mong đợi,Pass
+IU-024-BB-02,test_bb_02_token_none,Phân hoạch,token: I1 (None),Không,"change_password_after_reset(None, ""Moi#2026"")","False; không truy vấn, không đổi mật khẩu",Đúng như kết quả mong đợi,Pass
+IU-024-BB-03,test_bb_03_not_found,Phân hoạch,Người dùng theo token: P2 (không tìm thấy / hết hạn),truy vấn → None,"change_password_after_reset(""tok-old"", ""Moi#2026"")",False; không đổi mật khẩu,Đúng như kết quả mong đợi,Pass
+IU-024-BB-04,test_bb_04_len_0,Biên,"Độ dài token = 0 (B, """")",Không,"change_password_after_reset("""", ""Moi#2026"")",False; không truy vấn,Đúng như kết quả mong đợi,Pass
+IU-024-BB-05,test_bb_05_len_1,Cận biên,"Độ dài token = 1 (B+1, ""a"")",tìm thấy người dùng,"change_password_after_reset(""a"", ""Moi#2026"")",True,Đúng như kết quả mong đợi,Pass

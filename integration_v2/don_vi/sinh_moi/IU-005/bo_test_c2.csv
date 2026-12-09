@@ -1,0 +1,5 @@
+﻿Test Case ID,Path,Test,Test Path,Nhánh mục tiêu,Input,EO,Nhánh phủ,Result
+IU-005-WB-01,P1,test_c2_p1_formatted_string,START → 1 → 2 → EXIT,L158→L159 (Đúng),"format_map(FormattedString(""a""), {})",Ném SuspiciousOperation,L158→L159 (Đúng),Pass
+IU-005-WB-02,P2,test_c2_p2_non_str_mapping,START → 1 → 3 → 4 → 5 → 9 → 10 → EXIT,L158→L162 (Sai); L162→L163 (Đúng); L164→L171 (Sai),"format_map(42, {})","""42""",L158→L162 (Sai); L162→L163 (Đúng); L164→L171 (Sai),Pass
+IU-005-WB-03,P3,test_c2_p3_safeformatter_wrong_formatter,START → 1 → 3 → 5 → 6 → 7 → EXIT,L162→L164 (Sai); L164→L165 (Đúng); L165→L166 (Đúng),"format_map(""x"", SafeFormatter({}), formatter=Sub)",Ném TypeError,L158→L162 (Sai); L162→L164 (Sai); L164→L165 (Đúng); L165→L166 (Đúng),Pass
+IU-005-WB-04,P4,test_c2_p4_safeformatter_ok,START → 1 → 3 → 5 → 6 → 8 → 10 → EXIT,L164→L165 (Đúng); L165→L169 (Sai),"format_map(""{a}"", SafeFormatter({""a"": ""<i>""}), mode=MODE_HTML)","""&lt;i&gt;""",L158→L162 (Sai); L162→L164 (Sai); L164→L165 (Đúng); L165→L169 (Sai),Pass

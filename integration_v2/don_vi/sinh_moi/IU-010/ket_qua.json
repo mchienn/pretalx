@@ -1,0 +1,31 @@
+{
+  "unit_id": "IU-010",
+  "nguon": "sinh_moi",
+  "qualified_name": "user_reviewer_teams_in_event",
+  "source_file": "src/pretalx/event/domain/queries/team.py",
+  "cum": [
+    "C4"
+  ],
+  "vai_tro": "duoc_goi",
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_010_user_reviewer_teams_in_event.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_010_user_reviewer_teams_in_event.py"
+  },
+  "cau_hinh_coverage": "pyproject.toml (pretalx)",
+  "hop_den": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "failed_cases": []
+  },
+  "c2": {
+    "pytest_total": 1,
+    "pytest_passed": 1,
+    "vg": 1,
+    "covered_branches": 0,
+    "total_branches": 0,
+    "c2_pct": null,
+    "statements_hit": 1,
+    "statements_total": 1
+  }
+}

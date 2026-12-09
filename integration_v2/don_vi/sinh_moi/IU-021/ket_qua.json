@@ -1,0 +1,31 @@
+{
+  "unit_id": "IU-021",
+  "nguon": "sinh_moi",
+  "qualified_name": "create_connection",
+  "source_file": "src/pretalx/mail/smtp.py",
+  "cum": [
+    "C3"
+  ],
+  "vai_tro": "goi",
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_021_create_connection.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_021_create_connection.py"
+  },
+  "cau_hinh_coverage": "coverage_khong_loai_noqa.toml",
+  "hop_den": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "failed_cases": []
+  },
+  "c2": {
+    "pytest_total": 6,
+    "pytest_passed": 6,
+    "vg": 10,
+    "covered_branches": 16,
+    "total_branches": 16,
+    "c2_pct": 100.0,
+    "statements_hit": 30,
+    "statements_total": 30
+  }
+}

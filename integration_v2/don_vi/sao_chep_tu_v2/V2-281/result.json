@@ -1,0 +1,41 @@
+{
+  "v2_uid": "V2-281",
+  "legacy_uid": null,
+  "qualified_name": "get_htmx_current_url",
+  "source_file": "src/pretalx/common/views/helpers.py",
+  "line_start": 35,
+  "line_end": 42,
+  "stratum": "V(G) 2",
+  "vg": 2,
+  "status": "completed",
+  "test_files": {
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_281_get_htmx_current_url.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_281_get_htmx_current_url.py"
+  },
+  "visual_reports": {
+    "tool": "coverage.py (official html_report with show_contexts=True)",
+    "c2_unit_html": "units_v2/V2-281/c2_html/z_6167172d08797458_helpers_py.html#t35",
+    "c2_unit_index_html": "units_v2/V2-281/c2_html/index.html",
+    "c2_all_index_html": "reports/unitv2/c2_html/index.html"
+  },
+  "blackbox_result": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "pass_rate_pct": 100.0,
+    "fail_rate_pct": 0.0,
+    "weak_ect_tcs": 5,
+    "robust_bva_tcs": 0,
+    "failed_cases": []
+  },
+  "whitebox_c2_result": {
+    "pytest_total": 3,
+    "pytest_passed": 3,
+    "pytest_failed": 0,
+    "pytest_pass_rate_pct": 100.0,
+    "covered_branches": 2,
+    "total_branches": 2,
+    "c2_pct": 100.0,
+    "wb_selected_tcs": 2
+  }
+}

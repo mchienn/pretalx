@@ -1,0 +1,7 @@
+Số điểm rẽ nhánh: 0 (Tổng nhánh C2: 0; N = 5, E = 5, V(G) = 2)
+Ghi chú: coverage.py không ghi nhận nhánh giữa các dòng (C2 = N/A); xem danh sách điều kiện con bên dưới.
+
+START → 1
+1   L157: if mail.text_html is not None:   đúng → 2   sai → 3
+2   L162: return mark_safe(mail.text_html) # noqa: S308 -- rendered via render_mail_body at creat…   → EXIT
+3   L172: return render_markdown_abslinks(mail.text)   → EXIT

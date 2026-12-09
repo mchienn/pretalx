@@ -1,0 +1,4 @@
+﻿Test Case ID,Test,Kỹ thuật,Biến / Vùng / Biên,Precondition,Input,EO,RO,Result
+IU-020-BB-01,test_bb_01_all_nom,Phân hoạch,All-nom (P1),Không,"CustomSMTPBackend(host=""smtp.example.org"", port=587, username=""u"", password=""p"", use_tls=True, use_ssl=False, timeout=600)","alias ""event""; các thuộc tính đúng như truyền vào; chưa có kết nối (connection None)",Đúng như kết quả mong đợi,Pass
+IU-020-BB-02,test_bb_02_ssl,Phân hoạch,"use_tls/use_ssl: P2 (chỉ SSL, cổng 465)",Không,"CustomSMTPBackend(…, port=465, use_tls=False, use_ssl=True)","use_ssl True, use_tls False, port 465",Đúng như kết quả mong đợi,Pass
+IU-020-BB-03,test_bb_03_tls_and_ssl,Phân hoạch,use_tls/use_ssl: I1 (cùng True),Không,"CustomSMTPBackend(…, use_tls=True, use_ssl=True)",Ném InvalidMailer (ImproperlyConfigured),Đúng như kết quả mong đợi,Pass

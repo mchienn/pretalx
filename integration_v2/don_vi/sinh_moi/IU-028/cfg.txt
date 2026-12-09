@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L17–20: from pretalx.event.domain.queries.team impor… … if not user or user.is_anonymous or not obj …   đúng → 2   sai → 3
+2   L21: return False   → EXIT
+3   L25: return bool(user_reviewer_teams_in_event(user, event))   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L20→L21 (Đúng)
+  2. L20→L25 (Sai)

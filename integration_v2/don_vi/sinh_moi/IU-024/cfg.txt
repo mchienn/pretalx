@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L201: if not token:   đúng → 2   sai → 3
+2   L202: return False   → EXIT
+3   L203–208: user = ( … if user is None:   đúng → 4   sai → 5
+4   L209: return False   → EXIT
+5   L210–211: change_password(user, new_password) … return True   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L201→L202 (Đúng)
+  2. L201→L203 (Sai)
+  3. L208→L209 (Đúng)
+  4. L208→L210 (Sai)

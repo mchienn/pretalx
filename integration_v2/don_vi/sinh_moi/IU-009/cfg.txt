@@ -1,0 +1,14 @@
+Số điểm rẽ nhánh: 2 (Tổng nhánh C2: 4; N = 7, E = 8, V(G) = 3)
+
+START → 1
+1   L96–100: params = request.GET.copy() … if htmx and (current_url := get_htmx_current…   đúng → 2   sai → 3
+2   L103: next_url, extra_params = current_url, ""   → 3
+3   L104–111: login_url = build_login_redirect_url( … if htmx:   đúng → 4   sai → 5
+4   L112: return htmx_redirect(login_url)   → EXIT
+5   L113: return redirect(login_url)   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L100→L103 (Đúng)
+  2. L100→L104 (Sai)
+  3. L111→L112 (Đúng)
+  4. L111→L113 (Sai)

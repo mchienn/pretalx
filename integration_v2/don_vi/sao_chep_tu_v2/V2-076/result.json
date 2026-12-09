@@ -1,0 +1,41 @@
+{
+  "v2_uid": "V2-076",
+  "legacy_uid": null,
+  "qualified_name": "should_block_access",
+  "source_file": "src/pretalx/common/ssrf.py",
+  "line_start": 30,
+  "line_end": 46,
+  "stratum": "V(G) 5+",
+  "vg": 5,
+  "status": "completed",
+  "test_files": {
+    "hop_den": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_076_should_block_access.py",
+    "c2": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_076_should_block_access.py"
+  },
+  "visual_reports": {
+    "tool": "coverage.py (official html_report with show_contexts=True)",
+    "c2_unit_html": "units_v2/V2-076/c2_html/z_38bb232953602a43_ssrf_py.html#t30",
+    "c2_unit_index_html": "units_v2/V2-076/c2_html/index.html",
+    "c2_all_index_html": "reports/unitv2/c2_html/index.html"
+  },
+  "blackbox_result": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "pass_rate_pct": 100.0,
+    "fail_rate_pct": 0.0,
+    "weak_ect_tcs": 8,
+    "robust_bva_tcs": 7,
+    "failed_cases": []
+  },
+  "whitebox_c2_result": {
+    "pytest_total": 5,
+    "pytest_passed": 5,
+    "pytest_failed": 0,
+    "pytest_pass_rate_pct": 100.0,
+    "covered_branches": 8,
+    "total_branches": 8,
+    "c2_pct": 100.0,
+    "wb_selected_tcs": 4
+  }
+}

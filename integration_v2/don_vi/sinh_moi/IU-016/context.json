@@ -1,0 +1,59 @@
+{
+  "uid": "IU-016",
+  "qualified_name": "render_to_mail",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/domain/render.py",
+  "short_file": "mail/domain/render.py",
+  "module_import": "pretalx.mail.domain.render",
+  "line_start": 61,
+  "line_end": 102,
+  "cc": 0,
+  "batch": "",
+  "signature": "def render_to_mail(*, subject_template, text_template, event=None, locale=None, safe_extra_context=None, context_kwargs=None)",
+  "decorators": [],
+  "docstring": "Render raw subject/text strings against the placeholder context\nand return an unsaved :class:`QueuedMail`. Use this for ad-hoc\ncontent (system mails, on-the-fly invitations); for organiser-managed\n:class:`MailTemplate`s, prefer :func:`render_template_to_mail`.\n\n``event`` may be ``None`` for global system mails (password resets,\norganiser team invites). If set, it is injected into the context.\n\nRecipient and envelope fields (``to``, ``reply_to``, ``bcc``,\n``template``) are not rendering inputs and are left for the caller\nto set on the returned mail before persisting or dispatching.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.utils.translation import override",
+    "from pretalx.common.exceptions import SendMailException",
+    "from pretalx.common.templatetags.rich_text import render_mail_body",
+    "from pretalx.common.text.formatting import FormattedString",
+    "from pretalx.common.text.formatting import MODE_HTML",
+    "from pretalx.common.text.formatting import MODE_PLAIN",
+    "from pretalx.common.text.formatting import format_map",
+    "from pretalx.mail.domain.context import get_mail_context",
+    "from pretalx.mail.models import QueuedMail"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "FormattedString",
+    "QueuedMail",
+    "SendMailException",
+    "format_map",
+    "get_mail_context",
+    "override",
+    "render_mail_body",
+    "truncate_subject"
+  ],
+  "environment_dependencies": [],
+  "tich_hop": {
+    "cum": [
+      "C3"
+    ],
+    "vai_tro": "goi",
+    "cho_noi": [
+      "C3: mail.domain.render.render_to_mail -> common.templatetags.rich_text.render_mail_body (L90)",
+      "C3: mail.domain.render.render_to_mail -> common.text.formatting.FormattedString (L98)",
+      "C3: mail.domain.render.render_to_mail -> common.text.formatting.format_map (L88)",
+      "C3: mail.domain.render.render_to_mail -> common.text.formatting.format_map (L89)",
+      "C3: mail.domain.render.render_to_mail -> common.text.formatting.format_map (L91)",
+      "C3: mail.domain.render.render_to_mail -> mail.domain.context.get_mail_context (L84)",
+      "C3: mail.domain.render.render_to_mail -> mail.models.QueuedMail (L100)"
+    ]
+  },
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_016_render_to_mail.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_016_render_to_mail.py"
+  }
+}

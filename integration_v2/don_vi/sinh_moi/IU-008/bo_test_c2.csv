@@ -1,0 +1,3 @@
+﻿Test Case ID,Path,Test,Test Path,Nhánh mục tiêu,Input,EO,Nhánh phủ,Result
+IU-008-WB-01,P1,test_c2_p1_no_event_no_extras,START → 1 → 2 → 4 → 6 → 8 → EXIT,L79→L80 (Đúng); L84→L86 (Sai); L87→L89 (Sai),"build_login_redirect_url(None, ""/p/"")","""/orga/login/?next=/p/""",L79→L80 (Đúng); L84→L86 (Sai); L87→L89 (Sai),Pass
+IU-008-WB-02,P2,test_c2_p2_event_fragment_extra,START → 1 → 3 → 4 → 5 → 6 → 7 → 8 → EXIT,L79→L82 (Sai); L84→L85 (Đúng); L87→L88 (Đúng),"build_login_redirect_url(event, ""/p/"", fragment=""f"", orga=True, absolute=True, extra_params=""a=1"")","""https://h/orga/e/login/?next=/p/%23f&a=1""",L79→L82 (Sai); L84→L85 (Đúng); L87→L88 (Đúng),Pass

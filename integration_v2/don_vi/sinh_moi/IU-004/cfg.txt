@@ -1,0 +1,5 @@
+Số điểm rẽ nhánh: 0 (Tổng nhánh C2: 0; N = 3, E = 2, V(G) = 1)
+Ghi chú: coverage.py không ghi nhận nhánh giữa các dòng (C2 = N/A); xem danh sách điều kiện con bên dưới.
+
+START → 1
+1   L355: return render_markdown(text, cleaner=abslink_cleaner())   → EXIT

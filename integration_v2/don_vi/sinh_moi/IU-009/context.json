@@ -1,0 +1,54 @@
+{
+  "uid": "IU-009",
+  "qualified_name": "get_login_redirect",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/views/redirect.py",
+  "short_file": "common/views/redirect.py",
+  "module_import": "pretalx.common.views.redirect",
+  "line_start": 92,
+  "line_end": 113,
+  "cc": 0,
+  "batch": "",
+  "signature": "def get_login_redirect(request)",
+  "decorators": [],
+  "docstring": "Get a redirect to the best choice of login pages with\n?next= pointing at the current path (or an exising ?next).",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.shortcuts import redirect",
+    "from pretalx.common.views.helpers import get_htmx_current_url",
+    "from pretalx.common.views.helpers import htmx_redirect",
+    "from pretalx.common.views.helpers import is_htmx"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "build_login_redirect_url",
+    "get_htmx_current_url",
+    "getattr",
+    "htmx_redirect",
+    "is_htmx",
+    "params.pop",
+    "params.urlencode",
+    "redirect",
+    "request.GET.copy",
+    "request.path.startswith"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "tich_hop": {
+    "cum": [
+      "C2"
+    ],
+    "vai_tro": "goi",
+    "cho_noi": [
+      "C2: common.views.redirect.get_login_redirect -> common.views.helpers.get_htmx_current_url (L100)",
+      "C2: common.views.redirect.get_login_redirect -> common.views.helpers.htmx_redirect (L112)",
+      "C2: common.views.redirect.get_login_redirect -> common.views.helpers.is_htmx (L99)"
+    ]
+  },
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_009_get_login_redirect.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_009_get_login_redirect.py"
+  }
+}

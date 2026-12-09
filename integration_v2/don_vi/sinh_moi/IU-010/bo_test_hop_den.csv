@@ -1,0 +1,8 @@
+﻿Test Case ID,Test,Kỹ thuật,Biến / Vùng / Biên,Precondition,Input,EO,RO,Result
+IU-010-BB-01,test_bb_01_all_nom,Phân hoạch,"All-nom: 1 đội reviewer cùng tổ chức, mọi sự kiện (P1)",Không,"user_reviewer_teams_in_event(user[T1], event)",[T1],Đúng như kết quả mong đợi,Pass
+IU-010-BB-02,test_bb_02_not_reviewer,Phân hoạch,is_reviewer: P2 (False),Không,"user_reviewer_teams_in_event(user[T(rev=False)], event)",[],Đúng như kết quả mong đợi,Pass
+IU-010-BB-03,test_bb_03_other_organiser,Phân hoạch,organiser_id: P3 (khác tổ chức),Không,"user_reviewer_teams_in_event(user[T(org=2)], event)",[],Đúng như kết quả mong đợi,Pass
+IU-010-BB-04,test_bb_04_limited_contains,Phân hoạch,"limit_event_pks: P4 (giới hạn, chứa event.pk)",Không,"user_reviewer_teams_in_event(user[T(all_events=False, pks={10})], event)",[T],Đúng như kết quả mong đợi,Pass
+IU-010-BB-05,test_bb_05_limited_not_contains,Phân hoạch,"limit_event_pks: P5 (giới hạn, không chứa event.pk)",Không,"user_reviewer_teams_in_event(user[T(all_events=False, pks={11})], event)",[],Đúng như kết quả mong đợi,Pass
+IU-010-BB-06,test_bb_06_count_0,Biên,Số đội = 0 (B),Không,"user_reviewer_teams_in_event(user[], event)",[],Đúng như kết quả mong đợi,Pass
+IU-010-BB-07,test_bb_07_count_2,Cận biên,"Số đội = 2 (B+2, một đội thoả một không)",Không,"user_reviewer_teams_in_event(user[T1, T2(rev=False)], event)",[T1] (giữ thứ tự),Đúng như kết quả mong đợi,Pass

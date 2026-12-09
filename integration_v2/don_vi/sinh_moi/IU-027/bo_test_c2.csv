@@ -1,0 +1,3 @@
+﻿Test Case ID,Path,Test,Test Path,Nhánh mục tiêu,Input,EO,Nhánh phủ,Result
+IU-027-WB-01,P1,test_c2_p1_blocked,START → 1 → 2 → EXIT,L110→L119 (Đúng),shred_user(user có đề xuất),Ném UserDeletionError,L110→L119 (Đúng),Pass
+IU-027-WB-02,P2,test_c2_p2_delete_with_review,START → 1 → 3 → 4 → 5 → 4 → 6 → EXIT,L110→L122 (Sai); L125→L128 (lặp); L125→L129 (thoát vòng lặp),"shred_user(user không ràng buộc, 1 câu trả lời review)",review.delete(skip_log=True); user.delete(),L110→L122 (Sai); L125→L128 (lặp); L125→L129 (thoát vòng lặp),Pass

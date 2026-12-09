@@ -1,0 +1,23 @@
+Số điểm rẽ nhánh: 4 (Tổng nhánh C2: 8; N = 12, E = 15, V(G) = 5)
+
+START → 1
+1   L158: if isinstance(template, FormattedString):   đúng → 2   sai → 3
+2   L159: raise SuspiciousOperation(   → EXIT
+3   L162: if not isinstance(template, str):   đúng → 4   sai → 5
+4   L163: template = str(template)   → 5
+5   L164: if isinstance(context, SafeFormatter):   đúng → 6   sai → 9
+6   L165: if formatter is not SafeFormatter:   đúng → 7   sai → 8
+7   L166: raise TypeError(   → EXIT
+8   L169: instance = context.for_output(raise_on_missing=raise_on_missing, mode=mode)   → 10
+9   L171: instance = formatter(context, raise_on_missing, mode=mode)   → 10
+10  L172: return FormattedString(instance.format(template))   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L158→L159 (Đúng)
+  2. L158→L162 (Sai)
+  3. L162→L163 (Đúng)
+  4. L162→L164 (Sai)
+  5. L164→L165 (Đúng)
+  6. L164→L171 (Sai)
+  7. L165→L166 (Đúng)
+  8. L165→L169 (Sai)

@@ -1,0 +1,54 @@
+{
+  "uid": "IU-031",
+  "qualified_name": "send_access_code",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/submission/domain/access_code.py",
+  "short_file": "submission/domain/access_code.py",
+  "module_import": "pretalx.submission.domain.access_code",
+  "line_start": 56,
+  "line_end": 79,
+  "cc": 0,
+  "batch": "",
+  "signature": "def send_access_code(access_code, *, user, recipient, subject, text) -> bool",
+  "decorators": [],
+  "docstring": "Send the access-code invitation mail to the given recipient and\nrecord the action in the access code's log. Returns whether the mail\nwas handed over for delivery.\n\n``subject`` and ``text`` are organiser-authored and represent the\nfinal text; there is no placeholder rendering here.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.utils.translation import get_language",
+    "from pretalx.mail.domain.queue import save_draft",
+    "from pretalx.mail.domain.render import build_trusted_mail",
+    "from pretalx.mail.domain.send import send_draft",
+    "from pretalx.mail.enums import QueuedMailStates",
+    "from pretalx.person.domain.queries.profile import speaker_by_email"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "access_code.log_action",
+    "build_trusted_mail",
+    "get_language",
+    "mail.refresh_from_db",
+    "save_draft",
+    "send_draft",
+    "speaker_by_email"
+  ],
+  "environment_dependencies": [
+    "Đối tượng HTTP request (có thể tạo bằng make_request)"
+  ],
+  "tich_hop": {
+    "cum": [
+      "C1"
+    ],
+    "vai_tro": "goi",
+    "cho_noi": [
+      "C1: submission.domain.access_code.send_access_code -> mail.domain.queue.save_draft (L71)",
+      "C1: submission.domain.access_code.send_access_code -> mail.domain.render.build_trusted_mail (L64)",
+      "C1: submission.domain.access_code.send_access_code -> mail.domain.send.send_draft (L72)",
+      "C1: submission.domain.access_code.send_access_code -> person.domain.queries.profile.speaker_by_email (L63)"
+    ]
+  },
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_031_send_access_code.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_031_send_access_code.py"
+  }
+}

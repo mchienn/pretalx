@@ -1,0 +1,32 @@
+{
+  "unit_id": "IU-022",
+  "nguon": "sinh_moi",
+  "qualified_name": "speaker_by_email",
+  "source_file": "src/pretalx/person/domain/queries/profile.py",
+  "cum": [
+    "C1",
+    "C4"
+  ],
+  "vai_tro": "ca_hai",
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_022_speaker_by_email.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_022_speaker_by_email.py"
+  },
+  "cau_hinh_coverage": "pyproject.toml (pretalx)",
+  "hop_den": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0,
+    "failed_cases": []
+  },
+  "c2": {
+    "pytest_total": 2,
+    "pytest_passed": 2,
+    "vg": 2,
+    "covered_branches": 2,
+    "total_branches": 2,
+    "c2_pct": 100.0,
+    "statements_hit": 5,
+    "statements_total": 5
+  }
+}

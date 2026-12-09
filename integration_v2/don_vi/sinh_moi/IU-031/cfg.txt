@@ -1,0 +1,10 @@
+Số điểm rẽ nhánh: 1 (Tổng nhánh C2: 2; N = 5, E = 5, V(G) = 2)
+
+START → 1
+1   L63–74: speaker = speaker_by_email(access_code.event… … if mail.state == QueuedMailStates.DRAFT:   đúng → 2   sai → 3
+2   L75: return False   → EXIT
+3   L76–79: access_code.log_action( … return True   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L74→L75 (Đúng)
+  2. L74→L76 (Sai)

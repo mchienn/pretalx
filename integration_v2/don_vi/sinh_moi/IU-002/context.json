@@ -1,0 +1,43 @@
+{
+  "uid": "IU-002",
+  "qualified_name": "actions_by",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/domain/queries/log.py",
+  "short_file": "common/domain/queries/log.py",
+  "module_import": "pretalx.common.domain.queries.log",
+  "line_start": 48,
+  "line_end": 53,
+  "cc": 0,
+  "batch": "",
+  "signature": "def actions_by(person)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from pretalx.common.models import ActivityLog"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "ActivityLog.objects.filter",
+    "ActivityLog.objects.filter(person=person).select_related",
+    "ActivityLog.objects.filter(person=person).select_related('e…",
+    "generic_event_prefetch"
+  ],
+  "environment_dependencies": [
+    "Cơ sở dữ liệu Django ORM (@pytest.mark.django_db)"
+  ],
+  "tich_hop": {
+    "cum": [
+      "C2"
+    ],
+    "vai_tro": "duoc_goi",
+    "cho_noi": [
+      "C2: person.domain.user.shred_user -> common.domain.queries.log.actions_by (L123)"
+    ]
+  },
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_002_actions_by.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_002_actions_by.py"
+  }
+}

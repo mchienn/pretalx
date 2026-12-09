@@ -1,0 +1,51 @@
+{
+  "uid": "IU-005",
+  "qualified_name": "format_map",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/common/text/formatting.py",
+  "short_file": "common/text/formatting.py",
+  "module_import": "pretalx.common.text.formatting",
+  "line_start": 155,
+  "line_end": 172,
+  "cc": 0,
+  "batch": "",
+  "signature": "def format_map(template, context, raise_on_missing=True, mode=MODE_PLAIN, formatter=SafeFormatter)",
+  "decorators": [],
+  "docstring": "",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.core.exceptions import SuspiciousOperation"
+  ],
+  "module_symbols_referenced": {
+    "FormattedString": "class FormattedString(...)",
+    "MODE_PLAIN": "MODE_PLAIN = 1",
+    "SafeFormatter": "class SafeFormatter(...)"
+  },
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "FormattedString",
+    "SuspiciousOperation",
+    "TypeError",
+    "context.for_output",
+    "formatter",
+    "instance.format",
+    "isinstance",
+    "str"
+  ],
+  "environment_dependencies": [],
+  "tich_hop": {
+    "cum": [
+      "C3"
+    ],
+    "vai_tro": "duoc_goi",
+    "cho_noi": [
+      "C3: mail.domain.render.render_to_mail -> common.text.formatting.format_map (L88)",
+      "C3: mail.domain.render.render_to_mail -> common.text.formatting.format_map (L89)",
+      "C3: mail.domain.render.render_to_mail -> common.text.formatting.format_map (L91)"
+    ]
+  },
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_005_format_map.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_005_format_map.py"
+  }
+}

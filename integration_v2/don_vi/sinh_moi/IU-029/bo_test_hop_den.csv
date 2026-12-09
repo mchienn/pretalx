@@ -1,0 +1,3 @@
+﻿Test Case ID,Test,Kỹ thuật,Biến / Vùng / Biên,Precondition,Input,EO,RO,Result
+IU-029-BB-01,test_bb_01_all_nom,Phân hoạch,All-nom: chưa dùng (P1),submissions.exists() → False,can_delete_access_code(code),True,Đúng như kết quả mong đợi,Pass
+IU-029-BB-02,test_bb_02_used,Phân hoạch,Đã dùng: P2,submissions.exists() → True,can_delete_access_code(code),False,Đúng như kết quả mong đợi,Pass

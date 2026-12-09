@@ -1,0 +1,40 @@
+{
+  "uid": "IU-015",
+  "qualified_name": "delivery_html_body",
+  "unit_type": "hàm",
+  "source_file": "src/pretalx/mail/domain/render.py",
+  "short_file": "mail/domain/render.py",
+  "module_import": "pretalx.mail.domain.render",
+  "line_start": 151,
+  "line_end": 172,
+  "cc": 0,
+  "batch": "",
+  "signature": "def delivery_html_body(mail)",
+  "decorators": [],
+  "docstring": "Return the sanitised HTML body of ``mail`` — the same markup the\nrecipient will see, without the outer mail-wrapper layout. The\ninner part of :func:`delivery_html`; also used directly by the\norganiser outbox / mail-log preview views, so the preview matches\nthe delivered body byte-for-byte.",
+  "enclosing_class": null,
+  "imports_referenced": [
+    "from django.utils.safestring import mark_safe",
+    "from pretalx.common.templatetags.rich_text import render_markdown_abslinks"
+  ],
+  "module_symbols_referenced": {},
+  "self_attributes_accessed": [],
+  "calls_made": [
+    "mark_safe",
+    "render_markdown_abslinks"
+  ],
+  "environment_dependencies": [],
+  "tich_hop": {
+    "cum": [
+      "C3"
+    ],
+    "vai_tro": "goi",
+    "cho_noi": [
+      "C3: mail.domain.render.delivery_html_body -> common.templatetags.rich_text.render_markdown_abslinks (L172)"
+    ]
+  },
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_015_delivery_html_body.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_015_delivery_html_body.py"
+  }
+}

@@ -1,0 +1,2 @@
+﻿Test Case ID,Path,Test,Test Path,Nhánh mục tiêu,Input,EO,Nhánh phủ,Result
+IU-002-WB-01,P1,test_c2_p1_single_path,START → 1 → EXIT,Đường duy nhất,"actions_by(None), generic_event_prefetch → stub","QuerySet ActivityLog, select_related ""event""",— (không có nhánh đo được),Pass

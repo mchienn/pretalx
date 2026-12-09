@@ -1,0 +1,4 @@
+﻿Test Case ID,Test,Kỹ thuật,Biến / Vùng / Biên,Precondition,Input,EO,RO,Result
+IU-030-BB-01,test_bb_01_all_nom,Phân hoạch,All-nom: còn lượt (P1),bản ghi khoá có redemptions_valid=True,redeem_access_code(code(pk=3)),"update(redeemed=F(""redeemed"") + 1) trên pk=3; refresh_from_db(fields=[""redeemed""]); trả None",Đúng như kết quả mong đợi,Pass
+IU-030-BB-02,test_bb_02_no_redemptions,Phân hoạch,Lượt dùng: I1 (hết lượt),redemptions_valid=False,redeem_access_code(code),"Ném SubmissionError ""This access code can no longer be used.""; không update",Đúng như kết quả mong đợi,Pass
+IU-030-BB-03,test_bb_03_not_found,Phân hoạch,Bản ghi khoá: I2 (không tìm thấy),truy vấn → None,redeem_access_code(code),Ném SubmissionError; không update,Đúng như kết quả mong đợi,Pass

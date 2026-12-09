@@ -1,0 +1,116 @@
+{
+  "unit_id": "V2-281",
+  "nguon": "sao_chep_tu_v2",
+  "ly_do": "Đơn vị đã có trong 400 unit v2: dùng lại đặc tả và hai bộ test, không viết lại.",
+  "commit_khi_sao_chep": "4fad85873",
+  "tep": [
+    {
+      "tu": "units_v2/V2-281/bo_test_c2.csv",
+      "den": "integration_v2/don_vi/sao_chep_tu_v2/V2-281/bo_test_c2.csv",
+      "sha256": "788408bf2bcdd50ec6c157507330104e5d989c58fa9d063a7deec147d9792dd0",
+      "giong_ban_goc": true
+    },
+    {
+      "tu": "units_v2/V2-281/bo_test_c2.md",
+      "den": "integration_v2/don_vi/sao_chep_tu_v2/V2-281/bo_test_c2.md",
+      "sha256": "f7fdbc7ddf6aa7b02972bc4a26982b40ed2bae474b8441cbd88d55d0f9c267db",
+      "giong_ban_goc": true
+    },
+    {
+      "tu": "units_v2/V2-281/bo_test_hop_den.csv",
+      "den": "integration_v2/don_vi/sao_chep_tu_v2/V2-281/bo_test_hop_den.csv",
+      "sha256": "2c7f4109fec24e63f37e1e4ea3926c41ac306f8aa91761a3d5ae73832b2f690f",
+      "giong_ban_goc": true
+    },
+    {
+      "tu": "units_v2/V2-281/bo_test_hop_den.md",
+      "den": "integration_v2/don_vi/sao_chep_tu_v2/V2-281/bo_test_hop_den.md",
+      "sha256": "fcf47be44b8268691d1c519f10b977fdf5086de7d86aa312456cde43fb801a0f",
+      "giong_ban_goc": true
+    },
+    {
+      "tu": "units_v2/V2-281/cfg.txt",
+      "den": "integration_v2/don_vi/sao_chep_tu_v2/V2-281/cfg.txt",
+      "sha256": "58aae7bd09e7ec89e0afcd4157dfc85b3b62840c73fbc965082f71859512681f",
+      "giong_ban_goc": true
+    },
+    {
+      "tu": "units_v2/V2-281/chay_unit.ps1",
+      "den": "integration_v2/don_vi/sao_chep_tu_v2/V2-281/chay_unit.ps1",
+      "sha256": "a42f324658d00356195ea9be72e47cc84810e4246b8631f5743cbe2ba5778420",
+      "giong_ban_goc": true
+    },
+    {
+      "tu": "units_v2/V2-281/context.json",
+      "den": "integration_v2/don_vi/sao_chep_tu_v2/V2-281/context.json",
+      "sha256": "5d4137c474a18493bd6b59cf91359a1f68b9ac9b0cfc993255312ef4644b5c19",
+      "giong_ban_goc": true
+    },
+    {
+      "tu": "units_v2/V2-281/dac_ta.md",
+      "den": "integration_v2/don_vi/sao_chep_tu_v2/V2-281/dac_ta.md",
+      "sha256": "929865e49ea3e8baeda05b8b86b5849e72a65ba959fdbb10822f94b4892d58dd",
+      "giong_ban_goc": true
+    },
+    {
+      "tu": "units_v2/V2-281/prompt_dac_ta.md",
+      "den": "integration_v2/don_vi/sao_chep_tu_v2/V2-281/prompt_dac_ta.md",
+      "sha256": "fde70dc273a1f04726bd002d9c9899f8c3a6b7d642737585443ba88ded908eb6",
+      "giong_ban_goc": true
+    },
+    {
+      "tu": "units_v2/V2-281/prompt_hop_den.md",
+      "den": "integration_v2/don_vi/sao_chep_tu_v2/V2-281/prompt_hop_den.md",
+      "sha256": "66c63dc1d7c6fa37550119b9bf5dfe85b882b3fed081901eac84bd606ebafec8",
+      "giong_ban_goc": true
+    },
+    {
+      "tu": "units_v2/V2-281/prompt_hop_trang.md",
+      "den": "integration_v2/don_vi/sao_chep_tu_v2/V2-281/prompt_hop_trang.md",
+      "sha256": "e370b550e9bd961b6031220004826fa50a8a97219c9a2b3091933c16562fccb4",
+      "giong_ban_goc": true
+    },
+    {
+      "tu": "units_v2/V2-281/response_blackbox.md",
+      "den": "integration_v2/don_vi/sao_chep_tu_v2/V2-281/response_blackbox.md",
+      "sha256": "e40b2b9d81b6d413383732a99c51691ef371816ca24a866202404940490e2384",
+      "giong_ban_goc": true
+    },
+    {
+      "tu": "units_v2/V2-281/response_spec.md",
+      "den": "integration_v2/don_vi/sao_chep_tu_v2/V2-281/response_spec.md",
+      "sha256": "f60bd348241f2c29aa2b1bbed9da0d76e4083249cefebb39a84342c65ee250f1",
+      "giong_ban_goc": true
+    },
+    {
+      "tu": "units_v2/V2-281/response_whitebox_c2.md",
+      "den": "integration_v2/don_vi/sao_chep_tu_v2/V2-281/response_whitebox_c2.md",
+      "sha256": "6ca16b55ebde0b9aefa1ceb394c766cf32efbf70886bfd14d74c8ae815ff68b5",
+      "giong_ban_goc": true
+    },
+    {
+      "tu": "units_v2/V2-281/result.json",
+      "den": "integration_v2/don_vi/sao_chep_tu_v2/V2-281/result.json",
+      "sha256": "7c2ea483f9de38f6341a29051490e54e4ece7d599bdb658c41cde0c198d9c1ba",
+      "giong_ban_goc": true
+    },
+    {
+      "tu": "units_v2/V2-281/source.py",
+      "den": "integration_v2/don_vi/sao_chep_tu_v2/V2-281/source.py",
+      "sha256": "1e7fdbb545c8a78745a8532ceb43676bb2d79e46357d876f5f6ba68f87d945c8",
+      "giong_ban_goc": true
+    },
+    {
+      "tu": "kiemthu_tests/Unit_v2/bo_test_hop_den/test_V2_281_get_htmx_current_url.py",
+      "den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_V2_281_get_htmx_current_url.py",
+      "sha256": "8b40cac4caeb5d9f80384ca67ab73e8b315de411e69bd4402a97cad95d04423b",
+      "giong_ban_goc": true
+    },
+    {
+      "tu": "kiemthu_tests/Unit_v2/bo_test_c2/test_V2_281_get_htmx_current_url.py",
+      "den": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_V2_281_get_htmx_current_url.py",
+      "sha256": "ef5a84c854b4b1230be805afe9e4d1ceeaec8cbb4f1a094f3bf9ab5e7d9ea229",
+      "giong_ban_goc": true
+    }
+  ]
+}

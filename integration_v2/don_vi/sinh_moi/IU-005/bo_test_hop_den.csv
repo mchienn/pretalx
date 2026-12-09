@@ -1,0 +1,10 @@
+﻿Test Case ID,Test,Kỹ thuật,Biến / Vùng / Biên,Precondition,Input,EO,RO,Result
+IU-005-BB-01,test_bb_01_all_nom,Phân hoạch,"All-nom: template str, context dict (P1)",Không,"format_map(""Chào {name}"", {""name"": ""An""})","FormattedString ""Chào An""",Đúng như kết quả mong đợi,Pass
+IU-005-BB-02,test_bb_02_formatted_string,Phân hoạch,template: I1 (FormattedString),Không,"format_map(FormattedString(""Chào {name}""), {""name"": ""An""})",Ném SuspiciousOperation,Đúng như kết quả mong đợi,Pass
+IU-005-BB-03,test_bb_03_non_str_template,Phân hoạch,"template: P2 (không phải str, số 5)",Không,"format_map(5, {})","FormattedString ""5""",Đúng như kết quả mong đợi,Pass
+IU-005-BB-04,test_bb_04_context_safeformatter,Phân hoạch,context: P3 (SafeFormatter),Không,"format_map(""Chào {name}"", SafeFormatter({""name"": ""An""}))","FormattedString ""Chào An""",Đúng như kết quả mong đợi,Pass
+IU-005-BB-05,test_bb_05_wrong_formatter,Phân hoạch,formatter: I2 (khác SafeFormatter khi context là SafeFormatter),context = SafeFormatter,"format_map(""x"", SafeFormatter({}), formatter=Sub)",Ném TypeError,Đúng như kết quả mong đợi,Pass
+IU-005-BB-06,test_bb_06_missing_raise,Phân hoạch,"raise_on_missing: P4 (True, thiếu placeholder)",Không,"format_map(""Chào {ten}"", {})",Ném KeyError,Đúng như kết quả mong đợi,Pass
+IU-005-BB-07,test_bb_07_missing_no_raise,Phân hoạch,"raise_on_missing: P5 (False, thiếu placeholder)",Không,"format_map(""Chào {ten}"", {}, raise_on_missing=False)","Không ném lỗi, trả FormattedString",Đúng như kết quả mong đợi,Pass
+IU-005-BB-08,test_bb_08_mode_html,Phân hoạch,"mode: P6 (MODE_HTML, giá trị có thẻ)",Không,"format_map(""{x}"", {""x"": ""<b>""}, mode=MODE_HTML)","""&lt;b&gt;"" (giá trị được escape)",Đúng như kết quả mong đợi,Pass
+IU-005-BB-09,test_bb_09_mode_plain_keeps,Phân hoạch,"mode: P7 (MODE_PLAIN, giá trị có thẻ)",Không,"format_map(""{x}"", {""x"": ""<b>""}, mode=MODE_PLAIN)","""<b>"" (giữ nguyên)",Đúng như kết quả mong đợi,Pass

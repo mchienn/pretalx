@@ -1,0 +1,42 @@
+Ghi chú: cấu hình coverage của pretalx loại cả hàm này (dòng def có `noqa`), nên CFG và C2 dùng kiemthu_tests/Integration_v2/coverage_khong_loai_noqa.toml (giống cấu hình gốc, chỉ bỏ quy tắc loại noqa).
+
+Số điểm rẽ nhánh: 8 (Tổng nhánh C2: 16; N = 21, E = 27, V(G) = 10)
+
+START → 1
+1   L31–32: host, port = address … exceptions = []   → 2
+2   L33: for res in socket.getaddrinfo(host, port, 0, socket.SOCK_STREAM):   thoát vòng lặp → 15   lặp → 3
+3   L34–37: af, socktype, proto, _canonname, sa = res … if is_private:   đúng → 4   sai → 5
+4   L38: raise OSError(msg)   → EXIT
+5   L40–42: sock = None … sock = socket.socket(af, socktype, proto)   ngoại lệ → 11   nhánh → 6
+6   L43: if timeout is not socket._GLOBAL_DEFAULT_TIMEOUT: # noqa: SLF001 -- stdlib sentinel   đúng → 7   sai → 8
+7   L44: sock.settimeout(timeout)   → 8
+8   L45: if source_address:   sai → 10   đúng → 9
+9   L46: sock.bind(source_address)   → 10
+10  L47–50: sock.connect(sa) … return sock # noqa: TRY300 -- copied from st…   → EXIT
+11  L52–53: except OSError as exc: … if not all_errors:   đúng → 12   sai → 13
+12  L54: exceptions.clear() # raise only the last error   → 13
+13  L55–56: exceptions.append(exc) … if sock is not None:   đúng → 14   sai → 2
+14  L57: sock.close()   → 2
+15  L59: if exceptions:   đúng → 16   sai → 19
+16  L60–61: try: … if not all_errors:   đúng → 17   sai → 18
+17  L62: raise exceptions[0]
+18  L63: raise ExceptionGroup("create_connection failed", exceptions)
+19  L68: raise OSError("getaddrinfo returns an empty list")   → EXIT
+
+Danh sách nhánh C2 cần phủ:
+  1. L33→L34 (lặp)
+  2. L33→L59 (thoát vòng lặp)
+  3. L37→L38 (Đúng)
+  4. L37→L40 (Sai)
+  5. L43→L44 (Đúng)
+  6. L43→L45 (Sai)
+  7. L45→L46 (Đúng)
+  8. L45→L47 (Sai)
+  9. L53→L54 (Đúng)
+  10. L53→L55 (Sai)
+  11. L56→L33 (Sai)
+  12. L56→L57 (Đúng)
+  13. L59→L60 (Đúng)
+  14. L59→L68 (Sai)
+  15. L61→L62 (Đúng)
+  16. L61→L63 (Sai)

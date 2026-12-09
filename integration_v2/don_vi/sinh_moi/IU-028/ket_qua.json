@@ -1,0 +1,31 @@
+{
+  "unit_id": "IU-028",
+  "nguon": "sinh_moi",
+  "qualified_name": "is_reviewer",
+  "source_file": "src/pretalx/person/rules.py",
+  "cum": [
+    "C4"
+  ],
+  "vai_tro": "ca_hai",
+  "test_files": {
+    "hop_den": "kiemthu_tests/Integration_v2/don_vi/bo_test_hop_den/test_IU_028_is_reviewer.py",
+    "c2": "kiemthu_tests/Integration_v2/don_vi/bo_test_c2/test_IU_028_is_reviewer.py"
+  },
+  "cau_hinh_coverage": "pyproject.toml (pretalx)",
+  "hop_den": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "failed_cases": []
+  },
+  "c2": {
+    "pytest_total": 2,
+    "pytest_passed": 2,
+    "vg": 2,
+    "covered_branches": 2,
+    "total_branches": 2,
+    "c2_pct": 100.0,
+    "statements_hit": 4,
+    "statements_total": 4
+  }
+}

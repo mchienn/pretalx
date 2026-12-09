@@ -1,0 +1,6 @@
+﻿Test Case ID,Test,Kỹ thuật,Biến / Vùng / Biên,Precondition,Input,EO,RO,Result
+IU-013-BB-01,test_bb_01_all_nom,Phân hoạch,All-nom (P1),Không,"build_trusted_mail(event=None, to=""a@example.org"", subject=""Mời bạn gửi đề xuất"", text=""Nội dung"", locale=""vi"")","QueuedMail chưa lưu; to, subject, text, locale đúng như vào; subject và text là SafeString; text_html None",Đúng như kết quả mong đợi,Pass
+IU-013-BB-02,test_bb_02_to_none_locale_none,Phân hoạch,"to, locale: P2 (None)",Không,"build_trusted_mail(event=None, to=None, subject=…, text=…, locale=None)","to = None, locale = None",Đúng như kết quả mong đợi,Pass
+IU-013-BB-03,test_bb_03_subject_199,Cận biên,Độ dài subject = 199 (B-1),Không,"build_trusted_mail(subject=""a""*199, …)",subject giữ nguyên 199 ký tự,Đúng như kết quả mong đợi,Pass
+IU-013-BB-04,test_bb_04_subject_200,Biên,Độ dài subject = 200 (B),Không,"build_trusted_mail(subject=""a""*200, …)",subject giữ nguyên 200 ký tự,Đúng như kết quả mong đợi,Pass
+IU-013-BB-05,test_bb_05_subject_201,Cận biên,Độ dài subject = 201 (B+1),Không,"build_trusted_mail(subject=""a""*201, …)","subject = ""a""*198 + ""…"" (199 ký tự)",Đúng như kết quả mong đợi,Pass
