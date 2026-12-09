@@ -2,36 +2,36 @@
 ..............................                                           [100%]
 ============================== warnings summary ===============================
 Integration_v2\don_vi\bo_test_c2\test_V2_033_send_draft.py:12
-  E:\Code\kiemthu\pretalx\kiemthu_tests\Integration_v2\don_vi\bo_test_c2\test_V2_033_send_draft.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+  D:\SoftwareTesting\ProjectWeek14-15\pretalx\kiemthu_tests\Integration_v2\don_vi\bo_test_c2\test_V2_033_send_draft.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     pytestmark = pytest.mark.unit
 
 Integration_v2\don_vi\bo_test_c2\test_V2_041_questions_for_user.py:9
-  E:\Code\kiemthu\pretalx\kiemthu_tests\Integration_v2\don_vi\bo_test_c2\test_V2_041_questions_for_user.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+  D:\SoftwareTesting\ProjectWeek14-15\pretalx\kiemthu_tests\Integration_v2\don_vi\bo_test_c2\test_V2_041_questions_for_user.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     pytestmark = pytest.mark.unit
 
 Integration_v2\don_vi\bo_test_c2\test_V2_171_delivery_text.py:6
-  E:\Code\kiemthu\pretalx\kiemthu_tests\Integration_v2\don_vi\bo_test_c2\test_V2_171_delivery_text.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+  D:\SoftwareTesting\ProjectWeek14-15\pretalx\kiemthu_tests\Integration_v2\don_vi\bo_test_c2\test_V2_171_delivery_text.py:6: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     pytestmark = pytest.mark.unit
 
 Integration_v2\don_vi\bo_test_c2\test_V2_215_SubmitterAccessCodeViewSet_perform_destroy.py:12
-  E:\Code\kiemthu\pretalx\kiemthu_tests\Integration_v2\don_vi\bo_test_c2\test_V2_215_SubmitterAccessCodeViewSet_perform_destroy.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+  D:\SoftwareTesting\ProjectWeek14-15\pretalx\kiemthu_tests\Integration_v2\don_vi\bo_test_c2\test_V2_215_SubmitterAccessCodeViewSet_perform_destroy.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     pytestmark = pytest.mark.unit
 
 Integration_v2\don_vi\bo_test_c2\test_V2_227_VerifyView_get_success_url.py:9
-  E:\Code\kiemthu\pretalx\kiemthu_tests\Integration_v2\don_vi\bo_test_c2\test_V2_227_VerifyView_get_success_url.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+  D:\SoftwareTesting\ProjectWeek14-15\pretalx\kiemthu_tests\Integration_v2\don_vi\bo_test_c2\test_V2_227_VerifyView_get_success_url.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     pytestmark = pytest.mark.unit
 
 Integration_v2\don_vi\bo_test_c2\test_V2_281_get_htmx_current_url.py:7
-  E:\Code\kiemthu\pretalx\kiemthu_tests\Integration_v2\don_vi\bo_test_c2\test_V2_281_get_htmx_current_url.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+  D:\SoftwareTesting\ProjectWeek14-15\pretalx\kiemthu_tests\Integration_v2\don_vi\bo_test_c2\test_V2_281_get_htmx_current_url.py:7: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     pytestmark = pytest.mark.unit
 
 Integration_v2\don_vi\bo_test_c2\test_V2_311_can_view_speaker_names.py:8
-  E:\Code\kiemthu\pretalx\kiemthu_tests\Integration_v2\don_vi\bo_test_c2\test_V2_311_can_view_speaker_names.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+  D:\SoftwareTesting\ProjectWeek14-15\pretalx\kiemthu_tests\Integration_v2\don_vi\bo_test_c2\test_V2_311_can_view_speaker_names.py:8: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     pytestmark = pytest.mark.unit
 
 Integration_v2\don_vi\bo_test_c2\test_V2_359_submitters_for_event.py:10
-  E:\Code\kiemthu\pretalx\kiemthu_tests\Integration_v2\don_vi\bo_test_c2\test_V2_359_submitters_for_event.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+  D:\SoftwareTesting\ProjectWeek14-15\pretalx\kiemthu_tests\Integration_v2\don_vi\bo_test_c2\test_V2_359_submitters_for_event.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
     pytestmark = pytest.mark.unit
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-102 passed, 8 warnings in 2.02s
+102 passed, 8 warnings in 5.32s

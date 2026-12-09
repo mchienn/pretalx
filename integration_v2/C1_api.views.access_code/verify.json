@@ -1,0 +1,48 @@
+{
+  "cluster_id": "C1",
+  "status": "PASS",
+  "checks_passed": 8,
+  "checks_total": 8,
+  "checks": [
+    {
+      "check": "JUnit equals test-case CSV",
+      "passed": true,
+      "detail": "CSV 43 rows; JUnit 43 cases"
+    },
+    {
+      "check": "All executed tests passed",
+      "passed": true,
+      "detail": "43 executed; failures=0"
+    },
+    {
+      "check": "Every interface has coverage context",
+      "passed": true,
+      "detail": "6/6 covered"
+    },
+    {
+      "check": "Every interface has a G case",
+      "passed": true,
+      "detail": "All six call-sites map to at least one G case"
+    },
+    {
+      "check": "Regression cases exist at every applicable step",
+      "passed": true,
+      "detail": "All prior applicable case groups recur at later installation steps"
+    },
+    {
+      "check": "Graph evidence exists for every step",
+      "passed": true,
+      "detail": "All seven step SVGs and cluster overview image exist"
+    },
+    {
+      "check": "I3 evidence exists for every interface unit",
+      "passed": true,
+      "detail": "8/8 unit functions have evidence"
+    },
+    {
+      "check": "Stub map does not point into installed modules",
+      "passed": true,
+      "detail": "Step mappings are consistent"
+    }
+  ]
+}

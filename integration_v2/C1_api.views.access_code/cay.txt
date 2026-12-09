@@ -1,0 +1,35 @@
+C1 — api.views.access_code
+
+Tầng 0
+└── api.views.access_code
+    └── Tầng 1
+        └── submission.domain.access_code
+            └── Tầng 2 (xếp theo tên module)
+                ├── common.exceptions
+                ├── mail.domain.queue
+                ├── mail.domain.render
+                ├── mail.domain.send
+                └── person.domain.queries.profile
+
+6 cạnh cây / 6 lời gọi qua chỗ nối:
+1. api.views.access_code.SubmitterAccessCodeViewSet.perform_destroy
+   -> submission.domain.access_code.can_delete_access_code (L52)
+2. submission.domain.access_code.redeem_access_code
+   -> common.exceptions.SubmissionError (L32)
+3. submission.domain.access_code.send_access_code
+   -> mail.domain.queue.save_draft (L71)
+4. submission.domain.access_code.send_access_code
+   -> mail.domain.render.build_trusted_mail (L64)
+5. submission.domain.access_code.send_access_code
+   -> mail.domain.send.send_draft (L72)
+6. submission.domain.access_code.send_access_code
+   -> person.domain.queries.profile.speaker_by_email (L63)
+
+Cạnh phụ thuộc ngược được ghi trong cum_tich_hop.csv, không tạo bước lắp:
+- mail.domain.queue -> mail.domain.render
+- mail.domain.queue -> mail.domain.send
+- mail.domain.render -> common.exceptions
+- mail.domain.send -> mail.domain.render
+
+Module nền (ví dụ submission.models) dùng thật theo quy tắc chung. Module ngoài C1
+không thuộc tầng nền tiếp tục được stub.

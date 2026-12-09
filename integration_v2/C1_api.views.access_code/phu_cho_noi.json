@@ -1,0 +1,150 @@
+{
+  "cluster": "C1",
+  "coverage_file": ".wb_cache\\.coverage_C1",
+  "interface_count": 6,
+  "covered_interfaces": 6,
+  "coverage_percent": 100.0,
+  "all_interfaces_covered": true,
+  "interfaces": [
+    {
+      "id": "C1-IF-01",
+      "caller": "api.views.access_code.SubmitterAccessCodeViewSet.perform_destroy",
+      "callee": "submission.domain.access_code.can_delete_access_code",
+      "source": "src/pretalx/api/views/access_code.py",
+      "line": 52,
+      "real_from_step": 1,
+      "test_prefixes": [
+        "test_C1_root_delete_allowed_regression",
+        "test_C1_root_delete_rejected_regression"
+      ],
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_root_delete_allowed_regression[C1-B1-L-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_root_delete_allowed_regression[C1-B2-L-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_root_delete_allowed_regression[C1-B3-L-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_root_delete_allowed_regression[C1-B4-L-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_root_delete_allowed_regression[C1-B5-L-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_root_delete_allowed_regression[C1-B6-L-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_root_delete_rejected_regression[C1-B1-G-KQ-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_root_delete_rejected_regression[C1-B2-G-KQ-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_root_delete_rejected_regression[C1-B3-G-KQ-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_root_delete_rejected_regression[C1-B4-G-KQ-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_root_delete_rejected_regression[C1-B5-G-KQ-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_root_delete_rejected_regression[C1-B6-G-KQ-01]"
+      ]
+    },
+    {
+      "id": "C1-IF-02",
+      "caller": "submission.domain.access_code.redeem_access_code",
+      "callee": "common.exceptions.SubmissionError",
+      "source": "src/pretalx/submission/domain/access_code.py",
+      "line": 32,
+      "real_from_step": 2,
+      "test_prefixes": [
+        "test_C1_redeem_invalid_code_raises_interface_error"
+      ],
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_redeem_invalid_code_raises_interface_error[C1-B2-G-KQ-02]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_redeem_invalid_code_raises_interface_error[C1-B2-G-KQ-03]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_redeem_invalid_code_raises_interface_error[C1-B3-G-KQ-02]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_redeem_invalid_code_raises_interface_error[C1-B3-G-KQ-03]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_redeem_invalid_code_raises_interface_error[C1-B4-G-KQ-02]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_redeem_invalid_code_raises_interface_error[C1-B4-G-KQ-03]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_redeem_invalid_code_raises_interface_error[C1-B5-G-KQ-02]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_redeem_invalid_code_raises_interface_error[C1-B5-G-KQ-03]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_redeem_invalid_code_raises_interface_error[C1-B6-G-KQ-02]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_redeem_invalid_code_raises_interface_error[C1-B6-G-KQ-03]"
+      ]
+    },
+    {
+      "id": "C1-IF-03",
+      "caller": "submission.domain.access_code.send_access_code",
+      "callee": "person.domain.queries.profile.speaker_by_email",
+      "source": "src/pretalx/submission/domain/access_code.py",
+      "line": 63,
+      "real_from_step": 6,
+      "test_prefixes": [
+        "test_C1_send_access_code_direct_recipient_regression",
+        "test_C1_send_access_code_matching_speaker_regression"
+      ],
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_access_code_direct_recipient_regression[C1-B6-G-TS-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_access_code_matching_speaker_regression[C1-B6-G-TS-02]"
+      ]
+    },
+    {
+      "id": "C1-IF-04",
+      "caller": "submission.domain.access_code.send_access_code",
+      "callee": "mail.domain.render.build_trusted_mail",
+      "source": "src/pretalx/submission/domain/access_code.py",
+      "line": 64,
+      "real_from_step": 4,
+      "test_prefixes": [
+        "test_C1_send_access_code_direct_recipient_regression",
+        "test_C1_send_access_code_matching_speaker_regression"
+      ],
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_access_code_direct_recipient_regression[C1-B4-G-TS-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_access_code_direct_recipient_regression[C1-B5-G-TS-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_access_code_direct_recipient_regression[C1-B6-G-TS-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_access_code_matching_speaker_regression[C1-B4-G-TS-02]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_access_code_matching_speaker_regression[C1-B5-G-TS-02]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_access_code_matching_speaker_regression[C1-B6-G-TS-02]"
+      ]
+    },
+    {
+      "id": "C1-IF-05",
+      "caller": "submission.domain.access_code.send_access_code",
+      "callee": "mail.domain.queue.save_draft",
+      "source": "src/pretalx/submission/domain/access_code.py",
+      "line": 71,
+      "real_from_step": 3,
+      "test_prefixes": [
+        "test_C1_send_access_code_direct_recipient_regression",
+        "test_C1_send_access_code_matching_speaker_regression",
+        "test_C1_unsaved_mail_is_rejected_by_real_send_module"
+      ],
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_access_code_direct_recipient_regression[C1-B3-G-TS-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_access_code_direct_recipient_regression[C1-B4-G-TS-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_access_code_direct_recipient_regression[C1-B5-G-TS-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_access_code_direct_recipient_regression[C1-B6-G-TS-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_access_code_matching_speaker_regression[C1-B3-G-TS-02]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_access_code_matching_speaker_regression[C1-B4-G-TS-02]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_access_code_matching_speaker_regression[C1-B5-G-TS-02]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_access_code_matching_speaker_regression[C1-B6-G-TS-02]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_unsaved_mail_is_rejected_by_real_send_module[C1-B5-G-KQ-06]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_unsaved_mail_is_rejected_by_real_send_module[C1-B6-G-KQ-06]"
+      ]
+    },
+    {
+      "id": "C1-IF-06",
+      "caller": "submission.domain.access_code.send_access_code",
+      "callee": "mail.domain.send.send_draft",
+      "source": "src/pretalx/submission/domain/access_code.py",
+      "line": 72,
+      "real_from_step": 5,
+      "test_prefixes": [
+        "test_C1_send_access_code_direct_recipient_regression",
+        "test_C1_send_access_code_matching_speaker_regression",
+        "test_C1_send_draft_dispatch_failure_is_observed",
+        "test_C1_unsaved_mail_is_rejected_by_real_send_module"
+      ],
+      "covered": true,
+      "contexts": [
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_access_code_direct_recipient_regression[C1-B5-G-TS-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_access_code_direct_recipient_regression[C1-B6-G-TS-01]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_access_code_matching_speaker_regression[C1-B5-G-TS-02]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_access_code_matching_speaker_regression[C1-B6-G-TS-02]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_draft_dispatch_failure_is_observed[C1-B5-G-KQ-05]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_send_draft_dispatch_failure_is_observed[C1-B6-G-KQ-05]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_unsaved_mail_is_rejected_by_real_send_module[C1-B5-G-KQ-06]",
+        "Integration_v2/test_C1_api_views_access_code.py::test_C1_unsaved_mail_is_rejected_by_real_send_module[C1-B6-G-KQ-06]"
+      ]
+    }
+  ]
+}

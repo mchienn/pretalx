@@ -1,0 +1,97 @@
+{
+  "cluster_id": "C1",
+  "status": "PASS",
+  "root_module": "api.views.access_code",
+  "module_count": 7,
+  "tree_interface_count": 6,
+  "unit_evidence": {
+    "required_units": 8,
+    "proven_units": 8,
+    "complete": true
+  },
+  "integration_tests": {
+    "csv_case_count": 43,
+    "junit_case_count": 43,
+    "passed": 43,
+    "failed": 0,
+    "skipped": 0,
+    "groups": {
+      "G-HU": 5,
+      "G-KQ": 23,
+      "G-TS": 8,
+      "L": 7
+    },
+    "cases_by_step": {
+      "0": 2,
+      "1": 2,
+      "2": 5,
+      "3": 8,
+      "4": 8,
+      "5": 9,
+      "6": 9
+    }
+  },
+  "interface_coverage": {
+    "covered": 6,
+    "total": 6,
+    "percent": 100.0,
+    "all_covered": true,
+    "interfaces": [
+      {
+        "id": "C1-IF-01",
+        "caller": "api.views.access_code.SubmitterAccessCodeViewSet.perform_destroy",
+        "callee": "submission.domain.access_code.can_delete_access_code",
+        "line": 52,
+        "covered": true,
+        "contexts": 12
+      },
+      {
+        "id": "C1-IF-02",
+        "caller": "submission.domain.access_code.redeem_access_code",
+        "callee": "common.exceptions.SubmissionError",
+        "line": 32,
+        "covered": true,
+        "contexts": 10
+      },
+      {
+        "id": "C1-IF-03",
+        "caller": "submission.domain.access_code.send_access_code",
+        "callee": "person.domain.queries.profile.speaker_by_email",
+        "line": 63,
+        "covered": true,
+        "contexts": 2
+      },
+      {
+        "id": "C1-IF-04",
+        "caller": "submission.domain.access_code.send_access_code",
+        "callee": "mail.domain.render.build_trusted_mail",
+        "line": 64,
+        "covered": true,
+        "contexts": 6
+      },
+      {
+        "id": "C1-IF-05",
+        "caller": "submission.domain.access_code.send_access_code",
+        "callee": "mail.domain.queue.save_draft",
+        "line": 71,
+        "covered": true,
+        "contexts": 10
+      },
+      {
+        "id": "C1-IF-06",
+        "caller": "submission.domain.access_code.send_access_code",
+        "callee": "mail.domain.send.send_draft",
+        "line": 72,
+        "covered": true,
+        "contexts": 8
+      }
+    ]
+  },
+  "module_coverage_note": "The aggregate 41% statement/branch report includes unrelated functions; acceptance is measured by the six call-site contexts above.",
+  "artifacts": {
+    "test_matrix_csv": "integration_v2\\C1_api.views.access_code\\bo_test_tich_hop.csv",
+    "junit": "integration_v2\\C1_api.views.access_code\\minh_chung\\junit.xml",
+    "pytest_log": "integration_v2\\C1_api.views.access_code\\minh_chung\\pytest.log",
+    "interface_coverage": "integration_v2\\C1_api.views.access_code\\phu_cho_noi.json"
+  }
+}
