@@ -55,6 +55,7 @@ coverage.xml
 
 # Django stuff:
 *.log
+!integration_v2/**/minh_chung/pytest.log
 local_settings.py
 *.sqlite3
 *.sqlite
@@ -95,6 +96,7 @@ local/
 local
 data/
 *.xml
+!integration_v2/**/minh_chung/junit.xml
 pretalx.cfg
 override_settings.py
 pyrightconfig.json
@@ -111,6 +113,7 @@ src/pretalx/frontend/schedule-editor/dist/
 
 .pytest_cache
 *.cfg
+.wb_cache/
 
 # django-perf-rec
 src/tests/**/*.yml

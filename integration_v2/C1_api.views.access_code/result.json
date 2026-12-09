@@ -1,6 +1,6 @@
 {
   "cluster_id": "C1",
-  "status": "PASS",
+  "status": "FAIL",
   "root_module": "api.views.access_code",
   "module_count": 7,
   "tree_interface_count": 6,
@@ -12,8 +12,8 @@
   "integration_tests": {
     "csv_case_count": 43,
     "junit_case_count": 43,
-    "passed": 43,
-    "failed": 0,
+    "passed": 41,
+    "failed": 2,
     "skipped": 0,
     "groups": {
       "G-HU": 5,
@@ -59,7 +59,7 @@
         "callee": "person.domain.queries.profile.speaker_by_email",
         "line": 63,
         "covered": true,
-        "contexts": 2
+        "contexts": 4
       },
       {
         "id": "C1-IF-04",
@@ -67,7 +67,7 @@
         "callee": "mail.domain.render.build_trusted_mail",
         "line": 64,
         "covered": true,
-        "contexts": 6
+        "contexts": 11
       },
       {
         "id": "C1-IF-05",
@@ -75,7 +75,7 @@
         "callee": "mail.domain.queue.save_draft",
         "line": 71,
         "covered": true,
-        "contexts": 10
+        "contexts": 14
       },
       {
         "id": "C1-IF-06",
@@ -87,7 +87,7 @@
       }
     ]
   },
-  "module_coverage_note": "The aggregate 41% statement/branch report includes unrelated functions; acceptance is measured by the six call-site contexts above.",
+  "module_coverage_note": "The aggregate statement/branch report includes unrelated functions; acceptance is measured by the six call-site contexts above.",
   "artifacts": {
     "test_matrix_csv": "integration_v2\\C1_api.views.access_code\\bo_test_tich_hop.csv",
     "junit": "integration_v2\\C1_api.views.access_code\\minh_chung\\junit.xml",

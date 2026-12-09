@@ -98,14 +98,15 @@ attachments=None)` trong `mail.domain.queue`.
 
 **Kết quả:** nếu `mail.to` hoặc speaker hợp lệ có người nhận, lưu mail bằng
 `mail.save(force_insert=True)` và trả lại chính đối tượng mail; nếu không có người
-nhận, trả `None` và không lưu. Caller hiện không dùng giá trị trả về.
+nhận, trả `None` và không lưu. Hợp đồng tích hợp yêu cầu caller dừng gửi và trả
+`False` khi nhận `None`; tiếp tục gọi `send_draft` với mail chưa lưu là vi phạm.
 
 **Hiệu ứng:** tạo bản ghi outbox ở trạng thái DRAFT và gắn quan hệ speaker khi có.
 Speaker không có email hiệu lực bị loại và ghi log skip theo hành vi của `save_draft`.
 
-**Điểm cần kiểm tra ở I6:** trường hợp `recipient` rỗng và không tìm thấy speaker có
-thể làm `save_draft` trả `None`; caller vẫn tiếp tục gọi `send_draft(mail)`. Xác nhận
-hành vi thực tế và phân loại lỗi giao diện nếu trường hợp này thuộc miền đầu vào.
+**Điểm cần kiểm tra ở I6:** trường hợp `recipient` rỗng và không tìm thấy speaker làm
+`save_draft` trả `None`; xác nhận caller trả `False` mà không crash. Nếu caller tiếp tục
+gọi `send_draft(mail)`, ghi Fail và phân loại lỗi giao diện.
 
 ## C1-IF-06 — `send_access_code → send_draft` (L72)
 

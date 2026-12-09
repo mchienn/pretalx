@@ -1,6 +1,6 @@
 # Bộ ca kiểm thử tích hợp — C1 (I6)
 
-**Trạng thái:** I6 thiết kế xong; I7 đã chạy 43/43 ca pass và phủ đủ 6/6 chỗ nối.
+**Trạng thái:** I6 thiết kế xong; I7 chạy 43 ca, trong đó 41 pass và 2 fail; phủ đủ 6/6 chỗ nối.
 RO/Result từng ca thực tế nằm trong `bo_test_tich_hop.csv`.
 **Driver:** `kiemthu_tests/Integration_v2/test_C1_api_views_access_code.py`.
 
@@ -32,7 +32,7 @@ RO/Result từng ca thực tế nằm trong `bo_test_tich_hop.csv`.
 | `C1-Bk-G-TS-02` | 3–6 | `send_access_code → speaker_by_email` | L, G-TS | Có speaker khớp email | Mail có `to=None`; gắn speaker; tiếp tục gửi | Pass; xem CSV |
 | `C1-Bk-G-KQ-04` | 3–4 | `send_access_code → send_draft` | G-KQ | Stub kết quả gửi giữ mail ở DRAFT | Trả `False`; không ghi log access-code-send | Pass; xem CSV |
 | `C1-Bk-G-KQ-05` | 5–6 | `send_access_code → send_draft` | G-KQ | Dispatch task ném `OSError` | Mail trở về DRAFT/được đánh dấu lỗi; caller trả `False`; không ghi log gửi thành công | Pass; xem CSV |
-| `C1-Bk-G-KQ-06` | 5–6 | `save_draft → send_draft` | G-KQ | Không có speaker, `recipient=""`; queue không lưu mail | `send_draft` thật ném `RuntimeError` vì mail chưa lưu | Pass; xem CSV |
+| `C1-Bk-G-KQ-06` | 5–6 | `save_draft → send_draft` | G-KQ | Không có speaker, `recipient=""`; queue không lưu mail | `send_access_code` trả `False`, không crash | Fail ở bước 5 và 6: `send_draft` ném `RuntimeError` vì caller vẫn gửi mail chưa lưu; xem cột Phân tích trong CSV |
 
 ## Test đơn vị làm nền cho nhóm L
 
@@ -56,7 +56,6 @@ theo bước bằng pytest parameter ID; ca lỗi/đầu ra chỉ được ghi t
   `QueuedMail` giả chưa lưu trước khi queue nhận nó.
 - `save_draft` được gọi thật từ bước 3, kiểm tra `save(force_insert=True)` và quan
   hệ speaker; trường hợp không có người nhận ở ca `G-KQ-06` làm rõ kết quả `None`.
-- Với `speaker_by_email`, truy vấn phụ thuộc `submitters_for_event` được stub và
-  QuerySet giả ghi nhận đường gọi. Module `profile` là thật từ bước 6; dữ liệu model
-  ngoài C1 không được truy vấn thật.
+- Từ bước 6, `speaker_by_email` cùng `submitters_for_event` chạy thật trên ORM với
+  `Event`/`SpeakerProfile` trong database test; helper truy vấn không bị stub.
 - Không kiểm thử email tới hộp thư thật. Tác vụ Celery chỉ được ghi nhận bằng stub.

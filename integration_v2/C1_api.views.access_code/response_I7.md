@@ -2,8 +2,8 @@
 
 ## Kết quả chạy
 
-- Bộ test C1: **43 passed**, 0 failed, 0 skipped.
-- JUnit: `minh_chung/junit.xml` (43 testcase, không có failure/error).
+- Bộ test C1: **41 passed**, **2 failed**, 0 skipped.
+- JUnit: `minh_chung/junit.xml` (43 testcase; hai failure ở `recipient=''`, bước 5 và 6).
 - Log lệnh và coverage: `minh_chung/pytest.log`.
 - Coverage data có context theo testcase: `.wb_cache/.coverage_C1`.
 - Kiểm tra call-site bằng `tools/integration_v2/check_interfaces.py`:
@@ -24,17 +24,18 @@
 
 ## Coverage theo module
 
-Coverage tổng của bảy tệp module trong lệnh là **41% statement/branch tổng hợp**.
+Coverage tổng của bảy tệp module trong lệnh là **42% statement/branch tổng hợp**.
 Đây không phải tiêu chí đạt I7: coverage.py đang tính cả các hàm khác ngoài sáu
 call-site thuộc C1. Tiêu chí chỗ nối được đo riêng bằng context ở đúng dòng gọi và
-đạt 6/6. Không diễn giải 41% module coverage thành độ phủ C2 hay độ phủ giao diện.
+đạt 6/6. Không diễn giải module coverage thành độ phủ C2 hay độ phủ giao diện.
 
 ## Phân tích ca bất thường theo thiết kế
 
-Ca `recipient=""` pass vì test xác nhận hành vi dự kiến của ca: queue không lưu mail,
-`send_draft` thật ném `RuntimeError` do nhận đối tượng chưa lưu. Đây là hành vi giao
-diện được ghi nhận ở I5/I6; không sửa mã nguồn pretalx.
+Ca `recipient=""` có EO là `send_access_code` trả `False` mà không crash. RO là
+`send_draft` thật ném `RuntimeError` do caller tiếp tục gửi mail chưa lưu; hai ca
+ở bước 5 và 6 được ghi **Fail** và phân loại là lỗi giao diện trong CSV. Không sửa
+mã nguồn pretalx.
 
 Mail model và Celery task ngoài C1 được stub, nên không gửi thư thật và không kiểm tra
-broker. Query helper `submitters_for_event` cũng được stub; module `speaker_by_email`
-được chạy thật ở bước 6 với QuerySet giả để cô lập phụ thuộc ngoài cụm.
+broker. Ở bước 6, `speaker_by_email` và `submitters_for_event` chạy thật trên ORM
+với `Event` và `SpeakerProfile` từ database test.

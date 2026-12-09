@@ -1,12 +1,15 @@
-"""Check cluster interface call-site execution from coverage.py contexts.
+"""Measure selected cluster call-sites from coverage.py test contexts.
 
-Current implementation provides the C1 interface map. Extend CLUSTERS when
-other clusters reach I7. Run from the repository root with --coverage-file.
+The cluster tree is read from ``cum_tich_hop.csv`` and call locations from
+``do_thi/loi_goi_cho_noi.csv``. The cluster's ``stubs_Cx.py`` supplies the
+module installation order; no call-site or test name is hard-coded here.
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
+import importlib.util
 import json
 import re
 import sys
@@ -16,138 +19,116 @@ from coverage import CoverageData
 
 
 ROOT = Path(__file__).resolve().parents[2]
-CLUSTERS = {
-    "C1": [
-        {
-            "id": "C1-IF-01",
-            "caller": "api.views.access_code.SubmitterAccessCodeViewSet.perform_destroy",
-            "callee": "submission.domain.access_code.can_delete_access_code",
-            "source": "src/pretalx/api/views/access_code.py",
-            "line": 52,
-            "real_from_step": 1,
-            "test_prefixes": ["test_C1_root_delete_allowed_regression", "test_C1_root_delete_rejected_regression"],
-        },
-        {
-            "id": "C1-IF-02",
-            "caller": "submission.domain.access_code.redeem_access_code",
-            "callee": "common.exceptions.SubmissionError",
-            "source": "src/pretalx/submission/domain/access_code.py",
-            "line": 32,
-            "real_from_step": 2,
-            "test_prefixes": ["test_C1_redeem_invalid_code_raises_interface_error"],
-        },
-        {
-            "id": "C1-IF-03",
-            "caller": "submission.domain.access_code.send_access_code",
-            "callee": "person.domain.queries.profile.speaker_by_email",
-            "source": "src/pretalx/submission/domain/access_code.py",
-            "line": 63,
-            "real_from_step": 6,
-            "test_prefixes": ["test_C1_send_access_code_direct_recipient_regression", "test_C1_send_access_code_matching_speaker_regression"],
-        },
-        {
-            "id": "C1-IF-04",
-            "caller": "submission.domain.access_code.send_access_code",
-            "callee": "mail.domain.render.build_trusted_mail",
-            "source": "src/pretalx/submission/domain/access_code.py",
-            "line": 64,
-            "real_from_step": 4,
-            "test_prefixes": ["test_C1_send_access_code_direct_recipient_regression", "test_C1_send_access_code_matching_speaker_regression"],
-        },
-        {
-            "id": "C1-IF-05",
-            "caller": "submission.domain.access_code.send_access_code",
-            "callee": "mail.domain.queue.save_draft",
-            "source": "src/pretalx/submission/domain/access_code.py",
-            "line": 71,
-            "real_from_step": 3,
-            "test_prefixes": ["test_C1_send_access_code_direct_recipient_regression", "test_C1_send_access_code_matching_speaker_regression", "test_C1_unsaved_mail_is_rejected_by_real_send_module"],
-        },
-        {
-            "id": "C1-IF-06",
-            "caller": "submission.domain.access_code.send_access_code",
-            "callee": "mail.domain.send.send_draft",
-            "source": "src/pretalx/submission/domain/access_code.py",
-            "line": 72,
-            "real_from_step": 5,
-            "test_prefixes": ["test_C1_send_access_code_direct_recipient_regression", "test_C1_send_access_code_matching_speaker_regression", "test_C1_send_draft_dispatch_failure_is_observed", "test_C1_unsaved_mail_is_rejected_by_real_send_module"],
-        },
-    ]
-}
+INTEGRATION = ROOT / "integration_v2"
 
 
-def _matching_contexts(data: CoverageData, source: Path, line: int) -> list[str]:
-    source_key = str(source.resolve())
-    measured = next(
-        (
-            path
-            for path in data.measured_files()
-            if Path(path).resolve() == Path(source_key)
-        ),
+def read_csv(path: Path) -> list[dict[str, str]]:
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def load_stub_config(cluster: str):
+    dossiers = [path for path in INTEGRATION.glob(f"{cluster}_*") if path.is_dir()]
+    if len(dossiers) != 1:
+        raise SystemExit(f"Expected one dossier for {cluster}; found {len(dossiers)}")
+    path = dossiers[0] / f"stubs_{cluster}.py"
+    spec = importlib.util.spec_from_file_location(f"stubs_{cluster}_coverage", path)
+    if spec is None or spec.loader is None:
+        raise SystemExit(f"Cannot load cluster stub config: {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return dossiers[0], module
+
+
+def interface_calls(cluster: str) -> list[dict[str, str]]:
+    selection = next(
+        (row for row in read_csv(INTEGRATION / "cum_tich_hop.csv") if row["cluster_id"] == cluster),
         None,
     )
-    if measured is None:
-        return []
-    return sorted(data.contexts_by_lineno(measured).get(line, set()))
+    if selection is None:
+        raise SystemExit(f"Cluster is not in cum_tich_hop.csv: {cluster}")
+    tree_pairs = {
+        tuple(edge.split("->", 1))
+        for edge in selection["tree_edges"].split(";")
+        if "->" in edge
+    }
+    calls = []
+    for call in read_csv(INTEGRATION / "do_thi" / "loi_goi_cho_noi.csv"):
+        pair = (call["source_module"], call["target_module"])
+        if pair not in tree_pairs or call["caller_qualname"] == "<module>":
+            continue
+        calls.append(call)
+    return calls
+
+
+def contexts_at(data: CoverageData, source: Path, line: int) -> list[str]:
+    target = source.resolve()
+    measured = next(
+        (path for path in data.measured_files() if Path(path).resolve() == target),
+        None,
+    )
+    return sorted(data.contexts_by_lineno(measured).get(line, set())) if measured else []
 
 
 def inspect_cluster(cluster: str, coverage_file: Path) -> dict:
+    dossier, stub_config = load_stub_config(cluster)
     data = CoverageData(basename=str(coverage_file))
     data.read()
+    module_order = list(stub_config.INSTALL_ORDER)
     interfaces = []
-    for definition in CLUSTERS[cluster]:
-        source = ROOT / definition["source"]
-        contexts = _matching_contexts(data, source, definition["line"])
+    for index, call in enumerate(interface_calls(cluster), start=1):
+        target_module = call["target_module"]
+        if target_module not in module_order:
+            raise SystemExit(f"Call target is not in {cluster} install order: {target_module}")
+        real_from_step = module_order.index(target_module)
+        source = ROOT / "src" / "pretalx" / Path(*call["source_module"].split("."))
+        source = source.with_suffix(".py")
+        contexts = contexts_at(data, source, int(call["line"]))
         eligible = []
         for context in contexts:
-            match = re.search(r"\[C1-B(\d+)-", context)
-            if not match or int(match.group(1)) < definition["real_from_step"]:
-                continue
-            if not any(prefix in context for prefix in definition["test_prefixes"]):
-                continue
-            eligible.append(context.removesuffix("|run"))
+            match = re.search(rf"\[{re.escape(cluster)}-B(\d+)-", context)
+            if match and int(match.group(1)) >= real_from_step:
+                eligible.append(context.removesuffix("|run"))
         interfaces.append(
             {
-                **definition,
-                "source": definition["source"],
+                "id": f"{cluster}-IF-{index:02d}",
+                "caller": f"{call['source_module']}.{call['caller_qualname']}",
+                "callee": f"{target_module}.{call['target_symbol']}",
+                "source": str(source.relative_to(ROOT)).replace("\\", "/"),
+                "line": int(call["line"]),
+                "real_from_step": real_from_step,
                 "covered": bool(eligible),
                 "contexts": eligible,
             }
         )
-    passed = sum(interface["covered"] for interface in interfaces)
+    passed = sum(item["covered"] for item in interfaces)
     return {
         "cluster": cluster,
         "coverage_file": str(coverage_file),
         "interface_count": len(interfaces),
         "covered_interfaces": passed,
-        "coverage_percent": round(100 * passed / len(interfaces), 1),
-        "all_interfaces_covered": passed == len(interfaces),
+        "coverage_percent": round(100 * passed / len(interfaces), 1) if interfaces else 0.0,
+        "all_interfaces_covered": bool(interfaces) and passed == len(interfaces),
         "interfaces": interfaces,
+        "dossier": str(dossier.relative_to(ROOT)).replace("\\", "/"),
     }
 
 
 def main() -> int:
+    clusters = [row["cluster_id"] for row in read_csv(INTEGRATION / "cum_tich_hop.csv")]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cluster", choices=sorted(CLUSTERS), required=True)
+    parser.add_argument("--cluster", choices=clusters, required=True)
     parser.add_argument("--coverage-file", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     report = inspect_cluster(args.cluster, args.coverage_file)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    print(
-        f"{report['cluster']}: {report['covered_interfaces']}/"
-        f"{report['interface_count']} interfaces covered by real-module test contexts"
-    )
+    args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"{report['cluster']}: {report['covered_interfaces']}/{report['interface_count']} interface call-sites covered")
     if not report["all_interfaces_covered"]:
-        for interface in report["interfaces"]:
-            if not interface["covered"]:
-                print(
-                    f"MISSING {interface['id']} line {interface['line']}: "
-                    f"{interface['caller']} -> {interface['callee']}"
-                )
+        for item in report["interfaces"]:
+            if not item["covered"]:
+                print(f"MISSING {item['id']} line {item['line']}: {item['caller']} -> {item['callee']}")
         return 1
     return 0
 

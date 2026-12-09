@@ -14,18 +14,17 @@
 ## Điểm giao diện có chủ ý đưa vào bộ test
 
 Nếu `speaker_by_email` không trả profile và `recipient` rỗng, `save_draft` trả
-`None` mà caller không kiểm tra. Khi `send_draft` thật được lắp từ bước 5, mail vẫn
-chưa lưu và hàm gửi ném `RuntimeError`. Ca này kiểm tra kết quả thực tế của hợp đồng
-liên module, không sửa mã nguồn. Ghi nhận kết quả và phân loại ở I7.
+`None`; hợp đồng tích hợp yêu cầu caller dừng và trả `False`. Ca I7 xác nhận caller
+vẫn gọi `send_draft` thật từ bước 5, khiến hàm ném `RuntimeError`. Hai ca bước 5–6
+được ghi Fail và phân loại lỗi giao diện trong CSV.
 
 ## Stub và giới hạn
 
 - `QueuedMail` và Celery task ở ngoài C1 nên không dùng implementation thật. Task
   dispatch không gọi broker và không phát email.
-- `speaker_by_email` là module thật ở bước 6; helper truy vấn `submitters_for_event`
-  và QuerySet được stub để cô lập phụ thuộc ngoài cụm.
+- `speaker_by_email` và helper ORM `submitters_for_event` chạy thật ở bước 6 với
+  `Event`/`SpeakerProfile` trong database test.
 - Root/delete và redeem dùng model/database test thật; các test gửi dùng mail object
   giả vì model mail nằm ngoài cụm.
-- Chưa chạy pytest, chưa đo coverage-context, chưa ghi Pass/Fail. Sẽ làm các việc đó
-  ở I7; nếu có lỗi cú pháp hoặc lỗi fixture, sửa trong I6 trước khi chốt.
-- Đã kiểm tra cú pháp driver bằng `py_compile`; bước này không thực thi các test.
+- I7 đã chạy 43 ca: 41 Pass, 2 Fail ở trường hợp recipient rỗng. Coverage context
+  xác nhận đủ 6/6 call-site; JUnit và log được lưu trong `minh_chung/`.

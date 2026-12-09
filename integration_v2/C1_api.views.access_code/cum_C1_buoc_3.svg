@@ -1,44 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440">
-<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#64748b"/></marker><marker id="arrowBack" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#d97706"/></marker></defs>
-<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#0f172a}.tree{fill:none;stroke:#64748b;stroke-width:2;marker-end:url(#arrow)}.back{fill:none;stroke:#d97706;stroke-width:1.8;stroke-dasharray:6 4;marker-end:url(#arrowBack)}.node{stroke:#334155;stroke-width:1.5}.stub{fill:#e2e8f0}.installed{fill:#bfdbfe}.current{fill:#bbf7d0}.tiny{font-size:12px}</style>
-<text x="24" y="25" font-size="20" font-weight="700">C1 — Bước 3: mail.domain.queue vừa lắp thật</text>
-<path d="M450.0 105 L450.0 145" class="tree"/>
-<path d="M450.0 205 Q450.0 235 105.0 285" class="tree"/>
-<path d="M450.0 205 Q450.0 235 282.0 285" class="tree"/>
-<path d="M450.0 205 Q450.0 235 459.0 285" class="tree"/>
-<path d="M450.0 205 Q450.0 235 636.0 285" class="tree"/>
-<path d="M450.0 205 Q450.0 235 813.0 285" class="tree"/>
-<path d="M282.0 285 Q370.5 250 459.0 285" class="back"/>
-<path d="M282.0 285 Q459.0 238 636.0 285" class="back"/>
-<path d="M459.0 285 Q282.0 255 105.0 285" class="back"/>
-<path d="M636.0 285 Q547.5 270 459.0 285" class="back"/>
-<rect x="300" y="45" width="300" height="60" rx="9" class="node installed"/>
-<text x="450.0" y="75.0" font-size="13" text-anchor="middle">api.views.access_code</text>
-<text x="450.0" y="98" class="tiny" text-anchor="middle">THẬT</text>
-<rect x="300" y="145" width="300" height="60" rx="9" class="node installed"/>
-<text x="450.0" y="170.0" font-size="13" text-anchor="middle">submission.domain</text>
-<text x="450.0" y="187.0" font-size="13" text-anchor="middle">access_code</text>
-<text x="450.0" y="198" class="tiny" text-anchor="middle">THẬT</text>
-<rect x="25" y="285" width="160" height="70" rx="9" class="node installed"/>
-<text x="105.0" y="320.0" font-size="13" text-anchor="middle">common.exceptions</text>
-<text x="105.0" y="348" class="tiny" text-anchor="middle">THẬT</text>
-<rect x="202" y="285" width="160" height="70" rx="9" class="node current"/>
-<text x="282.0" y="315.0" font-size="13" text-anchor="middle">mail.domain</text>
-<text x="282.0" y="332.0" font-size="13" text-anchor="middle">queue</text>
-<text x="282.0" y="348" class="tiny" text-anchor="middle">THẬT</text>
-<rect x="379" y="285" width="160" height="70" rx="9" class="node stub"/>
-<text x="459.0" y="315.0" font-size="13" text-anchor="middle">mail.domain</text>
-<text x="459.0" y="332.0" font-size="13" text-anchor="middle">render</text>
-<text x="459.0" y="348" class="tiny" text-anchor="middle">STUB</text>
-<rect x="556" y="285" width="160" height="70" rx="9" class="node stub"/>
-<text x="636.0" y="315.0" font-size="13" text-anchor="middle">mail.domain</text>
-<text x="636.0" y="332.0" font-size="13" text-anchor="middle">send</text>
-<text x="636.0" y="348" class="tiny" text-anchor="middle">STUB</text>
-<rect x="733" y="285" width="160" height="70" rx="9" class="node stub"/>
-<text x="813.0" y="315.0" font-size="13" text-anchor="middle">person.domain.queries</text>
-<text x="813.0" y="332.0" font-size="13" text-anchor="middle">profile</text>
-<text x="813.0" y="348" class="tiny" text-anchor="middle">STUB</text>
-<line x1="24" y1="390" x2="52" y2="390" class="tree"/><text x="60" y="394" class="tiny">cạnh cây / giao diện lắp theo bước</text>
-<line x1="330" y1="390" x2="358" y2="390" class="back"/><text x="366" y="394" class="tiny">cạnh phụ thuộc ngược (không tạo bước mới)</text>
-<rect x="24" y="410" width="16" height="16" class="node current"/><text x="46" y="423" class="tiny">vừa lắp</text><rect x="145" y="410" width="16" height="16" class="node installed"/><text x="167" y="423" class="tiny">đã lắp</text><rect x="250" y="410" width="16" height="16" class="node stub"/><text x="272" y="423" class="tiny">còn stub</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="490" viewBox="0 0 1150 490">
+<title>C1 integration step 3</title>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="24" y="32" font-family="Segoe UI, sans-serif" font-size="20" font-weight="700">C1 — bước 3; module thật tô xanh, module còn stub tô xám</text>
+<line x1="575.0" y1="128" x2="575.0" y2="236" stroke="#64748b" stroke-width="2"/>
+<line x1="575.0" y1="288" x2="191.66666666666666" y2="396" stroke="#64748b" stroke-width="2"/>
+<line x1="575.0" y1="288" x2="383.3333333333333" y2="396" stroke="#64748b" stroke-width="2"/>
+<line x1="575.0" y1="288" x2="575.0" y2="396" stroke="#64748b" stroke-width="2"/>
+<line x1="575.0" y1="288" x2="766.6666666666666" y2="396" stroke="#64748b" stroke-width="2"/>
+<line x1="575.0" y1="288" x2="958.3333333333333" y2="396" stroke="#64748b" stroke-width="2"/>
+<rect x="463.0" y="76" width="224" height="56" rx="10" fill="#bbf7d0" stroke="#475569"/>
+<text x="575.0" y="104" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#14532d">api.views.access_code</text>
+<rect x="463.0" y="236" width="224" height="56" rx="10" fill="#bbf7d0" stroke="#475569"/>
+<text x="575.0" y="264" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#14532d">submission.domain.access_code</text>
+<rect x="79.66666666666666" y="396" width="224" height="56" rx="10" fill="#bbf7d0" stroke="#475569"/>
+<text x="191.66666666666666" y="424" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#14532d">common.exceptions</text>
+<rect x="271.3333333333333" y="396" width="224" height="56" rx="10" fill="#bbf7d0" stroke="#475569"/>
+<text x="383.3333333333333" y="424" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#14532d">mail.domain.queue</text>
+<rect x="463.0" y="396" width="224" height="56" rx="10" fill="#e2e8f0" stroke="#475569"/>
+<text x="575.0" y="424" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#334155">mail.domain.render</text>
+<rect x="654.6666666666666" y="396" width="224" height="56" rx="10" fill="#e2e8f0" stroke="#475569"/>
+<text x="766.6666666666666" y="424" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#334155">mail.domain.send</text>
+<rect x="846.3333333333333" y="396" width="224" height="56" rx="10" fill="#e2e8f0" stroke="#475569"/>
+<text x="958.3333333333333" y="424" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#334155">person.domain.queries.profile</text>
 </svg>

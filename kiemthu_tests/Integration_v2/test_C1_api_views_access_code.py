@@ -5,6 +5,8 @@ step through step 6. The dependent module aliases are patched at the caller,
 following integration_v2/C1_api.views.access_code/stubs_C1.py.
 """
 
+import importlib.util
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
@@ -18,13 +20,80 @@ from pretalx.api.views.mixins import PretalxViewSetMixin
 from pretalx.api.views.access_code import SubmitterAccessCodeViewSet
 from pretalx.common.exceptions import SubmissionError
 from pretalx.mail.enums import QueuedMailStates
+from pretalx.mail.domain import queue as queue_module
 from pretalx.mail.domain import render as render_module
 from pretalx.mail.domain import send as send_module
-from pretalx.person.domain.queries import profile as profile_module
+from pretalx.person.enums import SpeakerProfileOrigin
 from pretalx.submission.domain import access_code as access_code_module
-from tests.factories import EventFactory, SubmissionFactory, SubmitterAccessCodeFactory
+from tests.factories import (
+    EventFactory,
+    SpeakerFactory,
+    SubmissionFactory,
+    SubmitterAccessCodeFactory,
+)
 
 pytestmark = pytest.mark.integration
+_STUBS_PATH = (
+    Path(__file__).resolve().parents[2]
+    / "integration_v2"
+    / "C1_api.views.access_code"
+    / "stubs_C1.py"
+)
+_STUBS_SPEC = importlib.util.spec_from_file_location("c1_stubs_for_tests", _STUBS_PATH)
+assert _STUBS_SPEC and _STUBS_SPEC.loader
+STUB_CONFIG = importlib.util.module_from_spec(_STUBS_SPEC)
+_STUBS_SPEC.loader.exec_module(STUB_CONFIG)
+
+
+def _interface_target(alias):
+    for mapping in STUB_CONFIG.INTERFACE_STUBS.values():
+        for patch_target, target_module in mapping.items():
+            if patch_target.endswith(f".{alias}"):
+                return target_module.removeprefix("pretalx.")
+    raise KeyError(f"No interface stub config for alias: {alias}")
+
+
+def _interface_is_stubbed(alias, step):
+    return _interface_target(alias) in STUB_CONFIG.stubbed_modules(step)
+
+
+def _patch_back_edges(monkeypatch, step, calls, mail):
+    modules = {
+        "pretalx.mail.domain.queue": queue_module,
+        "pretalx.mail.domain.render": render_module,
+        "pretalx.mail.domain.send": send_module,
+    }
+    stubbed = set(STUB_CONFIG.stubbed_modules(step))
+    external = {
+        item.removeprefix("pretalx.") for item in STUB_CONFIG.EXTERNAL_STUBS
+    }
+    for install_step, aliases in STUB_CONFIG.BACK_EDGE_STUBS.items():
+        if install_step > step:
+            continue
+        for patch_target, target_module in aliases.items():
+            module_name, attribute = patch_target.rsplit(".", 1)
+            target_module = target_module.removeprefix("pretalx.")
+            if target_module in stubbed:
+                monkeypatch.setattr(
+                    modules[module_name], attribute, MagicMock(name=f"stub_{attribute}")
+                )
+                continue
+            if not any(item == target_module or item.startswith(target_module + ".") for item in external):
+                continue
+            if attribute == "QueuedMail":
+                def queued_mail_factory(**fields):
+                    calls["queued_mail"].append(fields)
+                    mail.__dict__.update(fields)
+                    return mail
+
+                monkeypatch.setattr(modules[module_name], attribute, queued_mail_factory)
+            elif attribute == "task_send_draft":
+                calls["task"] = SimpleNamespace(apply_async=MagicMock())
+                monkeypatch.setattr(modules[module_name], attribute, calls["task"])
+            else:
+                signal = SimpleNamespace(send_robust=MagicMock())
+                calls[attribute] = signal
+                monkeypatch.setattr(modules[module_name], attribute, signal)
 
 
 class _FakeMail:
@@ -68,81 +137,44 @@ class _Speaker:
         self.log_action = MagicMock()
 
 
-class _ProfileQuery:
-    def __init__(self, speaker):
-        self.speaker = speaker
-        self.calls = []
-
-    def filter(self, **kwargs):
-        self.calls.append(("filter", kwargs))
-        return self
-
-    def annotate(self, **kwargs):
-        self.calls.append(("annotate", tuple(kwargs)))
-        return self
-
-    def order_by(self, *args):
-        self.calls.append(("order_by", args))
-        return self
-
-    def first(self):
-        return self.speaker
-
-
-def _stub_mail_chain(monkeypatch, step, *, speaker=None, send_state=None):
+def _stub_mail_chain(monkeypatch, step, *, speaker=None, send_state=None, event=None):
     """Patch only not-yet-installed C1 dependencies at their import aliases."""
     calls = {"speaker": [], "build": [], "save": [], "send": [], "queued_mail": []}
     mail = _FakeMail()
-    event = SimpleNamespace(name="event-C1")
+    # Keep a real Event for step 6, where speaker_by_email is no longer stubbed
+    # and executes submitters_for_event's ORM query.
+    event = event or EventFactory()
 
-    if step < 6:
+    if _interface_is_stubbed("speaker_by_email", step):
         monkeypatch.setattr(
             access_code_module,
             "speaker_by_email",
             lambda ev, email: calls["speaker"].append((ev, email)) or speaker,
         )
-    else:
-        query = _ProfileQuery(speaker)
-        monkeypatch.setattr(
-            profile_module,
-            "submitters_for_event",
-            lambda ev, include_bare: query,
-        )
 
-    if step < 4:
+    if _interface_is_stubbed("build_trusted_mail", step):
         def stub_build(**kwargs):
             calls["build"].append(kwargs)
             mail.__dict__.update(kwargs)
             return mail
 
         monkeypatch.setattr(access_code_module, "build_trusted_mail", stub_build)
-    else:
-        def queued_mail_factory(**kwargs):
-            calls["queued_mail"].append(kwargs)
-            mail.__dict__.update(kwargs)
-            return mail
 
-        monkeypatch.setattr(render_module, "QueuedMail", queued_mail_factory)
-
-    if step < 3:
+    if _interface_is_stubbed("save_draft", step):
         def stub_save(target, *, to_speakers=None):
             calls["save"].append((target, to_speakers))
             return target
 
         monkeypatch.setattr(access_code_module, "save_draft", stub_save)
 
-    if step < 5:
+    if _interface_is_stubbed("send_draft", step):
         def stub_send(target, *, requestor=None):
             calls["send"].append((target, requestor))
             target.state = send_state or QueuedMailStates.SENDING
 
         monkeypatch.setattr(access_code_module, "send_draft", stub_send)
-    else:
-        task = SimpleNamespace(apply_async=MagicMock())
-        monkeypatch.setattr(send_module, "task_send_draft", task)
-        signal = SimpleNamespace(send_robust=MagicMock())
-        monkeypatch.setattr(send_module, "queuedmail_pre_send", signal)
-        monkeypatch.setattr(send_module, "queuedmail_post_send", signal)
+
+    _patch_back_edges(monkeypatch, step, calls, mail)
 
     monkeypatch.setattr(access_code_module, "get_language", lambda: "vi")
     return calls, mail, event
@@ -154,7 +186,7 @@ def _stub_mail_chain(monkeypatch, step, *, speaker=None, send_state=None):
 )
 def test_C1_root_delete_allowed_regression(step, monkeypatch):
     """L/G-TS: unused access code; rerun at every installation step."""
-    if step == 0:
+    if _interface_is_stubbed("can_delete_access_code", step):
         monkeypatch.setattr(api_access_code, "can_delete_access_code", lambda _: True)
 
     super_destroy = MagicMock()
@@ -174,7 +206,7 @@ def test_C1_root_delete_allowed_regression(step, monkeypatch):
 )
 def test_C1_root_delete_rejected_regression(step, monkeypatch):
     """L/G-KQ: used access code prevents deletion; rerun through step 6."""
-    if step == 0:
+    if _interface_is_stubbed("can_delete_access_code", step):
         monkeypatch.setattr(api_access_code, "can_delete_access_code", lambda _: False)
 
     super_destroy = MagicMock()
@@ -248,7 +280,8 @@ def test_C1_redeem_invalid_code_raises_interface_error(step, condition):
 )
 def test_C1_send_access_code_direct_recipient_regression(step, monkeypatch):
     """G-TS/G-HU: no matching speaker, trusted mail is saved and dispatched."""
-    calls, mail, event = _stub_mail_chain(monkeypatch, step)
+    event = EventFactory()
+    calls, mail, event = _stub_mail_chain(monkeypatch, step, event=event)
     access_code = SimpleNamespace(event=event, log_action=MagicMock())
     user = SimpleNamespace(pk=501)
 
@@ -278,9 +311,9 @@ def test_C1_send_access_code_direct_recipient_regression(step, monkeypatch):
             {"update_fields": ["state", "error_data", "error_timestamp"]},
         ]
     assert access_code.log_action.call_count == 1
-    if step < 6:
+    if _interface_is_stubbed("speaker_by_email", step):
         assert calls["speaker"] == [(event, "new-person@example.org")]
-    if step < 4:
+    if _interface_is_stubbed("build_trusted_mail", step):
         assert calls["build"] == [
             {
                 "event": event,
@@ -292,9 +325,9 @@ def test_C1_send_access_code_direct_recipient_regression(step, monkeypatch):
         ]
     else:
         assert calls["queued_mail"][0]["to"] == "new-person@example.org"
-    if step < 3:
+    if _interface_is_stubbed("save_draft", step):
         assert calls["save"]
-    if step < 5:
+    if _interface_is_stubbed("send_draft", step):
         assert calls["send"] == [(mail, user)]
     else:
         assert mail.state == QueuedMailStates.SENDING
@@ -306,8 +339,16 @@ def test_C1_send_access_code_direct_recipient_regression(step, monkeypatch):
 )
 def test_C1_send_access_code_matching_speaker_regression(step, monkeypatch):
     """G-TS/G-HU: a matching profile becomes a speaker recipient."""
-    speaker = _Speaker()
-    calls, mail, event = _stub_mail_chain(monkeypatch, step, speaker=speaker)
+    event = EventFactory()
+    speaker = SpeakerFactory(
+        event=event,
+        user=None,
+        email="speaker@example.org",
+        origin=SpeakerProfileOrigin.ORGA,
+    )
+    calls, mail, event = _stub_mail_chain(
+        monkeypatch, step, speaker=speaker, event=event
+    )
     access_code = SimpleNamespace(event=event, log_action=MagicMock())
 
     with scopes_disabled():
@@ -320,7 +361,7 @@ def test_C1_send_access_code_matching_speaker_regression(step, monkeypatch):
         )
     assert result is True
     assert mail.to is None
-    if step == 6:
+    if not _interface_is_stubbed("speaker_by_email", step):
         assert speaker.event is event
     if step in (3, 4):
         assert mail.save_calls == [{"force_insert": True}]
@@ -329,11 +370,11 @@ def test_C1_send_access_code_matching_speaker_regression(step, monkeypatch):
             {"force_insert": True},
             {"update_fields": ["state", "error_data", "error_timestamp"]},
         ]
-    if step < 3:
+    if _interface_is_stubbed("save_draft", step):
         assert calls["save"][0][1] == [speaker]
     else:
         mail.to_speakers.add.assert_called_once_with(speaker)
-    if step < 6:
+    if _interface_is_stubbed("speaker_by_email", step):
         assert calls["speaker"] == [(event, "speaker@example.org")]
     access_code.log_action.assert_called_once()
 
@@ -359,7 +400,7 @@ def test_C1_send_access_code_draft_result_regression(step, monkeypatch):
         )
     assert result is False
     access_code.log_action.assert_not_called()
-    if step < 5:
+    if _interface_is_stubbed("send_draft", step):
         assert calls["send"]
 
 
@@ -370,7 +411,7 @@ def test_C1_send_access_code_draft_result_regression(step, monkeypatch):
 def test_C1_send_draft_dispatch_failure_is_observed(step, monkeypatch):
     """G-KQ: queue dispatch OSError leaves the mail DRAFT; caller returns False."""
     calls, mail, event = _stub_mail_chain(monkeypatch, step)
-    task = send_module.task_send_draft
+    task = calls["task"]
     task.apply_async.side_effect = OSError("broker unavailable")
     access_code = SimpleNamespace(event=event, log_action=MagicMock())
 
@@ -393,24 +434,24 @@ def test_C1_send_draft_dispatch_failure_is_observed(step, monkeypatch):
     "step", [5, 6], ids=lambda step: f"C1-B{step}-G-KQ-06"
 )
 def test_C1_unsaved_mail_is_rejected_by_real_send_module(step, monkeypatch):
-    """G-KQ: no recipient makes save_draft return None; real send rejects unsaved mail."""
-    calls, mail, event = _stub_mail_chain(monkeypatch, step)
+    """EO is False without a crash; the current call chain violates this contract."""
+    event = EventFactory()
+    calls, mail, event = _stub_mail_chain(monkeypatch, step, event=event)
     access_code = SimpleNamespace(event=event, log_action=MagicMock())
-    monkeypatch.setattr(
-        access_code_module,
-        "speaker_by_email",
-        lambda ev, email: None,
-    )
-
-    with pytest.raises(RuntimeError, match="requires a persisted mail"):
+    try:
         with scopes_disabled():
-            access_code_module.send_access_code(
+            result = access_code_module.send_access_code(
                 access_code,
                 user=SimpleNamespace(pk=505),
                 recipient="",
                 subject="Invitation",
                 text="Please submit",
             )
-    assert mail.save_calls == []
+    except RuntimeError as exc:
+        pytest.fail(
+            "EO: send_access_code returns False without crashing; "
+            f"observed RuntimeError: {exc}"
+        )
+    assert result is False
     assert access_code.log_action.call_count == 0
 

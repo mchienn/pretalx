@@ -1,18 +1,19 @@
 {
   "cluster_id": "C1",
   "status": "PASS",
+  "integration_test_outcome": "FAIL",
   "checks_passed": 8,
   "checks_total": 8,
   "checks": [
     {
-      "check": "JUnit equals test-case CSV",
+      "check": "JUnit IDs equal test-case CSV",
       "passed": true,
       "detail": "CSV 43 rows; JUnit 43 cases"
     },
     {
-      "check": "All executed tests passed",
+      "check": "CSV outcomes and failure analysis match JUnit",
       "passed": true,
-      "detail": "43 executed; failures=0"
+      "detail": "All outcomes agree"
     },
     {
       "check": "Every interface has coverage context",
@@ -22,17 +23,17 @@
     {
       "check": "Every interface has a G case",
       "passed": true,
-      "detail": "All six call-sites map to at least one G case"
+      "detail": "All covered call-sites map to a G case"
     },
     {
-      "check": "Regression cases exist at every applicable step",
+      "check": "Cluster IDs and repeated regressions are consistent",
       "passed": true,
-      "detail": "All prior applicable case groups recur at later installation steps"
+      "detail": "IDs are cluster-scoped and each repeated case runs at contiguous steps"
     },
     {
-      "check": "Graph evidence exists for every step",
+      "check": "Graph evidence exists for every install step",
       "passed": true,
-      "detail": "All seven step SVGs and cluster overview image exist"
+      "detail": "Missing step SVGs=[]; overview=True"
     },
     {
       "check": "I3 evidence exists for every interface unit",

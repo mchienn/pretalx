@@ -6,7 +6,7 @@ Tài liệu này tổng hợp phạm vi đã chạy; trạng thái không đư�
 
 | Cụm | Trạng thái | Test | Chỗ nối |
 |---|---|---:|---:|
-| C1 | PASS | 43/43 pass | 6/6 |
+| C1 | FAIL | 41/43 pass | 6/6 |
 | C2 | Chưa có kết quả I4–I8 | — | — |
 | C3 | Chưa có kết quả I4–I8 | — | — |
 | C4 | Chưa có kết quả I4–I8 | — | — |
@@ -23,12 +23,11 @@ Cụm đã tổng hợp: C1. Cụm còn lại: C2, C3, C4.
 6. I7 chạy pytest với coverage context theo test; lưu JUnit, log và đo từng dòng call-site.
 7. I8 đối chiếu CSV với JUnit, kiểm tra call-site, ảnh bước lắp và trạng thái stub; tạo result.json và bảng tổng hợp.
 
-## C1 — kết quả và giới hạn
+## Kết quả và giới hạn
 
-- C1 có 43/43 ca pass; sáu call-site đều có context ở bước module đích đã lắp thật.
-- Ca `recipient=''` pass khi xác nhận `send_draft` ném RuntimeError do nhận mail chưa lưu. Đây là hành vi được ghi nhận, không sửa mã nguồn pretalx.
-- `QueuedMail`, Celery task và helper truy vấn ngoài cụm được stub; không phát email hoặc truy cập broker thật.
-- Coverage 41% là tổng theo toàn bộ bảy tệp module, không phải tiêu chí phủ giao diện. C1 đạt 6/6 call-site bằng coverage context.
-- Không có lỗi tích hợp mới; ngoại lệ RuntimeError là EO của ca giao diện đã thiết kế và được ghi nhận.
+- C1: 41/43 ca pass, 2 ca fail; phủ 6/6 call-site.
+- C1 có ca fail; xem cột Phân tích trong CSV và chi tiết JUnit. Trạng thái báo cáo phản ánh kết quả chạy, không sửa mã sản phẩm.
+- Stub chỉ dùng cho module ngoài cụm và tác vụ có side effect; helper thuộc module đã lắp thật được chạy thật.
+- Coverage dòng/nhánh của nhiều module không thay thế tiêu chí phủ call-site bằng coverage context.
 
 Chi tiết có trong `integration_v2/C1_api.views.access_code/result.json`, `phu_cho_noi.json` và `bao_cao_tong_hop.csv`.

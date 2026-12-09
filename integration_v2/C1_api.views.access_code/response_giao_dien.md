@@ -17,10 +17,9 @@
 
 - Với `speaker_by_email`, hai kết quả có ý nghĩa khác nhau: có profile thì truyền
   speaker vào `save_draft`; không có profile thì dùng địa chỉ email trực tiếp.
-- `send_access_code` bỏ qua giá trị trả về của `save_draft`. Nếu không có địa chỉ
-  gửi hợp lệ, `save_draft` có thể trả `None`, nhưng caller vẫn gọi `send_draft` trên
-  mail chưa lưu và nhận `RuntimeError`. Đã ghi thành điểm cần quyết định/kiểm tra ở
-  I6, không tự sửa mã nguồn hay thay đổi expected outcome.
+- `send_access_code` phải dừng và trả `False` khi `save_draft` trả `None`. Source
+  hiện tại bỏ qua kết quả này; hai ca I7 ở bước 5 và 6 ghi nhận `RuntimeError` và
+  Fail theo expected outcome.
 - `send_access_code` trả `True` khi trạng thái sau `send_draft` không còn là DRAFT;
   điều đó không tự chứng minh email đã được giao tới hộp thư.
 - `SubmissionError` là lớp ngoại lệ được truyền ra; `redeem_access_code` không bắt
@@ -30,6 +29,6 @@
 
 - Hoàn tất tài liệu đặc tả I5: `dac_ta_giao_dien.md`.
 - Chưa thiết kế/triển khai ca I6 trong tài liệu này.
-- Chưa chạy test tích hợp và chưa ghi Pass/Fail; cần thu kết quả thật ở I7.
+- I7 sau đó chạy 43 ca: 41 Pass, 2 Fail; sáu call-site có coverage context đầy đủ.
 - Dòng lời gọi được lấy theo hồ sơ C1 và source hiện tại; rà soát lại nếu source
   thay đổi trước khi chạy I6.
