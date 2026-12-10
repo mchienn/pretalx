@@ -7,6 +7,7 @@ Tài liệu này là kế hoạch, viết trước khi làm. Phần phân tích 
 | Phiên bản | Ngày | Nội dung |
 |---|---|---|
 | 1 | 2026-12-10 | Viết trước khi làm S1. Đã thử dựng server pretalx trên máy và chạy được (mục 6). |
+| 4 | 2026-12-10 | US-03 S5 chạy với pha Review của dữ liệu gốc, không dùng pha Selection; định nghĩa cụ thể câu hỏi tuỳ chỉnh bắt buộc của `stconf` và ghi đủ dữ liệu vào của HT-01 chặng 1. |
 | 3 | 2026-12-10 | Sửa theo 3 góp ý tiếp: bảng quyết định US-02 tách điều kiện truy cập (C3–C5) khỏi quy tắc không tự chấm (C6), thêm R7; thêm mục tổ chức thư mục; thêm ca hành trình HT-01 cho cùng một đề xuất đi hết vòng đời (mục 4.5) và tiêu chí T10. |
 | 2 | 2026-12-10 | Sửa theo 5 góp ý của nhóm: (1) ghi rõ cấu hình quyền phản biện trong seed và dữ liệu cho "Save and next" (mục 4 US-02, 6.2); (2) quy tắc độc lập dữ liệu theo từng ca (mục 6.2); (3) chụp ảnh trong `finally`, kể cả khi bước Fail (mục 6.3); (4) `verify.py` kiểm đủ mọi tiêu chí ở mục 7 (mục 8); (5) nguồn yêu cầu, bước duyệt baseline S1b và phạm vi kết luận (mục 2.1, 7.1, 8). |
 
@@ -143,7 +144,7 @@ Là người phản biện, tôi muốn chấm điểm và nhận xét các đ�
 | Đối tượng | Cấu hình |
 |---|---|
 | Pha "Review" (đang hoạt động) | Can review = bật; Proposal visibility = *All proposals*; Can change proposal state = tắt; Can see speaker names = bật; Can see other reviews = *After submitting their own review* |
-| Pha "Selection" (chưa hoạt động) | Can review = tắt; Can change proposal state = bật. Chỉ dùng ở US-02 S6 và US-03 S5, bằng cách đặt làm pha hoạt động trong precondition của ca |
+| Pha "Selection" (chưa hoạt động) | Can review = tắt; Can change proposal state = bật. Chỉ dùng ở US-02 S6, bằng cách đặt làm pha hoạt động trong precondition của ca. US-03 S5 **không** dùng pha này: ca đó chạy với pha Review của dữ liệu gốc (Can change proposal state = tắt) |
 | Hạng mục điểm | "Content", giá trị 0–3, **bắt buộc**; không bắt buộc nhận xét |
 | Đội "ST Reviewers" | Quyền Is a reviewer; sự kiện `stconf`; **không giới hạn track**. Thành viên: `reviewer@st.test`, `reviewer.speaker@st.test` |
 | Đội "ST Track Reviewers" | Quyền Is a reviewer; **giới hạn track "Security"**. Thành viên: `reviewer.track@st.test` |
@@ -201,7 +202,7 @@ Là ban tổ chức, tôi muốn chấp nhận hoặc từ chối đề xuất v
 | S2 | Ban tổ chức từ chối đề xuất: trạng thái rejected; Outbox có thư từ chối | Thay thế |
 | S3 | Diễn giả xác nhận tham gia đề xuất accepted: trạng thái confirmed | Luồng chính (phần diễn giả) |
 | S4 | Thư quyết định còn nằm nháp: diễn giả **chưa** thấy thư | Ngoại lệ |
-| S5 | Người phản biện trong pha review (không có quyền đổi trạng thái): không chấp nhận được | Ngoại lệ (bảng quyết định: vai trò × pha) |
+| S5 | `reviewer@st.test` khi pha **Review** của dữ liệu gốc đang hoạt động (Can change proposal state = tắt): không có thao tác chấp nhận, không đổi được trạng thái. Không gọi precondition `pha_selection_hoat_dong()` | Ngoại lệ (bảng quyết định: vai trò × pha) |
 
 ### US-04 — Ban tổ chức xếp và công bố lịch, khách xem lịch
 
@@ -232,7 +233,7 @@ Các ca của US-01 → US-04 đều tự dựng trạng thái xuất phát (m�
 
 | Chặng | Vai trò | Thao tác | EO chính (quan sát được) | AC liên quan |
 |---|---|---|---|---|
-| 1 | Khách → diễn giả mới | Nộp đề xuất "HT-01 Journey talk" (track Web), tạo tài khoản, xác minh email qua link trong log thư | Đề xuất ở "Your proposals", trạng thái submitted | US-01 luồng chính |
+| 1 | Khách → diễn giả mới | Nộp đề xuất với dữ liệu mẫu: bước *info*: Title "HT-01 Journey talk", Track Web, Abstract "Journey case for system testing"; bước *questions*: Experience level = Intermediate; bước *user*: tạo tài khoản `speaker.journey@st.test` (mật khẩu thử trong `conftest.py`); bước *profile*: Name "Journey Speaker". Sau đó xác minh email qua link trong log thư | Đề xuất ở "Your proposals", trạng thái submitted | US-01 luồng chính |
 | 2 | `reviewer@st.test` | Tìm "HT-01 Journey talk" trong danh sách phản biện, chấm 3 điểm, nhận xét | Bảng tổng hợp hiện điểm 3 cho đề xuất này | US-02 luồng chính |
 | 3 | `orga@st.test` | Mở đề xuất, thấy điểm phản biện, chấp nhận; vào Outbox gửi thư chấp nhận | Trạng thái accepted; Outbox không còn thư nháp của đề xuất | US-03 S1 |
 | 4 | Diễn giả mới | Mở "Your mails" thấy thư chấp nhận; xác nhận tham gia | Thư hiện trong "Your mails"; trạng thái confirmed | US-03 S1, S3 |
@@ -267,7 +268,7 @@ Các bảng quyết định được lập ở bước S2 và đưa vào `bo_tes
 
 **Dữ liệu gốc.** Script `tools/system_v2/seed.py` dựng dữ liệu xác định (không ngẫu nhiên) qua ORM, rồi lưu thành bản chụp `seed.sqlite3`. Mọi ngày tháng tính tương đối theo ngày chạy.
 
-- Sự kiện `stconf`: CfP đang mở, hạn chót sau 30 ngày, sự kiện diễn ra sau 60 ngày; track "Web" và "Security"; 1 loại phiên; 1 câu hỏi tuỳ chỉnh bắt buộc; 2 phòng "Hall A" và "Hall B"; cấu hình phản biện như bảng ở US-02. Chưa từng release lịch.
+- Sự kiện `stconf`: CfP đang mở, hạn chót sau 30 ngày, sự kiện diễn ra sau 60 ngày; track "Web" và "Security"; 1 loại phiên; 1 câu hỏi tuỳ chỉnh theo đề xuất, bắt buộc: "Experience level", kiểu chọn một trong Beginner / Intermediate / Advanced; 2 phòng "Hall A" và "Hall B"; cấu hình phản biện như bảng ở US-02. Chưa từng release lịch.
 - Sự kiện `stclosed`: CfP đã đóng, có 1 access code còn hạn (US-01 S5).
 - Đội "ST Organisers" (`orga@st.test`), "ST Reviewers", "ST Track Reviewers" (xem US-02).
 - Đề xuất P1–P5 (submitted, như US-02), P6 (accepted), P7 (confirmed, chưa có giờ), P8 (accepted, chưa xác nhận; diễn giả `speaker@st.test`).
