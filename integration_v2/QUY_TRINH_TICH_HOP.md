@@ -8,10 +8,10 @@ Tài liệu này tổng hợp phạm vi đã chạy; trạng thái không đư�
 |---|---|---:|---:|
 | C1 | FAIL | 41/43 pass | 6/6 |
 | C2 | FAIL | 86/87 pass | 11/11 |
+| C3 | PASS | 97/97 pass | 14/14 |
 | C4 | PASS | 31/31 pass | 8/8 |
-| C3 | Chưa có kết quả I4–I8 | — | — |
 
-Cụm đã tổng hợp: C1, C2, C4. Cụm còn lại: C3.
+Cụm đã tổng hợp: C1, C2, C3, C4. Cụm còn lại: không có.
 
 ## Quy trình thực hiện
 
@@ -29,6 +29,7 @@ Cụm đã tổng hợp: C1, C2, C4. Cụm còn lại: C3.
 - C1 có ca fail; xem cột Phân tích trong CSV và chi tiết JUnit. Trạng thái báo cáo phản ánh kết quả chạy, không sửa mã sản phẩm.
 - C2: 86/87 ca pass, 1 ca fail; phủ 11/11 call-site.
 - C2 có ca fail; xem cột Phân tích trong CSV và chi tiết JUnit. Trạng thái báo cáo phản ánh kết quả chạy, không sửa mã sản phẩm.
+- C3: 97/97 ca pass, 0 ca fail; phủ 14/14 call-site.
 - C4: 31/31 ca pass, 0 ca fail; phủ 8/8 call-site.
 - Stub chỉ dùng cho module ngoài cụm và tác vụ có side effect; helper thuộc module đã lắp thật được chạy thật.
 - Coverage dòng/nhánh của nhiều module không thay thế tiêu chí phủ call-site bằng coverage context.

@@ -1,0 +1,49 @@
+{
+  "cluster_id": "C3",
+  "status": "PASS",
+  "integration_test_outcome": "PASS",
+  "checks_passed": 8,
+  "checks_total": 8,
+  "checks": [
+    {
+      "check": "JUnit IDs equal test-case CSV",
+      "passed": true,
+      "detail": "CSV 97 rows; JUnit 97 cases"
+    },
+    {
+      "check": "CSV outcomes and failure analysis match JUnit",
+      "passed": true,
+      "detail": "All outcomes agree"
+    },
+    {
+      "check": "Every interface has coverage context",
+      "passed": true,
+      "detail": "14/14 covered"
+    },
+    {
+      "check": "Every interface has a G case",
+      "passed": true,
+      "detail": "All covered call-sites map to a G case"
+    },
+    {
+      "check": "Cluster IDs and repeated regressions are consistent",
+      "passed": true,
+      "detail": "IDs are cluster-scoped and each repeated case runs at contiguous steps"
+    },
+    {
+      "check": "Graph evidence exists for every install step",
+      "passed": true,
+      "detail": "Missing step SVGs=[]; overview=True"
+    },
+    {
+      "check": "I3 evidence exists for every interface unit",
+      "passed": true,
+      "detail": "14/14 unit functions have evidence"
+    },
+    {
+      "check": "Stub map does not point into installed modules",
+      "passed": true,
+      "detail": "Step mappings are consistent"
+    }
+  ]
+}

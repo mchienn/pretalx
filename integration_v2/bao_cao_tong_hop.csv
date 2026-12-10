@@ -1,5 +1,5 @@
 cluster_id,root_module,module_count,tree_interface_count,unit_evidence,test_cases,passed,failed,interface_coverage,status
 C1,api.views.access_code,7,6,8/8,43,41,2,6/6,FAIL
 C2,cfp.views.auth,8,11,14/14,87,86,1,11/11,FAIL
-C3,mail.domain.smtp,9,14,Chưa I8,,,,,Chưa triển khai I4–I8
+C3,mail.domain.smtp,9,14,14/14,97,97,0,14/14,PASS
 C4,submission.domain.queries.question,6,8,8/8,31,31,0,8/8,PASS

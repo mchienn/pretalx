@@ -1,0 +1,48 @@
+C3 — mail.domain.smtp
+
+Tầng 0
+└── mail.domain.smtp
+Tầng 1
+└── common.exceptions
+├── mail.domain.render
+├── mail.smtp
+Tầng 2
+└── common.ssrf
+├── common.templatetags.rich_text
+├── common.text.formatting
+├── mail.domain.context
+├── mail.models
+
+8 cạnh cây / 14 lời gọi trong hàm:
+1. mail.domain.render.render_to_mail
+   -> mail.domain.context.get_mail_context (L84)
+2. mail.domain.render.render_to_mail
+   -> common.text.formatting.format_map (L88)
+3. mail.domain.render.render_to_mail
+   -> common.text.formatting.format_map (L89)
+4. mail.domain.render.render_to_mail
+   -> common.templatetags.rich_text.render_mail_body (L90)
+5. mail.domain.render.render_to_mail
+   -> common.text.formatting.format_map (L91)
+6. mail.domain.render.render_to_mail
+   -> common.text.formatting.FormattedString (L98)
+7. mail.domain.render.render_to_mail
+   -> mail.models.QueuedMail (L100)
+8. mail.domain.render.build_trusted_mail
+   -> mail.models.QueuedMail (L110)
+9. mail.domain.render.delivery_html_body
+   -> common.templatetags.rich_text.render_markdown_abslinks (L172)
+10. mail.domain.smtp.mail_backend_for_event
+   -> mail.smtp.CustomSMTPBackend (L47)
+11. mail.domain.smtp.deliver_persisted
+   -> common.exceptions.SendMailException (L260)
+12. mail.domain.smtp.deliver_persisted
+   -> mail.domain.render.delivery_text (L268)
+13. mail.domain.smtp.deliver_persisted
+   -> mail.domain.render.delivery_html (L269)
+14. mail.smtp.create_connection
+   -> common.ssrf.should_block_access (L36)
+
+Cạnh ngược (không tạo thêm bước lắp):
+- mail.domain.context -> common.exceptions
+- mail.domain.render -> common.exceptions
