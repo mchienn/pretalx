@@ -120,3 +120,20 @@ def login_orga(
     page.get_by_label(re.compile(r"^Password\b")).fill(password)
     page.get_by_role("button", name="Log in").click()
     expect(page).to_have_url(re.compile(rf"/orga/event/{re.escape(event_slug)}/?$"))
+
+
+def login_speaker(
+    page: Page,
+    base_url: str,
+    email: str,
+    password: str = DEFAULT_PASSWORD,
+    event_slug: str = "stconf",
+) -> None:
+    """Log into the speaker area for the target event using accessible locators."""
+    page.goto(f"{base_url}/{event_slug}/login/", wait_until="domcontentloaded")
+    form = page.locator("form").filter(has=page.get_by_role("button", name="Log in")).first
+    form.get_by_role("textbox", name="Email").first.fill(email)
+    form.get_by_role("textbox", name="Password").first.fill(password)
+    with page.expect_navigation():
+        form.get_by_role("button", name="Log in").click()
+    page.wait_for_load_state("domcontentloaded")

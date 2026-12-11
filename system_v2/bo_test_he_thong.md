@@ -114,3 +114,70 @@ Tất cả ca đang ở trạng thái `Chưa chạy` chờ bước S5 (thủ cô
 | 01 | G3 (`reviewer@st.test`) | Mở bảng phản biện `Reviews` | URL `/orga/event/stconf/reviews/` | Chỉ hiển thị `P2` và `P3` (được phân công); không thấy `P1`, `P4`, `P5` | Đạt | `minh_chung/US02-TC09/01_dashboard-only-assigned.png` |
 | 02 | G3 (`reviewer@st.test`) | Mở thẳng URL chấm của `P1` (không được phân công — quy tắc `R6`) | URL `/orga/event/stconf/submissions/P1/reviews/` | Hệ thống từ chối truy cập (HTTP 403/404, không hiển thị form chấm) | Đạt | `minh_chung/US02-TC09/02_p1-unassigned-denied.png` |
 | 03 | G3 (`reviewer@st.test`) | Mở trang chấm `P2` (được phân công — quy tắc `R7`), chọn điểm `3` và bấm `Save` | `/orga/event/stconf/submissions/P2/reviews/`, Score `3` | Lưu bài chấm `P2` thành công và hiển thị điểm `3` | Đạt | `minh_chung/US02-TC09/03_p2-assigned-reviewed.png` |
+
+
+---
+
+## Phần US-03 — Ban tổ chức quyết định và thông báo kết quả
+
+### Bảng quyết định US-03 (vai trò × pha phản biện)
+
+| Điều kiện / Quy tắc | R1 | R2 | R3 | R4 | R5 |
+|---|---|---|---|---|---|
+| C1 Người dùng thuộc đội có `can_change_submissions` (G4) | T | F | F | F | F |
+| C2 Người dùng thuộc đội có `is_reviewer` (G3) | – | T | T | T | F |
+| C3 Pha hoạt động bật `can_change_submission_state` | – | F | T | T | – |
+| C4 Người phản biện có quyền truy cập đề xuất (`has_reviewer_access`) | – | – | T | F | – |
+| **Kết quả mong đợi** | Đổi được trạng thái (`accepted`/`not accepted`) | Không có nút; mở `/accept` trả HTTP 404 | Đổi được trạng thái | Không có quyền truy cập đề xuất | Diễn giả chỉ xác nhận (`Confirm`) đề xuất `accepted` của mình |
+| **Ca kiểm thử / Lý do** | `US03-TC01`, `US03-TC02` | `US03-TC05` | Không tạo ca (ngoài 5 kịch bản US-03 mục 4) | Không tạo ca (đã kiểm ở US-02 S7, S9) | `US03-TC03` |
+
+### US03-TC01 — [S1 / R1] Ban tổ chức chấp nhận `P1` và gửi thư báo kết quả
+
+**Precondition:** `(dữ liệu gốc)` — khôi phục `seed.sqlite3` (`P1` ở trạng thái `submitted`, Outbox trống).
+
+| Bước | Người dùng | Thao tác | Dữ liệu | Kết quả mong đợi (EO) | RO | Ảnh |
+|---:|---|---|---|---|---|---|
+| 00 | G4 (`orga@st.test`) | Đăng nhập và mở `/orga/event/stconf/submissions/P1/` | `orga@st.test`, `P1` | Trang chi tiết `P1` hiển thị `P1 Web Architecture Overview` và trạng thái `submitted` | Đạt | `minh_chung/US03-TC01/00_trang-thai-xuat-phat.png` |
+| 01 | G4 (`orga@st.test`) | Mở menu trạng thái, chọn `accepted`, bấm `Do it` | `P1` → `accepted` | Trạng thái `P1` trên trang chi tiết đổi thành `accepted` | Đạt | `minh_chung/US03-TC01/01_chap-nhan-de-xuat.png` |
+| 02 | G4 (`orga@st.test`) | Mở `/orga/event/stconf/mails/outbox/` | — | Outbox có 1 thư nháp gửi tới `ST Speaker` tiêu đề `Your proposal: P1 Web Architecture Overview` | Đạt | `minh_chung/US03-TC01/02_kiem-tra-outbox-nhap.png` |
+| 03 | G4 (`orga@st.test`) | Bấm `Send all`, sau đó bấm `Send` xác nhận | — | Hiện thông báo `1 emails have been processed.`; mở lại Outbox không còn thư `P1` | Đạt | `minh_chung/US03-TC01/03_gui-thu-outbox.png` |
+| 04 | G2 (`speaker@st.test`) | Phiên trình duyệt riêng: đăng nhập `/stconf/login/`, mở `/stconf/me/mails/` | `speaker@st.test` | Trang `Your Emails` hiển thị thư `Your proposal: P1 Web Architecture Overview` | Đạt | `minh_chung/US03-TC01/04_dien-gia-thay-thu.png` |
+
+### US03-TC02 — [S2 / R1] Ban tổ chức từ chối `P2` tạo thư từ chối trong Outbox
+
+**Precondition:** `(dữ liệu gốc)` — khôi phục `seed.sqlite3` (`P2` ở trạng thái `submitted`, Outbox trống).
+
+| Bước | Người dùng | Thao tác | Dữ liệu | Kết quả mong đợi (EO) | RO | Ảnh |
+|---:|---|---|---|---|---|---|
+| 00 | G4 (`orga@st.test`) | Đăng nhập và mở `/orga/event/stconf/submissions/P2/` | `orga@st.test`, `P2` | Trang chi tiết `P2` hiển thị `P2 Assigned Web Patterns` và trạng thái `submitted` | Đạt | `minh_chung/US03-TC02/00_trang-thai-xuat-phat.png` |
+| 01 | G4 (`orga@st.test`) | Mở menu trạng thái, chọn `not accepted`, bấm `Do it` | `P2` → `rejected` | Trạng thái `P2` trên trang chi tiết đổi thành `not accepted` | Đạt | `minh_chung/US03-TC02/01_tu-choi-de-xuat.png` |
+| 02 | G4 (`orga@st.test`) | Mở `/orga/event/stconf/mails/outbox/` | — | Outbox có 1 thư từ chối dạng nháp gửi tới `ST Other Speaker` tiêu đề `Your proposal: P2 Assigned Web Patterns` | Đạt | `minh_chung/US03-TC02/02_kiem-tra-outbox-tu-choi.png` |
+
+### US03-TC03 — [S3 / R5] Diễn giả xác nhận tham gia đề xuất `P8` (`accepted` → `confirmed`)
+
+**Precondition:** `(dữ liệu gốc)` — khôi phục `seed.sqlite3` (`P8` của `speaker@st.test` ở trạng thái `accepted`).
+
+| Bước | Người dùng | Thao tác | Dữ liệu | Kết quả mong đợi (EO) | RO | Ảnh |
+|---:|---|---|---|---|---|---|
+| 00 | G2 (`speaker@st.test`) | Đăng nhập `/stconf/login/`, mở `/stconf/me/submissions/` | `speaker@st.test` | Danh sách hiển thị `P8 Accepted Unconfirmed Talk` ở trạng thái `accepted` kèm liên kết `Confirm` | Đạt | `minh_chung/US03-TC03/00_trang-thai-xuat-phat.png` |
+| 01 | G2 (`speaker@st.test`) | Bấm `Confirm` ở dòng `P8` | `P8` | Mở `/stconf/me/submissions/P8/confirm` có nút `Confirm` | Đạt | `minh_chung/US03-TC03/01_mo-trang-xac-nhan.png` |
+| 02 | G2 (`speaker@st.test`) | Bấm nút `Confirm` | — | Chuyển về `/stconf/me/submissions/`, hiện `Your session has been confirmed – we’re looking forward to seeing you!` và trạng thái `P8` đổi thành `confirmed` | Đạt | `minh_chung/US03-TC03/02_xac-nhan-tham-gia.png` |
+
+### US03-TC04 — [S4 / R1] Thư quyết định còn dạng nháp trong Outbox chưa hiện với diễn giả
+
+**Precondition:** `p1_da_chap_nhan_chua_gui_thu()` — khôi phục `seed.sqlite3` rồi chấp nhận `P1` qua domain (tạo 1 thư nháp chưa gửi trong Outbox).
+
+| Bước | Người dùng | Thao tác | Dữ liệu | Kết quả mong đợi (EO) | RO | Ảnh |
+|---:|---|---|---|---|---|---|
+| 00 | G4 (`orga@st.test`) | Đăng nhập và mở `/orga/event/stconf/mails/outbox/` | `orga@st.test` | Xác nhận Outbox đang có 1 thư nháp `Your proposal: P1 Web Architecture Overview` chưa gửi | Đạt | `minh_chung/US03-TC04/00_trang-thai-xuat-phat.png` |
+| 01 | G2 (`speaker@st.test`) | Phiên trình duyệt riêng: đăng nhập `/stconf/login/`, mở `/stconf/me/mails/` | `speaker@st.test` | Trang `Your Emails` **không** hiển thị thư `Your proposal: P1 Web Architecture Overview` | Đạt | `minh_chung/US03-TC04/01_dien-gia-chua-thay-thu.png` |
+
+### US03-TC05 — [S5 / R2] Người phản biện không đổi được trạng thái trong pha `Review`
+
+**Precondition:** `(dữ liệu gốc)` — khôi phục `seed.sqlite3` (pha `Review` hoạt động với `can_change_submission_state = False`; không gọi `pha_selection_hoat_dong()`).
+
+| Bước | Người dùng | Thao tác | Dữ liệu | Kết quả mong đợi (EO) | RO | Ảnh |
+|---:|---|---|---|---|---|---|
+| 00 | G3 (`reviewer@st.test`) | Đăng nhập và mở `/orga/event/stconf/submissions/P1/` | `reviewer@st.test`, `P1` | Xem được chi tiết `P1` ở trạng thái `submitted`, không có nút/liên kết `accepted` hoặc `not accepted` | Đạt | `minh_chung/US03-TC05/00_trang-thai-xuat-phat.png` |
+| 01 | G3 (`reviewer@st.test`) | Mở `/orga/event/stconf/reviews/` | — | Bảng điều khiển phản biện không có nút chấp nhận/từ chối cho `P1` | Đạt | `minh_chung/US03-TC05/01_kiem-tra-bang-phan-bien.png` |
+| 02 | G3 (`reviewer@st.test`) | Truy cập trực tiếp `/orga/event/stconf/submissions/P1/accept`, rồi mở lại chi tiết `P1` | `P1` | Truy cập `/accept` trả về HTTP 404; chi tiết `P1` vẫn giữ trạng thái `submitted` | Đạt | `minh_chung/US03-TC05/02_truy-cap-truc-tiep-accept.png` |

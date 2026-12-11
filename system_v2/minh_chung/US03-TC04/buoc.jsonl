@@ -1,0 +1,2 @@
+{"tc_id": "US03-TC04", "ma_buoc": "00", "mo_ta": "trang-thai-xuat-phat", "status": "PASS", "screenshot": "minh_chung/US03-TC04/00_trang-thai-xuat-phat.png", "error": null, "timestamp": "2026-12-11T15:44:59.195674+00:00"}
+{"tc_id": "US03-TC04", "ma_buoc": "01", "mo_ta": "dien-gia-chua-thay-thu", "status": "PASS", "screenshot": "minh_chung/US03-TC04/01_dien-gia-chua-thay-thu.png", "error": null, "timestamp": "2026-12-11T15:44:59.888924+00:00"}

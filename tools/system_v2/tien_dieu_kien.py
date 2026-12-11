@@ -121,6 +121,22 @@ def p8_accepted_da_xep_gio() -> None:
         event.wip_schedule.freeze(name="v1")
 
 
+def p1_da_chap_nhan_chua_gui_thu() -> None:
+    """US-03 S4: Accept P1 via domain so a draft decision email sits unsent in Outbox."""
+    from django_scopes import scope
+    from pretalx.event.models import Event
+    from pretalx.person.models import User
+    from pretalx.submission.domain.submission import set_submission_state
+    from pretalx.submission.enums import SubmissionStates
+    from pretalx.submission.models import Submission
+
+    event = Event.objects.get(slug="stconf")
+    orga = User.objects.get(email="orga@st.test")
+    with scope(event=event):
+        sub = Submission.objects.get(code="P1")
+        set_submission_state(sub, SubmissionStates.ACCEPTED, person=orga, orga=True)
+
+
 def da_release_v1() -> None:
     """US-04 S4: Assign P7 in Hall A and release schedule version v1."""
     from django_scopes import scopes_disabled
@@ -138,6 +154,7 @@ FUNCTIONS = {
     "pha_chi_phan_cong": pha_chi_phan_cong,
     "p7_da_xep_gio": p7_da_xep_gio,
     "p8_accepted_da_xep_gio": p8_accepted_da_xep_gio,
+    "p1_da_chap_nhan_chua_gui_thu": p1_da_chap_nhan_chua_gui_thu,
     "da_release_v1": da_release_v1,
 }
 

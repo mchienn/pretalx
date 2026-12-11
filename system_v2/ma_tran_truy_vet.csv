@@ -14,3 +14,13 @@ BR-02-03,BR,US-02,S5,US02-TC05,test_US02_TC05_tu_cham_de_xuat_p5
 BR-02-04,BR,US-02,S4,US02-TC04,test_US02_TC04_thieu_diem_bat_buoc
 BR-02-05,BR,US-02,S2,US02-TC02,test_US02_TC02_save_and_next_p2_sang_p3
 BR-02-06,BR,US-02,S3,US02-TC03,test_US02_TC03_sua_bai_cham_p1
+AC-03-01,AC,US-03,S1,US03-TC01,test_US03_TC01_chap_nhan_va_gui_thu
+AC-03-02,AC,US-03,S1,US03-TC01,test_US03_TC01_chap_nhan_va_gui_thu
+AC-03-03,AC,US-03,S2,US03-TC02,test_US03_TC02_tu_choi_de_xuat
+AC-03-04,AC,US-03,S3,US03-TC03,test_US03_TC03_dien_gia_xac_nhan_tham_gia
+AC-03-05,AC,US-03,S4,US03-TC04,test_US03_TC04_thu_nhap_chua_hien_voi_dien_gia
+AC-03-06,AC,US-03,S5,US03-TC05,test_US03_TC05_phan_bien_khong_doi_duoc_trang_thai
+BR-03-01,BR,US-03,S1;S2;S4,US03-TC01;US03-TC02;US03-TC04,test_US03_TC01_chap_nhan_va_gui_thu;test_US03_TC02_tu_choi_de_xuat;test_US03_TC04_thu_nhap_chua_hien_voi_dien_gia
+BR-03-02,BR,US-03,S1;S4,US03-TC01;US03-TC04,test_US03_TC01_chap_nhan_va_gui_thu;test_US03_TC04_thu_nhap_chua_hien_voi_dien_gia
+BR-03-03,BR,US-03,S3,US03-TC03,test_US03_TC03_dien_gia_xac_nhan_tham_gia
+BR-03-04,BR,US-03,S1;S2;S5,US03-TC01;US03-TC02;US03-TC05,test_US03_TC01_chap_nhan_va_gui_thu;test_US03_TC02_tu_choi_de_xuat;test_US03_TC05_phan_bien_khong_doi_duoc_trang_thai

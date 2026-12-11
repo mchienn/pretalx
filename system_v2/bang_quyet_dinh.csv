@@ -6,3 +6,8 @@ US-02,R4,T,T,F,-,F,-,Không có trong danh sách và mở thẳng URL bị từ 
 US-02,R5,T,T,F,-,T,T,Không có trong danh sách và mở thẳng URL thì chỉ đọc kèm cảnh báo tự chấm,US02-TC05,
 US-02,R6,T,T,T,F,-,-,Không có trong danh sách và mở thẳng URL bị từ chối truy cập,US02-TC09 (bước mở P1),
 US-02,R7,T,T,T,T,-,F,Có trong danh sách và chấm lưu được,US02-TC09 (bước chấm P2),
+US-03,R1,-,-,-,-,-,-,G4 có quyền can_change_submissions được đổi trạng thái đề xuất (accepted/not accepted),US03-TC01; US03-TC02,
+US-03,R2,-,-,-,-,-,-,G3 (is_reviewer) trong pha Review (can_change_submission_state=F) không có nút đổi trạng thái và mở URL /accept bị từ chối (HTTP 404),US03-TC05,
+US-03,R3,-,-,-,-,-,-,G3 trong pha bật can_change_submission_state và có quyền truy cập đề xuất được đổi trạng thái,,Ngoài 5 kịch bản US-03 trong kế hoạch mục 4 (S5 cố định chạy pha Review của dữ liệu gốc)
+US-03,R4,-,-,-,-,-,-,G3 trong pha bật can_change_submission_state nhưng không có quyền truy cập đề xuất không đổi được trạng thái,,Quyền truy cập đề xuất theo track/phân công đã kiểm ở US-02 S7 và S9
+US-03,R5,-,-,-,-,-,-,G2 (Diễn giả) không có quyền tổ chức và chỉ xác nhận (Confirm) đề xuất accepted của chính mình,US03-TC03,
