@@ -1,0 +1,10 @@
+Test Case ID,User Story,Kịch bản,Loại kịch bản,Quy tắc bảng quyết định,Nhóm người dùng,Tài khoản thử,Precondition,Số bước,Mã các bước,Tóm tắt EO,RO,Result,Phân tích
+US02-TC01,US-02,S1,Luồng chính,R1,G3,reviewer@st.test,(dữ liệu gốc),6,01;02;03;04;05;06,Chấm điểm và nhận xét P1 bằng Save thành công và hiện điểm trên bảng tổng hợp,Đạt toàn bộ 6/6 bước Playwright; ảnh & EO khớp.,Pass,
+US02-TC02,US-02,S2,Thay thế,R1,G3,reviewer@st.test,(dữ liệu gốc),4,01;02;03;04,Chấm P2 bằng Save and next lưu P2 và chuyển sang form chấm P3,Đạt toàn bộ 4/4 bước Playwright; ảnh & EO khớp.,Pass,
+US02-TC03,US-02,S3,Thay thế,R1,G3,reviewer@st.test,"p1_da_cham(reviewer, 2)",3,00;01;02,Sửa bài chấm P1 đã lưu từ điểm 2 sang 3 thay thế bản cũ,Đạt toàn bộ 3/3 bước Playwright; ảnh & EO khớp.,Pass,
+US02-TC04,US-02,S4,Ngoại lệ,R1,G3,reviewer@st.test,(dữ liệu gốc),3,01;02;03,Bỏ trống hạng mục Content bắt buộc báo lỗi xác thực và không lưu,Đạt toàn bộ 3/3 bước Playwright; ảnh & EO khớp.,Pass,
+US02-TC05,US-02,S5,Ngoại lệ,R5,G3,reviewer.speaker@st.test,(dữ liệu gốc),2,01;02,P5 không hiện trong danh sách và mở URL P5 hiển thị cảnh báo tự chấm không có nút Save,Đạt toàn bộ 2/2 bước Playwright; ảnh & EO khớp.,Pass,
+US02-TC06,US-02,S6,Ngoại lệ,R2,G3,reviewer@st.test,pha_selection_hoat_dong(),2,00;01,Pha Selection (Can review=tắt) hiển thị form chỉ đọc không có nút Save,Đạt toàn bộ 2/2 bước Playwright; ảnh & EO khớp.,Pass,
+US02-TC07,US-02,S7,Ngoại lệ,R4,G3,reviewer.track@st.test,(dữ liệu gốc),2,01;02,reviewer.track@st.test chỉ thấy P4 (Security) và mở URL P1 (Web) bị từ chối,Đạt toàn bộ 2/2 bước Playwright; ảnh & EO khớp.,Pass,
+US02-TC08,US-02,S8,Ngoại lệ,R3,G3,reviewer@st.test,(dữ liệu gốc),1,01,P6 (accepted) trong pha Review hiển thị chỉ đọc không có nút Save,Đạt toàn bộ 1/1 bước Playwright; ảnh & EO khớp.,Pass,
+US02-TC09,US-02,S9,Thay thế,R6;R7,G3,reviewer@st.test,pha_chi_phan_cong(),4,00;01;02;03,Assigned only chỉ hiện P2/P3; mở P1 bị từ chối; chấm P2 thành công,Đạt toàn bộ 4/4 bước Playwright; ảnh & EO khớp.,Pass,

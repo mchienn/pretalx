@@ -1,0 +1,2 @@
+{"tc_id": "US02-TC05", "ma_buoc": "01", "mo_ta": "dashboard-excludes-p5", "status": "PASS", "screenshot": "minh_chung/US02-TC05/01_dashboard-excludes-p5.png", "error": null, "timestamp": "2026-12-11T03:43:04.667379+00:00"}
+{"tc_id": "US02-TC05", "ma_buoc": "02", "mo_ta": "p5-own-proposal-blocked", "status": "PASS", "screenshot": "minh_chung/US02-TC05/02_p5-own-proposal-blocked.png", "error": null, "timestamp": "2026-12-11T03:43:04.876357+00:00"}

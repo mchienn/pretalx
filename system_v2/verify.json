@@ -1,0 +1,104 @@
+{
+  "us02_automated_gates_pass": true,
+  "all_plan_gates_pass": false,
+  "checks": {
+    "T1": {
+      "name": "Mỗi AC trong ma_tran_truy_vet.csv có ít nhất 1 ca",
+      "pass": true,
+      "scope": "US-02",
+      "detail": {
+        "ac_count": 9,
+        "missing": []
+      }
+    },
+    "T2": {
+      "name": "Mỗi BR trong ma_tran_truy_vet.csv có ít nhất 1 ca",
+      "pass": true,
+      "scope": "US-02",
+      "detail": {
+        "br_count": 6,
+        "missing": []
+      }
+    },
+    "T3": {
+      "name": "Mỗi nhóm người dùng (G1, G2, G3) có ít nhất 1 ca luồng chính",
+      "pass": false,
+      "scope": "Toàn kế hoạch (ngoài US-02)",
+      "detail": {
+        "present_main_groups": [
+          "G3"
+        ],
+        "missing_groups": [
+          "G1",
+          "G2"
+        ]
+      }
+    },
+    "T4": {
+      "name": "Mỗi quy tắc bảng quyết định có ca hoặc lý do bỏ qua",
+      "pass": true,
+      "scope": "US-02",
+      "detail": {
+        "rules": 7,
+        "missing": []
+      }
+    },
+    "T5": {
+      "name": "Mục Duyệt baseline (S1b) đã được thành viên thứ 2 ký duyệt",
+      "pass": false,
+      "scope": "Con người (S1b)",
+      "detail": {
+        "files": {
+          "US-02.md": "Chờ duyệt S1b"
+        }
+      }
+    },
+    "T6": {
+      "name": "Mã các bước trong CSV khớp AST lời gọi buoc() trong test_*.py",
+      "pass": true,
+      "scope": "US-02",
+      "detail": {
+        "mismatches": []
+      }
+    },
+    "T7": {
+      "name": "100% ảnh bước chạy tự động (Playwright) và kiểm thử thủ công S5 (chay_thu_cong.csv)",
+      "pass": false,
+      "scope": "US-02 (S6 tự động đạt; S5 chờ con người)",
+      "detail": {
+        "automated_evidence": {
+          "auto_ok": true,
+          "missing_pngs": [],
+          "step_mismatches": []
+        },
+        "manual_csv_exists": false,
+        "manual_rows": 0
+      }
+    },
+    "T8": {
+      "name": "Số ca trong bo_test_he_thong.csv bằng số ca trong JUnit XML",
+      "pass": true,
+      "scope": "US-02",
+      "detail": {
+        "csv_cases": 9,
+        "junit_cases": 9
+      }
+    },
+    "T9": {
+      "name": "Mọi ca Fail đều có Phân tích",
+      "pass": true,
+      "scope": "US-02",
+      "detail": {
+        "missing_analysis": []
+      }
+    },
+    "T10": {
+      "name": "4 ca tích hợp HT-01 đạt đủ 4 chặng",
+      "pass": false,
+      "scope": "Toàn kế hoạch (ngoài US-02)",
+      "detail": {
+        "ht01_cases_found": 0
+      }
+    }
+  }
+}
