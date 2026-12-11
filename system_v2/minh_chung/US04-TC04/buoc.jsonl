@@ -1,0 +1,5 @@
+{"case_id": "US04-TC04", "step_id": "00", "description": "Lịch v1 hiện hành", "result": "Pass", "error": "", "image": "system_v2/minh_chung/US04-TC04/00_l_ch_v1_hi_n_h_nh.png", "captured_at": "2026-12-10T16:26:11.468464+00:00"}
+{"case_id": "US04-TC04", "step_id": "01", "description": "Sửa giờ P7 trong WIP", "result": "Pass", "error": "", "image": "system_v2/minh_chung/US04-TC04/01_s_a_gi_p7_trong_wip.png", "captured_at": "2026-12-10T16:26:11.739527+00:00"}
+{"case_id": "US04-TC04", "step_id": "02", "description": "Khách vẫn thấy lịch v1", "result": "Pass", "error": "", "image": "system_v2/minh_chung/US04-TC04/02_kh_ch_v_n_th_y_l_ch_v1.png", "captured_at": "2026-12-10T16:26:13.523668+00:00"}
+{"case_id": "US04-TC04", "step_id": "03", "description": "Release lịch v2", "result": "Pass", "error": "", "image": "system_v2/minh_chung/US04-TC04/03_release_l_ch_v2.png", "captured_at": "2026-12-10T16:26:13.763984+00:00"}
+{"case_id": "US04-TC04", "step_id": "04", "description": "Khách thấy thay đổi và changelog", "result": "Pass", "error": "", "image": "system_v2/minh_chung/US04-TC04/04_kh_ch_th_y_thay_i_v_changelog.png", "captured_at": "2026-12-10T16:26:14.494097+00:00"}

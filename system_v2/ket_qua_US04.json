@@ -1,0 +1,31 @@
+{
+  "user_story": "US-04",
+  "executed_at": "2026-12-10T23:26:46+07:00",
+  "execution_type": "automated system test with Playwright/Chromium",
+  "test_cases": {
+    "US04-TC01": "Pass",
+    "US04-TC02": "Pass",
+    "US04-TC03": "Pass",
+    "US04-TC04": "Pass",
+    "US04-TC05a": "Pass",
+    "US04-TC05b": "Pass",
+    "US04-TC05c": "Fail"
+  },
+  "summary": {
+    "total": 7,
+    "completed": 7,
+    "passed": 6,
+    "failed": 1,
+    "not_completed": 0,
+    "steps_with_evidence": 21
+  },
+  "failure": {
+    "test_case": "US04-TC05c",
+    "criterion": "AC-04-05",
+    "expected": "Guest opening the P7 talk page before the first schedule release is redirected to Featured.",
+    "observed": "The request stays on /stconf/talk/<code>/ and returns HTTP 404.",
+    "evidence": "system_v2/minh_chung/US04-TC05c/01_trang_p7_chuy_n_h_ng.png"
+  },
+  "junit": "system_v2/minh_chung/junit_US04.xml",
+  "manual_run": "Not performed; this is the automated S6 run only."
+}

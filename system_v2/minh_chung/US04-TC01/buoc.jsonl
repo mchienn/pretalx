@@ -1,0 +1,4 @@
+{"case_id": "US04-TC01", "step_id": "00", "description": "Dữ liệu gốc trước release", "result": "Pass", "error": "", "image": "system_v2/minh_chung/US04-TC01/00_d_li_u_g_c_tr_c_release.png", "captured_at": "2026-12-10T16:25:49.322991+00:00"}
+{"case_id": "US04-TC01", "step_id": "01", "description": "Mở form sửa P7", "result": "Pass", "error": "", "image": "system_v2/minh_chung/US04-TC01/01_m_form_s_a_p7.png", "captured_at": "2026-12-10T16:25:49.660527+00:00"}
+{"case_id": "US04-TC01", "step_id": "02", "description": "Lưu slot WIP cho P7", "result": "Pass", "error": "", "image": "system_v2/minh_chung/US04-TC01/02_l_u_slot_wip_cho_p7.png", "captured_at": "2026-12-10T16:25:51.053517+00:00"}
+{"case_id": "US04-TC01", "step_id": "03", "description": "Khách chưa thấy lịch WIP", "result": "Pass", "error": "", "image": "system_v2/minh_chung/US04-TC01/03_kh_ch_ch_a_th_y_l_ch_wip.png", "captured_at": "2026-12-10T16:25:52.140023+00:00"}
