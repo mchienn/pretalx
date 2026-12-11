@@ -1,2 +1,2 @@
-{"tc_id": "US02-TC07", "ma_buoc": "01", "mo_ta": "dashboard-only-security", "status": "PASS", "screenshot": "minh_chung/US02-TC07/01_dashboard-only-security.png", "error": null, "timestamp": "2026-12-11T03:43:08.675840+00:00"}
-{"tc_id": "US02-TC07", "ma_buoc": "02", "mo_ta": "p1-track-denied", "status": "PASS", "screenshot": "minh_chung/US02-TC07/02_p1-track-denied.png", "error": null, "timestamp": "2026-12-11T03:43:08.825365+00:00"}
+{"tc_id": "US02-TC07", "ma_buoc": "01", "mo_ta": "dashboard-only-security", "status": "PASS", "screenshot": "minh_chung/US02-TC07/01_dashboard-only-security.png", "error": null, "timestamp": "2026-12-11T18:33:08.083497+00:00"}
+{"tc_id": "US02-TC07", "ma_buoc": "02", "mo_ta": "p1-track-denied", "status": "PASS", "screenshot": "minh_chung/US02-TC07/02_p1-track-denied.png", "error": null, "timestamp": "2026-12-11T18:33:08.259447+00:00"}

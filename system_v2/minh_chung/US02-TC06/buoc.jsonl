@@ -1,2 +1,2 @@
-{"tc_id": "US02-TC06", "ma_buoc": "00", "mo_ta": "precondition", "status": "PASS", "screenshot": "minh_chung/US02-TC06/00_precondition.png", "error": null, "timestamp": "2026-12-11T03:43:07.689560+00:00"}
-{"tc_id": "US02-TC06", "ma_buoc": "01", "mo_ta": "selection-phase-readonly", "status": "PASS", "screenshot": "minh_chung/US02-TC06/01_selection-phase-readonly.png", "error": null, "timestamp": "2026-12-11T03:43:07.922595+00:00"}
+{"tc_id": "US02-TC06", "ma_buoc": "00", "mo_ta": "precondition", "status": "PASS", "screenshot": "minh_chung/US02-TC06/00_precondition.png", "error": null, "timestamp": "2026-12-11T18:33:07.044587+00:00"}
+{"tc_id": "US02-TC06", "ma_buoc": "01", "mo_ta": "selection-phase-readonly", "status": "PASS", "screenshot": "minh_chung/US02-TC06/01_selection-phase-readonly.png", "error": null, "timestamp": "2026-12-11T18:33:07.296672+00:00"}

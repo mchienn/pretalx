@@ -97,20 +97,26 @@ def test_US02_TC03_sua_bai_cham_p1(page: Page, base_url: str) -> None:
             f"{base_url}/orga/event/stconf/submissions/P1/reviews/",
             wait_until="domcontentloaded",
         )
-        expect(page.get_by_role("row").filter(has_text="Initial review for S3.")).to_be_visible()
+        old_row = page.get_by_role("row").filter(has_text="Initial review for S3.")
+        expect(old_row).to_be_visible()
+        page.get_by_role("button", name="Save", exact=True).scroll_into_view_if_needed()
 
     with buoc(page, "01", "open-edit-form"):
         page.get_by_role("button", name="Edit").click()
         expect(page.get_by_role("radio", name=re.compile(r"2 - Good"))).to_be_checked()
         expect(_review_text_box(page)).to_have_value("Initial review for S3.")
+        page.wait_for_timeout(450)
+        page.get_by_role("button", name="Save", exact=True).scroll_into_view_if_needed()
 
     with buoc(page, "02", "updated-review-saved"):
         _select_score(page, "3 - Excellent")
         _review_text_box(page).fill("Updated review score to 3.")
         page.get_by_role("button", name="Save", exact=True).click()
         expect(page).to_have_url(re.compile(r"/orga/event/stconf/submissions/P1/reviews/?$"))
-        expect(page.get_by_role("row").filter(has_text="Updated review score to 3.")).to_be_visible()
+        new_row = page.get_by_role("row").filter(has_text="Updated review score to 3.")
+        expect(new_row).to_be_visible()
         expect(page.get_by_role("row").filter(has_text="Initial review for S3.")).to_have_count(0)
+        page.get_by_role("button", name="Save", exact=True).scroll_into_view_if_needed()
 
 
 def test_US02_TC04_thieu_diem_bat_buoc(page: Page, base_url: str) -> None:

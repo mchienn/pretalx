@@ -1,3 +1,3 @@
-{"tc_id": "US02-TC04", "ma_buoc": "01", "mo_ta": "open-p1-form", "status": "PASS", "screenshot": "minh_chung/US02-TC04/01_open-p1-form.png", "error": null, "timestamp": "2026-12-11T03:43:03.228525+00:00"}
-{"tc_id": "US02-TC04", "ma_buoc": "02", "mo_ta": "required-score-error", "status": "PASS", "screenshot": "minh_chung/US02-TC04/02_required-score-error.png", "error": null, "timestamp": "2026-12-11T03:43:03.498597+00:00"}
-{"tc_id": "US02-TC04", "ma_buoc": "03", "mo_ta": "p1-still-unreviewed", "status": "PASS", "screenshot": "minh_chung/US02-TC04/03_p1-still-unreviewed.png", "error": null, "timestamp": "2026-12-11T03:43:03.799727+00:00"}
+{"tc_id": "US02-TC04", "ma_buoc": "01", "mo_ta": "open-p1-form", "status": "PASS", "screenshot": "minh_chung/US02-TC04/01_open-p1-form.png", "error": null, "timestamp": "2026-12-11T18:33:02.248239+00:00"}
+{"tc_id": "US02-TC04", "ma_buoc": "02", "mo_ta": "required-score-error", "status": "PASS", "screenshot": "minh_chung/US02-TC04/02_required-score-error.png", "error": null, "timestamp": "2026-12-11T18:33:02.539351+00:00"}
+{"tc_id": "US02-TC04", "ma_buoc": "03", "mo_ta": "p1-still-unreviewed", "status": "PASS", "screenshot": "minh_chung/US02-TC04/03_p1-still-unreviewed.png", "error": null, "timestamp": "2026-12-11T18:33:02.879562+00:00"}

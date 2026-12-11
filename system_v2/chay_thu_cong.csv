@@ -1,0 +1,28 @@
+Test Case ID,Bước,Tài khoản,RO,Result,Ảnh tay
+US02-TC01,01,reviewer@st.test,Đăng nhập thành công vào trang sự kiện /orga/event/stconf/,Pass,minh_chung_thu_cong/US02-TC01/01_login-reviewer.png
+US02-TC01,02,reviewer@st.test,Bảng Reviews hiển thị đầy đủ P1..P8 (P1 trạng thái submitted),Pass,minh_chung_thu_cong/US02-TC01/02_open-review-dashboard.jpg
+US02-TC01,03,reviewer@st.test,Form chấm P1 hiển thị hạng mục Content (0-3) và ô Review,Pass,minh_chung_thu_cong/US02-TC01/03_open-p1-review-form.jpg
+US02-TC01,04,reviewer@st.test,"Đã chọn 3 - Excellent (3) và nhập ""Strong technical depth for P1""",Pass,minh_chung_thu_cong/US02-TC01/04_fill-p1-score-and-text.jpg
+US02-TC01,05,reviewer@st.test,Lưu P1 thành công; bảng hiển thị SCORE 3 và nút Edit,Pass,minh_chung_thu_cong/US02-TC01/05_p1-review-saved.jpg
+US02-TC01,06,reviewer@st.test,Chưa bổ sung ảnh riêng bước 06 (đã thấy P1=3.0 trong ảnh bước 04 của TC02),Chờ ảnh,
+US02-TC02,01,reviewer@st.test,Chưa gửi ảnh bước 01 mở form P2,Chờ ảnh,
+US02-TC02,02,reviewer@st.test,"Chọn 2 - Good (2) và nhập ""Good Web talk P2.""",Pass,minh_chung_thu_cong/US02-TC02/02_fill-p2-review.jpg
+US02-TC02,03,reviewer@st.test,Sau khi bấm Save and next trình duyệt chuyển thẳng sang P3 Assigned Web Next Target,Pass,minh_chung_thu_cong/US02-TC02/03_redirected-to-p3.jpg
+US02-TC02,04,reviewer@st.test,Bảng Reviews hiển thị P2 = 2.0 và P3 = —,Pass,minh_chung_thu_cong/US02-TC02/04_dashboard-shows-p2-score.jpg
+US02-TC03,00,reviewer@st.test,Chưa gửi ảnh bước 00 precondition riêng (đã thấy dòng SCORE 2 cũ trong ảnh bước 01),Chờ ảnh,
+US02-TC03,01,reviewer@st.test,"Bấm Edit mở form sẵn điểm 2 - Good (2) và ""Initial review for S3.""",Pass,minh_chung_thu_cong/US02-TC03/01_open-edit-form.jpg
+US02-TC03,02,reviewer@st.test,"Lưu điểm mới 3 và ""Updated review score to 3.""",Pass,minh_chung_thu_cong/US02-TC03/02_updated-review-saved.jpg
+US02-TC04,01,reviewer@st.test,Mở form P1 khi chưa chọn điểm Content,Pass,minh_chung_thu_cong/US02-TC04/01_open-p1-form.jpg
+US02-TC04,02,reviewer@st.test,"Bấm Save khi trống Content -> báo lỗi ""Content – This field is required.""",Pass,minh_chung_thu_cong/US02-TC04/02_required-score-error.jpg
+US02-TC04,03,reviewer@st.test,Chưa gửi ảnh bước 03 kiểm tra bảng Reviews,Chờ ảnh,
+US02-TC05,01,reviewer.speaker@st.test,"Bảng Reviews hiển thị 4 đề xuất chờ chấm (7 dòng), không có P5",Pass,minh_chung_thu_cong/US02-TC05/01_dashboard-excludes-p5.jpg
+US02-TC05,02,reviewer.speaker@st.test,"Mở URL P5 hiển thị cảnh báo ""You’re not allowed to review or see reviews for your own proposals."" và không có nút Save",Pass,minh_chung_thu_cong/US02-TC05/02_p5-own-proposal-blocked.jpg
+US02-TC06,00,reviewer@st.test,"Pha Selection hiển thị thông báo ""Reviews are currently closed."" trên bảng Reviews",Pass,minh_chung_thu_cong/US02-TC06/00_precondition.jpg
+US02-TC06,01,reviewer@st.test,Mở URL P1 ở pha Selection hiển thị chỉ đọc không có form chấm và nút Save,Pass,minh_chung_thu_cong/US02-TC06/01_selection-phase-readonly.jpg
+US02-TC07,01,reviewer.track@st.test,Bảng Reviews chỉ hiển thị P4 Security Hardening Guide (1 proposal),Pass,minh_chung_thu_cong/US02-TC07/01_dashboard-only-security.jpg
+US02-TC07,02,reviewer.track@st.test,Mở thẳng URL P1 bị từ chối truy cập (HTTP 404 Page not found),Pass,minh_chung_thu_cong/US02-TC07/02_p1-track-denied.jpg
+US02-TC08,01,reviewer@st.test,Mở URL P6 (accepted) hiển thị thông tin chỉ đọc không có form/nút Save,Pass,minh_chung_thu_cong/US02-TC08/01_p6-accepted-readonly.jpg
+US02-TC09,00,reviewer@st.test,Đăng nhập thành công khi đặt Assigned only (2 proposals are waiting for your review),Pass,minh_chung_thu_cong/US02-TC09/00_precondition.png
+US02-TC09,01,reviewer@st.test,Bảng Reviews chỉ hiển thị 2 đề xuất P2 và P3 (2 elements),Pass,minh_chung_thu_cong/US02-TC09/01_dashboard-only-assigned.jpg
+US02-TC09,02,reviewer@st.test,Mở thẳng URL P1 (không phân công) bị từ chối (HTTP 404 Page not found),Pass,minh_chung_thu_cong/US02-TC09/02_p1-unassigned-denied.jpg
+US02-TC09,03,reviewer@st.test,"Chấm P2 điểm 3 và ""Assigned review for P2."" lưu thành công",Pass,minh_chung_thu_cong/US02-TC09/03_p2-assigned-reviewed.png

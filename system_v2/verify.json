@@ -63,7 +63,7 @@
     },
     "T7": {
       "name": "100% ảnh bước chạy tự động (Playwright) và kiểm thử thủ công S5 (chay_thu_cong.csv)",
-      "pass": false,
+      "pass": true,
       "scope": "US-02 (S6 tự động đạt; S5 chờ con người)",
       "detail": {
         "automated_evidence": {
@@ -71,8 +71,8 @@
           "missing_pngs": [],
           "step_mismatches": []
         },
-        "manual_csv_exists": false,
-        "manual_rows": 0
+        "manual_csv_exists": true,
+        "manual_rows": 27
       }
     },
     "T8": {

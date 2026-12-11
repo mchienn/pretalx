@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T03:35:18.348473+00:00",
+  "generated_at": "2026-12-11T18:33:30.999434+00:00",
   "scope": {
     "covered_user_stories": [
       "US-02"
@@ -19,7 +19,7 @@
     "skipped": 0,
     "not_run": 0,
     "total_steps_executed": 27,
-    "manual_rows_recorded": 0
+    "manual_rows_recorded": 27
   },
   "cases": [
     {
@@ -41,7 +41,7 @@
       ],
       "test_fn": "test_US02_TC01_cham_diem_p1_save[chromium]",
       "status": "Pass",
-      "duration_s": 5.206,
+      "duration_s": 12.293,
       "ro": "Đạt toàn bộ 6/6 bước Playwright; ảnh & EO khớp.",
       "failure_detail": null,
       "analysis": null,
@@ -53,7 +53,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC01/01_login-reviewer.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:36.856833+00:00"
+          "timestamp": "2026-12-11T18:32:54.059797+00:00"
         },
         {
           "tc_id": "US02-TC01",
@@ -62,7 +62,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC01/02_open-review-dashboard.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:37.194780+00:00"
+          "timestamp": "2026-12-11T18:32:54.707963+00:00"
         },
         {
           "tc_id": "US02-TC01",
@@ -71,7 +71,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC01/03_open-p1-review-form.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:37.622130+00:00"
+          "timestamp": "2026-12-11T18:32:55.365745+00:00"
         },
         {
           "tc_id": "US02-TC01",
@@ -80,7 +80,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC01/04_fill-p1-score-and-text.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:37.754310+00:00"
+          "timestamp": "2026-12-11T18:32:55.524258+00:00"
         },
         {
           "tc_id": "US02-TC01",
@@ -89,7 +89,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC01/05_p1-review-saved.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:38.101449+00:00"
+          "timestamp": "2026-12-11T18:32:55.873944+00:00"
         },
         {
           "tc_id": "US02-TC01",
@@ -98,7 +98,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC01/06_dashboard-shows-p1-score.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:38.390345+00:00"
+          "timestamp": "2026-12-11T18:32:56.214553+00:00"
         }
       ]
     },
@@ -119,7 +119,7 @@
       ],
       "test_fn": "test_US02_TC02_save_and_next_p2_sang_p3[chromium]",
       "status": "Pass",
-      "duration_s": 1.562,
+      "duration_s": 1.685,
       "ro": "Đạt toàn bộ 4/4 bước Playwright; ảnh & EO khớp.",
       "failure_detail": null,
       "analysis": null,
@@ -131,7 +131,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC02/01_open-p2-review-form.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:39.158668+00:00"
+          "timestamp": "2026-12-11T18:32:57.067828+00:00"
         },
         {
           "tc_id": "US02-TC02",
@@ -140,7 +140,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC02/02_fill-p2-review.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:39.235679+00:00"
+          "timestamp": "2026-12-11T18:32:57.159308+00:00"
         },
         {
           "tc_id": "US02-TC02",
@@ -149,7 +149,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC02/03_redirected-to-p3.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:39.560624+00:00"
+          "timestamp": "2026-12-11T18:32:57.526237+00:00"
         },
         {
           "tc_id": "US02-TC02",
@@ -158,7 +158,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC02/04_dashboard-shows-p2-score.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:39.956912+00:00"
+          "timestamp": "2026-12-11T18:32:57.917908+00:00"
         }
       ]
     },
@@ -178,7 +178,7 @@
       ],
       "test_fn": "test_US02_TC03_sua_bai_cham_p1[chromium]",
       "status": "Pass",
-      "duration_s": 2.712,
+      "duration_s": 3.546,
       "ro": "Đạt toàn bộ 3/3 bước Playwright; ảnh & EO khớp.",
       "failure_detail": null,
       "analysis": null,
@@ -190,7 +190,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC03/00_precondition.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:42.073460+00:00"
+          "timestamp": "2026-12-11T18:33:00.457904+00:00"
         },
         {
           "tc_id": "US02-TC03",
@@ -199,7 +199,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC03/01_open-edit-form.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:42.147053+00:00"
+          "timestamp": "2026-12-11T18:33:01.012094+00:00"
         },
         {
           "tc_id": "US02-TC03",
@@ -208,7 +208,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC03/02_updated-review-saved.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:42.669916+00:00"
+          "timestamp": "2026-12-11T18:33:01.465115+00:00"
         }
       ]
     },
@@ -228,7 +228,7 @@
       ],
       "test_fn": "test_US02_TC04_thieu_diem_bat_buoc[chromium]",
       "status": "Pass",
-      "duration_s": 1.251,
+      "duration_s": 1.416,
       "ro": "Đạt toàn bộ 3/3 bước Playwright; ảnh & EO khớp.",
       "failure_detail": null,
       "analysis": null,
@@ -240,7 +240,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC04/01_open-p1-form.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:43.350816+00:00"
+          "timestamp": "2026-12-11T18:33:02.248239+00:00"
         },
         {
           "tc_id": "US02-TC04",
@@ -249,7 +249,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC04/02_required-score-error.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:43.607246+00:00"
+          "timestamp": "2026-12-11T18:33:02.539351+00:00"
         },
         {
           "tc_id": "US02-TC04",
@@ -258,7 +258,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC04/03_p1-still-unreviewed.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:43.921800+00:00"
+          "timestamp": "2026-12-11T18:33:02.879562+00:00"
         }
       ]
     },
@@ -277,7 +277,7 @@
       ],
       "test_fn": "test_US02_TC05_tu_cham_de_xuat_p5[chromium]",
       "status": "Pass",
-      "duration_s": 0.98,
+      "duration_s": 1.309,
       "ro": "Đạt toàn bộ 2/2 bước Playwright; ảnh & EO khớp.",
       "failure_detail": null,
       "analysis": null,
@@ -289,7 +289,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC05/01_dashboard-excludes-p5.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:44.678216+00:00"
+          "timestamp": "2026-12-11T18:33:03.973070+00:00"
         },
         {
           "tc_id": "US02-TC05",
@@ -298,7 +298,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC05/02_p5-own-proposal-blocked.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:44.904562+00:00"
+          "timestamp": "2026-12-11T18:33:04.194660+00:00"
         }
       ]
     },
@@ -317,7 +317,7 @@
       ],
       "test_fn": "test_US02_TC06_pha_selection_khong_luu[chromium]",
       "status": "Pass",
-      "duration_s": 2.317,
+      "duration_s": 3.101,
       "ro": "Đạt toàn bộ 2/2 bước Playwright; ảnh & EO khớp.",
       "failure_detail": null,
       "analysis": null,
@@ -329,7 +329,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC06/00_precondition.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:47.004333+00:00"
+          "timestamp": "2026-12-11T18:33:07.044587+00:00"
         },
         {
           "tc_id": "US02-TC06",
@@ -338,7 +338,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC06/01_selection-phase-readonly.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:47.224299+00:00"
+          "timestamp": "2026-12-11T18:33:07.296672+00:00"
         }
       ]
     },
@@ -357,7 +357,7 @@
       ],
       "test_fn": "test_US02_TC07_gioi_han_track_security[chromium]",
       "status": "Pass",
-      "duration_s": 0.833,
+      "duration_s": 0.968,
       "ro": "Đạt toàn bộ 2/2 bước Playwright; ảnh & EO khớp.",
       "failure_detail": null,
       "analysis": null,
@@ -369,7 +369,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC07/01_dashboard-only-security.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:47.922110+00:00"
+          "timestamp": "2026-12-11T18:33:08.083497+00:00"
         },
         {
           "tc_id": "US02-TC07",
@@ -378,7 +378,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC07/02_p1-track-denied.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:48.058730+00:00"
+          "timestamp": "2026-12-11T18:33:08.259447+00:00"
         }
       ]
     },
@@ -396,7 +396,7 @@
       ],
       "test_fn": "test_US02_TC08_de_xuat_accepted_p6[chromium]",
       "status": "Pass",
-      "duration_s": 0.674,
+      "duration_s": 0.964,
       "ro": "Đạt toàn bộ 1/1 bước Playwright; ảnh & EO khớp.",
       "failure_detail": null,
       "analysis": null,
@@ -408,7 +408,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC08/01_p6-accepted-readonly.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:48.731979+00:00"
+          "timestamp": "2026-12-11T18:33:09.227727+00:00"
         }
       ]
     },
@@ -429,7 +429,7 @@
       ],
       "test_fn": "test_US02_TC09_assigned_only[chromium]",
       "status": "Pass",
-      "duration_s": 2.876,
+      "duration_s": 5.932,
       "ro": "Đạt toàn bộ 4/4 bước Playwright; ảnh & EO khớp.",
       "failure_detail": null,
       "analysis": null,
@@ -441,7 +441,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC09/00_precondition.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:50.437319+00:00"
+          "timestamp": "2026-12-11T18:33:11.899450+00:00"
         },
         {
           "tc_id": "US02-TC09",
@@ -450,7 +450,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC09/01_dashboard-only-assigned.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:50.715798+00:00"
+          "timestamp": "2026-12-11T18:33:12.770417+00:00"
         },
         {
           "tc_id": "US02-TC09",
@@ -459,7 +459,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC09/02_p1-unassigned-denied.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:50.866012+00:00"
+          "timestamp": "2026-12-11T18:33:13.174289+00:00"
         },
         {
           "tc_id": "US02-TC09",
@@ -468,7 +468,7 @@
           "status": "PASS",
           "screenshot": "minh_chung/US02-TC09/03_p2-assigned-reviewed.png",
           "error": null,
-          "timestamp": "2026-12-11T03:34:51.470417+00:00"
+          "timestamp": "2026-12-11T18:33:14.755174+00:00"
         }
       ]
     }
