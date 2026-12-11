@@ -181,3 +181,51 @@ Tất cả ca đang ở trạng thái `Chưa chạy` chờ bước S5 (thủ cô
 | 00 | G3 (`reviewer@st.test`) | Đăng nhập và mở `/orga/event/stconf/submissions/P1/` | `reviewer@st.test`, `P1` | Xem được chi tiết `P1` ở trạng thái `submitted`, không có nút/liên kết `accepted` hoặc `not accepted` | Đạt | `minh_chung/US03-TC05/00_trang-thai-xuat-phat.png` |
 | 01 | G3 (`reviewer@st.test`) | Mở `/orga/event/stconf/reviews/` | — | Bảng điều khiển phản biện không có nút chấp nhận/từ chối cho `P1` | Đạt | `minh_chung/US03-TC05/01_kiem-tra-bang-phan-bien.png` |
 | 02 | G3 (`reviewer@st.test`) | Truy cập trực tiếp `/orga/event/stconf/submissions/P1/accept`, rồi mở lại chi tiết `P1` | `P1` | Truy cập `/accept` trả về HTTP 404; chi tiết `P1` vẫn giữ trạng thái `submitted` | Đạt | `minh_chung/US03-TC05/02_truy-cap-truc-tiep-accept.png` |
+
+# Bộ ca kiểm thử hệ thống — phạm vi US-04
+
+**Trạng thái:** Baseline US-04 được duyệt S1b ngày 2026-12-10. Chạy tay baseline
+đã hoàn tất: 20 Pass, 1 Fail (TC05c). Các US còn lại chưa được thiết kế.
+
+## Môi trường và dữ liệu chung
+
+- Sự kiện `stconf` phải có `is_public=True`, `show_schedule=True`; khách dùng phiên
+  trình duyệt ẩn danh. Giao diện kiểm lịch dùng `/stconf/schedule/nojs`.
+- Khôi phục CSDL gốc trước từng ca; chạy hàm precondition nếu ca cần trạng thái
+  khác dữ liệu gốc. Không dùng kết quả ca trước làm dữ liệu đầu vào.
+- `event_day_1` là ngày đầu tiên của sự kiện trong seed. Các giờ dưới đây dùng giờ
+  địa phương của sự kiện; không có phiên nào khác đặt trùng phòng/giờ.
+- Khi release, dùng đúng tên phiên bản được nêu và tắt gửi email thông báo diễn giả
+  để chỉ kiểm luồng công bố lịch.
+- Mỗi dòng bước trong CSV có mã bước cố định. `00` là ảnh precondition; ảnh bước
+  lỗi phải có hậu tố `_FAIL` theo kế hoạch.
+
+## Ma trận ca
+
+| ID | Kịch bản | Precondition | Kết quả chính |
+|---|---|---|---|
+| `US04-TC01` | US-04 S1: xếp P7 trong WIP trước lần release đầu | Dữ liệu gốc; P7 confirmed chưa có slot | Ban tổ chức thấy slot trong WIP; khách chưa thấy P7 trên lịch công khai |
+| `US04-TC02` | US-04 S2: release v1 | `p7_da_xep_gio()`; P7 ở Hall A, 09:00–09:30 | Khách thấy P7 ở lịch no-JS và trang phiên với đúng phòng/giờ |
+| `US04-TC03` | US-04 S3: lọc phiên không đủ điều kiện công khai | `p8_accepted_da_xep_gio()`; P8 accepted có slot; P7 confirmed chưa có slot; release v1 | Khách không thấy P8 (chưa confirmed) hoặc P7 (chưa có slot) |
+| `US04-TC04` | US-04 S4: release v2 và changelog | `da_release_v1()`; P7 ở Hall A, 09:00–09:30 trong v1 | Trước v2 khách vẫn thấy v1; sau v2 thấy Hall B, 10:00–10:30 và ghi chú changelog |
+| `US04-TC05a` | US-04 S5: URL lịch có JS trước release | Dữ liệu gốc; chưa có phiên bản lịch | Khách được chuyển tới `/stconf/featured/` |
+| `US04-TC05b` | US-04 S5: URL lịch no-JS trước release | Dữ liệu gốc; chưa có phiên bản lịch | Khách được chuyển tới `/stconf/featured/` |
+| `US04-TC05c` | US-04 S5: URL trang phiên trước release | Dữ liệu gốc; dùng URL của P7 | Khách được chuyển tới `/stconf/featured/` |
+
+## Quyết định về tính hiển thị lịch
+
+| Quy tắc | Có phiên bản công khai? | Trạng thái phiên | Có phòng/giờ? | Thao tác hiện tại | Kết quả mong đợi | Ca |
+|---|---|---|---|---|---|---|
+| R1 | Có | confirmed | Có | Xem lịch | Hiện | TC02, TC04 |
+| R2 | Có | accepted | Có | Xem lịch | Ẩn | TC03 (P8) |
+| R3 | Có | confirmed | Không | Xem lịch | Ẩn | TC03 (P7) |
+| R4 | Chưa có | bất kỳ | WIP có thể có thay đổi | Khách mở lịch/trang phiên | Chuyển tới Featured; WIP không công khai | TC01, TC05a–c |
+| R5 | v1 là phiên bản hiện hành; v2 chưa release | confirmed | WIP đã đổi | Khách xem trước release v2 | Vẫn thấy dữ liệu v1 | TC04 |
+
+## Quy ước ghi kết quả
+
+RO, Result, Phân tích và đường dẫn ảnh được điền sau lượt chạy tương ứng; không
+điền trước Pass/Fail. Bảng từng bước và dữ liệu máy đọc được nằm trong
+[`bo_test_he_thong.csv`](./bo_test_he_thong.csv). Ma trận truy vết AC/BR → ca ở
+[`ma_tran_truy_vet.csv`](./ma_tran_truy_vet.csv); quy tắc decision table ở
+[`bang_quyet_dinh.csv`](./bang_quyet_dinh.csv).

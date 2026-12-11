@@ -1,0 +1,4 @@
+{"case_id": "US04-TC02", "step_id": "00", "description": "P7 đã xếp trong WIP", "result": "Pass", "error": "", "image": "system_v2/minh_chung/US04-TC02/00_p7_x_p_trong_wip.png", "captured_at": "2026-12-10T16:25:58.382366+00:00"}
+{"case_id": "US04-TC02", "step_id": "01", "description": "Ban tổ chức release v1", "result": "Pass", "error": "", "image": "system_v2/minh_chung/US04-TC02/01_ban_t_ch_c_release_v1.png", "captured_at": "2026-12-10T16:25:58.601862+00:00"}
+{"case_id": "US04-TC02", "step_id": "02", "description": "Khách xem lịch no-JS", "result": "Pass", "error": "", "image": "system_v2/minh_chung/US04-TC02/02_kh_ch_xem_l_ch_no-js.png", "captured_at": "2026-12-10T16:25:59.692453+00:00"}
+{"case_id": "US04-TC02", "step_id": "03", "description": "Khách mở trang chi tiết P7", "result": "Pass", "error": "", "image": "system_v2/minh_chung/US04-TC02/03_kh_ch_m_trang_chi_ti_t_p7.png", "captured_at": "2026-12-10T16:25:59.913159+00:00"}

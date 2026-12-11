@@ -268,7 +268,7 @@ Các bảng quyết định được lập ở bước S2 và đưa vào `bo_tes
 
 **Dữ liệu gốc.** Script `tools/system_v2/seed.py` dựng dữ liệu xác định (không ngẫu nhiên) qua ORM, rồi lưu thành bản chụp `seed.sqlite3`. Mọi ngày tháng tính tương đối theo ngày chạy.
 
-- Sự kiện `stconf`: CfP đang mở, hạn chót sau 30 ngày, sự kiện diễn ra sau 60 ngày; track "Web" và "Security"; 1 loại phiên; 1 câu hỏi tuỳ chỉnh theo đề xuất, bắt buộc: "Experience level", kiểu chọn một trong Beginner / Intermediate / Advanced; 2 phòng "Hall A" và "Hall B"; cấu hình phản biện như bảng ở US-02. Chưa từng release lịch.
+- Sự kiện `stconf`: đã công khai (`is_public=True`) và bật `Show schedule publicly` (`show_schedule=True`); CfP đang mở, hạn chót sau 30 ngày, sự kiện diễn ra sau 60 ngày; track "Web" và "Security"; 1 loại phiên; 1 câu hỏi tuỳ chỉnh theo đề xuất, bắt buộc: "Experience level", kiểu chọn một trong Beginner / Intermediate / Advanced; 2 phòng "Hall A" và "Hall B"; cấu hình phản biện như bảng ở US-02. Chưa từng release lịch.
 - Sự kiện `stclosed`: CfP đã đóng, có 1 access code còn hạn (US-01 S5).
 - Đội "ST Organisers" (`orga@st.test`), "ST Reviewers", "ST Track Reviewers" (xem US-02).
 - Đề xuất P1–P5 (submitted, như US-02), P6 (accepted), P7 (confirmed, chưa có giờ), P8 (accepted, chưa xác nhận; diễn giả `speaker@st.test`).

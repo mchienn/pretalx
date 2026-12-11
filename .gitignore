@@ -97,6 +97,7 @@ local
 data/
 *.xml
 !integration_v2/**/minh_chung/junit.xml
+!system_v2/minh_chung/junit_*.xml
 pretalx.cfg
 override_settings.py
 pyrightconfig.json

@@ -111,6 +111,8 @@ def seed_all() -> None:
             locales=["en"],
         )
         initialise_event(stconf)
+        stconf.feature_flags = {**stconf.feature_flags, "show_schedule": True}
+        stconf.save(update_fields=["feature_flags"])
         stconf.cfp.deadline = current_dt + dt.timedelta(days=30)
         stconf.cfp.save()
 
@@ -283,7 +285,7 @@ def seed_all() -> None:
             SubmissionStates.ACCEPTED, stconf_type, track_web,
         )
         add_submission(
-            stconf, "P7", "P7 Confirmed Unscheduled Talk", other_speaker_user,
+            stconf, "P7", "P7 Confirmed Schedule Talk", other_speaker_user,
             SubmissionStates.CONFIRMED, stconf_type, track_web,
         )
         add_submission(

@@ -1,0 +1,2 @@
+{"case_id": "US04-TC03", "step_id": "00", "description": "Đã release v1 với P8 accepted", "result": "Pass", "error": "", "image": "system_v2/minh_chung/US04-TC03/00_release_v1_v_i_p8_accepted.png", "captured_at": "2026-12-10T16:26:05.979455+00:00"}
+{"case_id": "US04-TC03", "step_id": "01", "description": "Khách kiểm tra các phiên", "result": "Pass", "error": "", "image": "system_v2/minh_chung/US04-TC03/01_kh_ch_ki_m_tra_c_c_phi_n.png", "captured_at": "2026-12-10T16:26:06.233345+00:00"}

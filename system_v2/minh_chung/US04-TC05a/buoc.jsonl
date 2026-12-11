@@ -1,0 +1,2 @@
+{"case_id": "US04-TC05a", "step_id": "00", "description": "Chưa có schedule release", "result": "Pass", "error": "", "image": "system_v2/minh_chung/US04-TC05a/00_ch_a_c_schedule_release.png", "captured_at": "2026-12-10T16:26:18.658982+00:00"}
+{"case_id": "US04-TC05a", "step_id": "01", "description": "Trang lịch có JavaScript chuyển hướng", "result": "Pass", "error": "", "image": "system_v2/minh_chung/US04-TC05a/01_trang_l_ch_c_javascript_chuy_n_h_ng.png", "captured_at": "2026-12-10T16:26:18.918966+00:00"}

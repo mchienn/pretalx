@@ -1,26 +1,36 @@
-Mã yêu cầu,Loại,User Story,Kịch bản,Ca kiểm thử,Hàm test (S4 dự kiến)
-AC-02-01,AC,US-02,S1,US02-TC01,test_US02_TC01_cham_diem_p1_save
-AC-02-02,AC,US-02,S2,US02-TC02,test_US02_TC02_save_and_next_p2_sang_p3
-AC-02-03,AC,US-02,S3,US02-TC03,test_US02_TC03_sua_bai_cham_p1
-AC-02-04,AC,US-02,S4,US02-TC04,test_US02_TC04_thieu_diem_bat_buoc
-AC-02-05,AC,US-02,S5,US02-TC05,test_US02_TC05_tu_cham_de_xuat_p5
-AC-02-06,AC,US-02,S6,US02-TC06,test_US02_TC06_pha_selection_khong_luu
-AC-02-07,AC,US-02,S7,US02-TC07,test_US02_TC07_gioi_han_track_security
-AC-02-08,AC,US-02,S8,US02-TC08,test_US02_TC08_de_xuat_accepted_p6
-AC-02-09,AC,US-02,S9,US02-TC09,test_US02_TC09_assigned_only
-BR-02-01,BR,US-02,S1;S7;S9,US02-TC01;US02-TC07;US02-TC09,test_US02_TC01_cham_diem_p1_save;test_US02_TC07_gioi_han_track_security;test_US02_TC09_assigned_only
-BR-02-02,BR,US-02,S1;S6;S8,US02-TC01;US02-TC06;US02-TC08,test_US02_TC01_cham_diem_p1_save;test_US02_TC06_pha_selection_khong_luu;test_US02_TC08_de_xuat_accepted_p6
-BR-02-03,BR,US-02,S5,US02-TC05,test_US02_TC05_tu_cham_de_xuat_p5
-BR-02-04,BR,US-02,S4,US02-TC04,test_US02_TC04_thieu_diem_bat_buoc
-BR-02-05,BR,US-02,S2,US02-TC02,test_US02_TC02_save_and_next_p2_sang_p3
-BR-02-06,BR,US-02,S3,US02-TC03,test_US02_TC03_sua_bai_cham_p1
-AC-03-01,AC,US-03,S1,US03-TC01,test_US03_TC01_chap_nhan_va_gui_thu
-AC-03-02,AC,US-03,S1,US03-TC01,test_US03_TC01_chap_nhan_va_gui_thu
-AC-03-03,AC,US-03,S2,US03-TC02,test_US03_TC02_tu_choi_de_xuat
-AC-03-04,AC,US-03,S3,US03-TC03,test_US03_TC03_dien_gia_xac_nhan_tham_gia
-AC-03-05,AC,US-03,S4,US03-TC04,test_US03_TC04_thu_nhap_chua_hien_voi_dien_gia
-AC-03-06,AC,US-03,S5,US03-TC05,test_US03_TC05_phan_bien_khong_doi_duoc_trang_thai
-BR-03-01,BR,US-03,S1;S2;S4,US03-TC01;US03-TC02;US03-TC04,test_US03_TC01_chap_nhan_va_gui_thu;test_US03_TC02_tu_choi_de_xuat;test_US03_TC04_thu_nhap_chua_hien_voi_dien_gia
-BR-03-02,BR,US-03,S1;S4,US03-TC01;US03-TC04,test_US03_TC01_chap_nhan_va_gui_thu;test_US03_TC04_thu_nhap_chua_hien_voi_dien_gia
-BR-03-03,BR,US-03,S3,US03-TC03,test_US03_TC03_dien_gia_xac_nhan_tham_gia
-BR-03-04,BR,US-03,S1;S2;S5,US03-TC01;US03-TC02;US03-TC05,test_US03_TC01_chap_nhan_va_gui_thu;test_US03_TC02_tu_choi_de_xuat;test_US03_TC05_phan_bien_khong_doi_duoc_trang_thai
+"Mã yêu cầu","Loại","User Story","Kịch bản","Ca kiểm thử","Hàm test (S4 dự kiến)","Mã","Nguồn","Mã ca","Kết quả"
+"AC-02-01","AC","US-02","S1","US02-TC01","test_US02_TC01_cham_diem_p1_save",,,,
+"AC-02-02","AC","US-02","S2","US02-TC02","test_US02_TC02_save_and_next_p2_sang_p3",,,,
+"AC-02-03","AC","US-02","S3","US02-TC03","test_US02_TC03_sua_bai_cham_p1",,,,
+"AC-02-04","AC","US-02","S4","US02-TC04","test_US02_TC04_thieu_diem_bat_buoc",,,,
+"AC-02-05","AC","US-02","S5","US02-TC05","test_US02_TC05_tu_cham_de_xuat_p5",,,,
+"AC-02-06","AC","US-02","S6","US02-TC06","test_US02_TC06_pha_selection_khong_luu",,,,
+"AC-02-07","AC","US-02","S7","US02-TC07","test_US02_TC07_gioi_han_track_security",,,,
+"AC-02-08","AC","US-02","S8","US02-TC08","test_US02_TC08_de_xuat_accepted_p6",,,,
+"AC-02-09","AC","US-02","S9","US02-TC09","test_US02_TC09_assigned_only",,,,
+"BR-02-01","BR","US-02","S1;S7;S9","US02-TC01;US02-TC07;US02-TC09","test_US02_TC01_cham_diem_p1_save;test_US02_TC07_gioi_han_track_security;test_US02_TC09_assigned_only",,,,
+"BR-02-02","BR","US-02","S1;S6;S8","US02-TC01;US02-TC06;US02-TC08","test_US02_TC01_cham_diem_p1_save;test_US02_TC06_pha_selection_khong_luu;test_US02_TC08_de_xuat_accepted_p6",,,,
+"BR-02-03","BR","US-02","S5","US02-TC05","test_US02_TC05_tu_cham_de_xuat_p5",,,,
+"BR-02-04","BR","US-02","S4","US02-TC04","test_US02_TC04_thieu_diem_bat_buoc",,,,
+"BR-02-05","BR","US-02","S2","US02-TC02","test_US02_TC02_save_and_next_p2_sang_p3",,,,
+"BR-02-06","BR","US-02","S3","US02-TC03","test_US02_TC03_sua_bai_cham_p1",,,,
+"AC-03-01","AC","US-03","S1","US03-TC01","test_US03_TC01_chap_nhan_va_gui_thu",,,,
+"AC-03-02","AC","US-03","S1","US03-TC01","test_US03_TC01_chap_nhan_va_gui_thu",,,,
+"AC-03-03","AC","US-03","S2","US03-TC02","test_US03_TC02_tu_choi_de_xuat",,,,
+"AC-03-04","AC","US-03","S3","US03-TC03","test_US03_TC03_dien_gia_xac_nhan_tham_gia",,,,
+"AC-03-05","AC","US-03","S4","US03-TC04","test_US03_TC04_thu_nhap_chua_hien_voi_dien_gia",,,,
+"AC-03-06","AC","US-03","S5","US03-TC05","test_US03_TC05_phan_bien_khong_doi_duoc_trang_thai",,,,
+"BR-03-01","BR","US-03","S1;S2;S4","US03-TC01;US03-TC02;US03-TC04","test_US03_TC01_chap_nhan_va_gui_thu;test_US03_TC02_tu_choi_de_xuat;test_US03_TC04_thu_nhap_chua_hien_voi_dien_gia",,,,
+"BR-03-02","BR","US-03","S1;S4","US03-TC01;US03-TC04","test_US03_TC01_chap_nhan_va_gui_thu;test_US03_TC04_thu_nhap_chua_hien_voi_dien_gia",,,,
+"BR-03-03","BR","US-03","S3","US03-TC03","test_US03_TC03_dien_gia_xac_nhan_tham_gia",,,,
+"BR-03-04","BR","US-03","S1;S2;S5","US03-TC01;US03-TC02;US03-TC05","test_US03_TC01_chap_nhan_va_gui_thu;test_US03_TC02_tu_choi_de_xuat;test_US03_TC05_phan_bien_khong_doi_duoc_trang_thai",,,,
+"","AC","","","","","AC-04-01","US-04.md; Schedule Versions","US04-TC01; US04-TC04","Được phủ"
+"","AC","","","","","AC-04-02","US-04.md; Schedule Versions; What Goes on the Schedule","US04-TC02; US04-TC04","Được phủ"
+"","AC","","","","","AC-04-03","US-04.md; What Goes on the Schedule","US04-TC03","Được phủ"
+"","AC","","","","","AC-04-04","US-04.md; Schedule Versions","US04-TC04","Được phủ"
+"","AC","","","","","AC-04-05","US-04.md; ScheduleView.dispatch","US04-TC05a; US04-TC05b; US04-TC05c","Được phủ"
+"","BR","","","","","BR-04-01","US-04.md; Schedule Versions","US04-TC01; US04-TC04","Được phủ"
+"","BR","","","","","BR-04-02","US-04.md; Schedule Versions","US04-TC02; US04-TC04","Được phủ"
+"","BR","","","","","BR-04-03","US-04.md; What Goes on the Schedule","US04-TC02; US04-TC03","Được phủ"
+"","BR","","","","","BR-04-04","US-04.md; Making the schedule public","US04-TC01; US04-TC02; US04-TC05a; US04-TC05b; US04-TC05c","Được phủ"
+"","BR","","","","","BR-04-05","US-04.md; Schedule Versions","US04-TC04","Được phủ"
