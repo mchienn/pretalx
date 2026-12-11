@@ -1,0 +1,7 @@
+{"tc_id": "US01-TC01", "ma_buoc": "01", "mo_ta": "open-cfp", "status": "PASS", "screenshot": "minh_chung/US01-TC01/01_open-cfp.png", "error": null, "timestamp": "2026-12-11T15:11:26.952398+00:00"}
+{"tc_id": "US01-TC01", "ma_buoc": "02", "mo_ta": "fill-proposal-info", "status": "PASS", "screenshot": "minh_chung/US01-TC01/02_fill-proposal-info.png", "error": null, "timestamp": "2026-12-11T15:11:27.161402+00:00"}
+{"tc_id": "US01-TC01", "ma_buoc": "03", "mo_ta": "answer-required-question", "status": "PASS", "screenshot": "minh_chung/US01-TC01/03_answer-required-question.png", "error": null, "timestamp": "2026-12-11T15:11:27.433766+00:00"}
+{"tc_id": "US01-TC01", "ma_buoc": "04", "mo_ta": "register-account", "status": "PASS", "screenshot": "minh_chung/US01-TC01/04_register-account.png", "error": null, "timestamp": "2026-12-11T15:11:27.745499+00:00"}
+{"tc_id": "US01-TC01", "ma_buoc": "05", "mo_ta": "complete-profile-submit", "status": "PASS", "screenshot": "minh_chung/US01-TC01/05_complete-profile-submit.png", "error": null, "timestamp": "2026-12-11T15:11:28.160133+00:00"}
+{"tc_id": "US01-TC01", "ma_buoc": "06", "mo_ta": "verify-email", "status": "PASS", "screenshot": "minh_chung/US01-TC01/06_verify-email.png", "error": null, "timestamp": "2026-12-11T15:11:28.422022+00:00"}
+{"tc_id": "US01-TC01", "ma_buoc": "07", "mo_ta": "proposal-submitted", "status": "PASS", "screenshot": "minh_chung/US01-TC01/07_proposal-submitted.png", "error": null, "timestamp": "2026-12-11T15:11:28.456355+00:00"}

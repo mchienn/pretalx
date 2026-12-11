@@ -1,0 +1,2 @@
+{"tc_id": "US01-TC07", "ma_buoc": "00", "mo_ta": "precondition", "status": "PASS", "screenshot": "minh_chung/US01-TC07/00_precondition.png", "error": null, "timestamp": "2026-12-11T15:11:38.418916+00:00"}
+{"tc_id": "US01-TC07", "ma_buoc": "01", "mo_ta": "title-too-long-error", "status": "PASS", "screenshot": "minh_chung/US01-TC07/01_title-too-long-error.png", "error": null, "timestamp": "2026-12-11T15:11:39.268693+00:00"}
