@@ -1,6 +1,6 @@
 # Báo cáo kiểm thử hệ thống — Pretalx (US-01)
 
-- **Thời điểm lập báo cáo:** 2026-12-11 22:42 (+07:00)
+- **Thời điểm cập nhật báo cáo:** 2026-12-12 11:38 (+07:00)
 - **Phạm vi:** US-01 — Diễn giả gửi và quản lý đề xuất qua CfP.
 - **Baseline:** S1b vẫn **Chờ duyệt**. Việc chạy kiểm thử trước khi duyệt được thực hiện theo yêu cầu của người dùng; kết quả này không thay thế chữ ký duyệt.
 - **Căn cứ chi tiết:** [Bộ ca kiểm thử chung](./bo_test_he_thong.md), [CSV kết quả chung](./bo_test_he_thong.csv), [ma trận truy vết chung](./ma_tran_truy_vet.csv), [bảng quyết định chung](./bang_quyet_dinh.csv).
@@ -41,26 +41,26 @@ Suite tự động hoàn thành trong **21.168 giây**. Có **37 bước** đư�
 
 Đã thực hiện đủ 11 ca trên giao diện local. Kết quả được xác nhận bằng thông báo, trạng thái và nội dung form thực tế:
 
-| Mã ca | Kết quả quan sát thủ công | Kết quả |
-|---|---|---|
-| `US01-TC01` | Khách đăng ký, xác nhận email từ liên kết xác minh; proposal hiển thị `submitted`. | **Pass** |
-| `US01-TC02` | `speaker@st.test` gửi proposal; hiển thị `submitted` và thư xác nhận trong Your Emails. | **Pass** |
-| `US01-TC03` | Draft được mở lại, hoàn tất wizard và gửi; hiển thị `submitted`. | **Pass** |
-| `US01-TC04` | Để trống title và tiếp tục; vẫn ở bước thông tin, trường title báo thiếu giá trị bắt buộc. | **Pass** |
-| `US01-TC05` | Để trống Experience level và tiếp tục; vẫn ở bước câu hỏi, trường radio có `valueMissing=true`. | **Pass** |
-| `US01-TC06` | Cấu hình `title_max_80()`; nhập title đúng 80 ký tự (UI `80/80`), gửi thành công ở trạng thái `submitted`. | **Pass** |
-| `US01-TC07` | Nhập 81 ký tự; UI hiện `81/80`, báo “Please write at most 80 characters. You wrote 81 characters.” và không chuyển bước. | **Pass** |
-| `US01-TC08` | Mở CfP đã đóng không có code; bị chặn và hiển thị “Proposals are closed”. | **Pass** |
-| `US01-TC09` | Dùng `STACCESS`, đăng ký guest mới, xác minh `manual.tc09@st.test`; proposal hiển thị `in review`. | **Pass** |
-| `US01-TC10` | Sửa title P1; thông báo thay đổi đã lưu và trạng thái vẫn `submitted`. Đã khôi phục title ban đầu trước TC11. | **Pass** |
-| `US01-TC11` | Xác nhận rút P1; thông báo thành công, trạng thái hiển thị `withdrawn`. | **Pass** |
+| Mã ca | Kết quả quan sát thủ công | Kết quả | Minh chứng thủ công |
+|---|---|---|---|
+| `US01-TC01` | Đăng ký `speaker.new.manual@st.test`, xác minh email; `US01 Guest Proposal Manual 2026` hiển thị `submitted`. | **Pass** | `minh_chung_thu_cong/US01-TC01/07_proposal-submitted.png` |
+| `US01-TC02` | `speaker@st.test` gửi `US01 Existing Speaker Manual`; đề xuất hiển thị `submitted`, thư xác nhận có trong Your Emails. | **Pass** | `minh_chung_thu_cong/US01-TC02/05_check-submission-and-mail.png` |
+| `US01-TC03` | Lưu `US01 Draft Proposal Manual` thành draft, mở lại và gửi; trạng thái chuyển thành `submitted`. | **Pass** | `minh_chung_thu_cong/US01-TC03/05_check-submitted.png` |
+| `US01-TC04` | Bỏ trống title và tiếp tục; vẫn ở bước thông tin, không gửi đề xuất. | **Pass** | `minh_chung_thu_cong/US01-TC04/02_title-required-error.png` |
+| `US01-TC05` | Bỏ trống Experience level và tiếp tục; vẫn ở bước câu hỏi, không gửi đề xuất. | **Pass** | `minh_chung_thu_cong/US01-TC05/02_required-answer-error.png` |
+| `US01-TC06` | Title 80 ký tự được chấp nhận; đề xuất xuất hiện với trạng thái `submitted`. | **Pass** | `minh_chung_thu_cong/US01-TC06/02_submit-max-title.png` |
+| `US01-TC07` | Title 81 ký tự bị chặn; UI báo “Please write at most 80 characters. You wrote 81 characters.” | **Pass** | `minh_chung_thu_cong/US01-TC07/01_title-too-long-error.png` |
+| `US01-TC08` | Mở CfP đã đóng không có access code; UI chặn và hiển thị “Proposals are closed”. | **Pass** | `minh_chung_thu_cong/US01-TC08/01_closed-cfp-blocked.png` |
+| `US01-TC09` | Dùng `STACCESS`, xác minh `manual.tc09.run@st.test`; đề xuất hiển thị `in review`. | **Pass** | `minh_chung_thu_cong/US01-TC09/04_submit-with-code.png` |
+| `US01-TC10` | Sửa P1 thành `P1 Manual US01 Edit`; UI báo lưu thành công và trạng thái vẫn `submitted`. | **Pass** | `minh_chung_thu_cong/US01-TC10/03_verify-edited-proposal.png` |
+| `US01-TC11` | Xác nhận rút P1; UI báo đã rút và trạng thái hiển thị `withdrawn`. | **Pass** | `minh_chung_thu_cong/US01-TC11/03_verify-withdrawn.png` |
 
-**Tổng kết thủ công: 11/11 đạt, 0 không đạt, 0 chưa chạy.** Không lưu ảnh riêng cho lần chạy thủ công; ảnh trong thư mục minh chứng là do suite tự động tạo. Chi tiết từng bước và quan sát được cập nhật trong mục US-01 của [bộ ca kiểm thử chung](./bo_test_he_thong.md).
+**Tổng kết thủ công: 11/11 đạt, 0 không đạt, 0 chưa chạy.** [CSV chạy thủ công chung](./chay_thu_cong.csv) có một bản ghi cho bước cuối của mỗi ca. Ảnh trong `minh_chung_thu_cong/US01-TC01` đến `US01-TC11` là ảnh chụp thủ công ở trạng thái kết quả cuối ca; không phải ảnh do suite tự động tạo và không bao phủ riêng từng bước. Chi tiết bước kiểm thử nằm trong [bộ ca kiểm thử chung](./bo_test_he_thong.md).
 
 ## 5. Đánh giá và giới hạn
 
 - **Tự động:** 11/11 ca đạt, bao phủ 11 quy tắc R1–R11 và các AC/BR được ánh xạ trong ma trận truy vết.
-- **Thủ công:** 11/11 ca đạt; không có ca chưa chạy.
+- **Thủ công:** lượt chạy lại ngày 2026-12-12 đạt 11/11 ca; mỗi ca có một ảnh kết quả cuối ca trong thư mục minh chứng thủ công.
 - **Quan sát cần lưu ý:** Với `stclosed`, giao diện hiển thị `in review` sau khi gửi bằng access code. Kết quả TC09 ghi đúng nhãn quan sát được trên UI; cần giữ điểm này khi thành viên duyệt baseline.
 - **Phạm vi kết luận:** Chỉ kết luận về các ca chức năng US-01 đã nêu. Không suy rộng sang US-02, US-03, US-04 hoặc chất lượng phi chức năng.
 - **Duyệt:** Báo cáo không xác nhận baseline đã được reviewer duyệt; trạng thái S1b trong [US-01](./user_stories/US-01.md) vẫn chờ duyệt.

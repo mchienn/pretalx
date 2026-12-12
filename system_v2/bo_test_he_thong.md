@@ -4,6 +4,8 @@
 
 Phạm vi: 11 ca kiểm thử của US-01. Baseline S1b vẫn **Chờ duyệt**; người dùng cho phép triển khai và chạy thử trước khi duyệt. Suite Playwright đạt **11/11 ca**; kiểm thử thủ công trên giao diện cũng đạt **11/11 ca**.
 
+Lượt chạy thủ công được thực hiện lại trên giao diện local ngày 2026-12-12. Kết quả từng ca và ảnh chụp kết quả cuối ca được ghi trong `chay_thu_cong.csv` và `minh_chung_thu_cong/US01-TC01` đến `US01-TC11`; ảnh thủ công không thay thế ảnh tự động trong `minh_chung/`.
+
 ### 1. Bảng quyết định của US-01
 
 `R1`–`R11` bao phủ các nhánh trong 7 kịch bản. `title_max_80()` đã được thêm vào `tien_dieu_kien.py` và áp dụng riêng cho TC06/TC07. Mức 80 là cấu hình dữ liệu kiểm thử, không phải giới hạn mặc định của sản phẩm; baseline vẫn chờ duyệt.
