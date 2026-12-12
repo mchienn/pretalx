@@ -1,0 +1,3 @@
+{"tc_id": "US01-TC11", "ma_buoc": "01", "mo_ta": "open-submission", "status": "PASS", "screenshot": "minh_chung/US01-TC11/01_open-submission.png", "error": null, "timestamp": "2026-12-11T15:11:43.024772+00:00"}
+{"tc_id": "US01-TC11", "ma_buoc": "02", "mo_ta": "confirm-withdraw", "status": "PASS", "screenshot": "minh_chung/US01-TC11/02_confirm-withdraw.png", "error": null, "timestamp": "2026-12-11T15:11:43.311045+00:00"}
+{"tc_id": "US01-TC11", "ma_buoc": "03", "mo_ta": "verify-withdrawn", "status": "PASS", "screenshot": "minh_chung/US01-TC11/03_verify-withdrawn.png", "error": null, "timestamp": "2026-12-11T15:11:43.356959+00:00"}

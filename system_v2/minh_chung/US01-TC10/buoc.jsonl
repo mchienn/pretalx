@@ -1,0 +1,3 @@
+{"tc_id": "US01-TC10", "ma_buoc": "01", "mo_ta": "open-proposals", "status": "PASS", "screenshot": "minh_chung/US01-TC10/01_open-proposals.png", "error": null, "timestamp": "2026-12-11T15:11:41.542301+00:00"}
+{"tc_id": "US01-TC10", "ma_buoc": "02", "mo_ta": "edit-title", "status": "PASS", "screenshot": "minh_chung/US01-TC10/02_edit-title.png", "error": null, "timestamp": "2026-12-11T15:11:42.124644+00:00"}
+{"tc_id": "US01-TC10", "ma_buoc": "03", "mo_ta": "verify-edited-proposal", "status": "PASS", "screenshot": "minh_chung/US01-TC10/03_verify-edited-proposal.png", "error": null, "timestamp": "2026-12-11T15:11:42.240100+00:00"}

@@ -1,0 +1,2 @@
+{"tc_id": "US01-TC05", "ma_buoc": "01", "mo_ta": "open-required-question", "status": "PASS", "screenshot": "minh_chung/US01-TC05/01_open-required-question.png", "error": null, "timestamp": "2026-12-11T15:11:33.994541+00:00"}
+{"tc_id": "US01-TC05", "ma_buoc": "02", "mo_ta": "required-answer-error", "status": "PASS", "screenshot": "minh_chung/US01-TC05/02_required-answer-error.png", "error": null, "timestamp": "2026-12-11T15:11:34.082471+00:00"}

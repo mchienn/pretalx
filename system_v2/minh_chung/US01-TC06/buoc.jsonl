@@ -1,0 +1,3 @@
+{"tc_id": "US01-TC06", "ma_buoc": "00", "mo_ta": "precondition", "status": "PASS", "screenshot": "minh_chung/US01-TC06/00_precondition.png", "error": null, "timestamp": "2026-12-11T15:11:35.603157+00:00"}
+{"tc_id": "US01-TC06", "ma_buoc": "01", "mo_ta": "fill-max-title", "status": "PASS", "screenshot": "minh_chung/US01-TC06/01_fill-max-title.png", "error": null, "timestamp": "2026-12-11T15:11:36.458768+00:00"}
+{"tc_id": "US01-TC06", "ma_buoc": "02", "mo_ta": "submit-max-title", "status": "PASS", "screenshot": "minh_chung/US01-TC06/02_submit-max-title.png", "error": null, "timestamp": "2026-12-11T15:11:36.958377+00:00"}

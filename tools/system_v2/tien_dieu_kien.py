@@ -72,6 +72,24 @@ def pha_chi_phan_cong() -> None:
         phase.save()
 
 
+def title_max_80() -> None:
+    """US-01 S4: Configure an 80-character title limit on stconf."""
+    from django_scopes import scopes_disabled
+    from pretalx.event.models import Event
+    from pretalx.submission.models.cfp import default_fields
+
+    with scopes_disabled():
+        cfp = Event.objects.get(slug="stconf").cfp
+        fields = dict(cfp.fields)
+        fields["title"] = {
+            **default_fields()["title"],
+            **fields.get("title", {}),
+            "max_length": 80,
+        }
+        cfp.fields = fields
+        cfp.save(update_fields=["fields"])
+
+
 def p7_da_xep_gio() -> None:
     """US-04 S2: Assign Hall A and time slot to confirmed submission P7 in WIP schedule."""
     from django.utils.timezone import make_aware
@@ -152,6 +170,7 @@ FUNCTIONS = {
     "p1_da_cham": p1_da_cham,
     "pha_selection_hoat_dong": pha_selection_hoat_dong,
     "pha_chi_phan_cong": pha_chi_phan_cong,
+    "title_max_80": title_max_80,
     "p7_da_xep_gio": p7_da_xep_gio,
     "p8_accepted_da_xep_gio": p8_accepted_da_xep_gio,
     "p1_da_chap_nhan_chua_gui_thu": p1_da_chap_nhan_chua_gui_thu,

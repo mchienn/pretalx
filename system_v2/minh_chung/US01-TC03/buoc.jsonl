@@ -1,0 +1,5 @@
+{"tc_id": "US01-TC03", "ma_buoc": "01", "mo_ta": "start-submission", "status": "PASS", "screenshot": "minh_chung/US01-TC03/01_start-submission.png", "error": null, "timestamp": "2026-12-11T15:11:30.863081+00:00"}
+{"tc_id": "US01-TC03", "ma_buoc": "02", "mo_ta": "save-draft", "status": "PASS", "screenshot": "minh_chung/US01-TC03/02_save-draft.png", "error": null, "timestamp": "2026-12-11T15:11:31.093329+00:00"}
+{"tc_id": "US01-TC03", "ma_buoc": "03", "mo_ta": "draft-listed", "status": "PASS", "screenshot": "minh_chung/US01-TC03/03_draft-listed.png", "error": null, "timestamp": "2026-12-11T15:11:31.141915+00:00"}
+{"tc_id": "US01-TC03", "ma_buoc": "04", "mo_ta": "submit-draft", "status": "PASS", "screenshot": "minh_chung/US01-TC03/04_submit-draft.png", "error": null, "timestamp": "2026-12-11T15:11:32.213529+00:00"}
+{"tc_id": "US01-TC03", "ma_buoc": "05", "mo_ta": "check-submitted", "status": "PASS", "screenshot": "minh_chung/US01-TC03/05_check-submitted.png", "error": null, "timestamp": "2026-12-11T15:11:32.258442+00:00"}
