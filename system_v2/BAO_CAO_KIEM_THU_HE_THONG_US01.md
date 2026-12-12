@@ -3,7 +3,7 @@
 - **Thời điểm lập báo cáo:** 2026-12-11 22:42 (+07:00)
 - **Phạm vi:** US-01 — Diễn giả gửi và quản lý đề xuất qua CfP.
 - **Baseline:** S1b vẫn **Chờ duyệt**. Việc chạy kiểm thử trước khi duyệt được thực hiện theo yêu cầu của người dùng; kết quả này không thay thế chữ ký duyệt.
-- **Căn cứ chi tiết:** [Bộ ca kiểm thử US-01](./bo_test_he_thong_US01.md), [CSV kết quả](./bo_test_he_thong_US01.csv), [ma trận truy vết](./ma_tran_truy_vet_US01.csv), [bảng quyết định](./bang_quyet_dinh_US01.csv).
+- **Căn cứ chi tiết:** [Bộ ca kiểm thử chung](./bo_test_he_thong.md), [CSV kết quả chung](./bo_test_he_thong.csv), [ma trận truy vết chung](./ma_tran_truy_vet.csv), [bảng quyết định chung](./bang_quyet_dinh.csv).
 
 ## 1. Tóm tắt kết quả
 
@@ -55,7 +55,7 @@ Suite tự động hoàn thành trong **21.168 giây**. Có **37 bước** đư�
 | `US01-TC10` | Sửa title P1; thông báo thay đổi đã lưu và trạng thái vẫn `submitted`. Đã khôi phục title ban đầu trước TC11. | **Pass** |
 | `US01-TC11` | Xác nhận rút P1; thông báo thành công, trạng thái hiển thị `withdrawn`. | **Pass** |
 
-**Tổng kết thủ công: 11/11 đạt, 0 không đạt, 0 chưa chạy.** Không lưu ảnh riêng cho lần chạy thủ công; ảnh trong thư mục minh chứng là do suite tự động tạo. Chi tiết từng bước và quan sát được cập nhật trong [bộ ca US-01](./bo_test_he_thong_US01.md).
+**Tổng kết thủ công: 11/11 đạt, 0 không đạt, 0 chưa chạy.** Không lưu ảnh riêng cho lần chạy thủ công; ảnh trong thư mục minh chứng là do suite tự động tạo. Chi tiết từng bước và quan sát được cập nhật trong mục US-01 của [bộ ca kiểm thử chung](./bo_test_he_thong.md).
 
 ## 5. Đánh giá và giới hạn
 
