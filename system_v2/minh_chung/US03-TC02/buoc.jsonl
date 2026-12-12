@@ -1,3 +1,3 @@
-{"tc_id": "US03-TC02", "ma_buoc": "00", "mo_ta": "trang-thai-xuat-phat", "status": "PASS", "screenshot": "minh_chung/US03-TC02/00_trang-thai-xuat-phat.png", "error": null, "timestamp": "2026-12-11T15:44:53.319335+00:00"}
-{"tc_id": "US03-TC02", "ma_buoc": "01", "mo_ta": "tu-choi-de-xuat", "status": "PASS", "screenshot": "minh_chung/US03-TC02/01_tu-choi-de-xuat.png", "error": null, "timestamp": "2026-12-11T15:44:54.434295+00:00"}
-{"tc_id": "US03-TC02", "ma_buoc": "02", "mo_ta": "kiem-tra-outbox-tu-choi", "status": "PASS", "screenshot": "minh_chung/US03-TC02/02_kiem-tra-outbox-tu-choi.png", "error": null, "timestamp": "2026-12-11T15:44:54.794745+00:00"}
+{"tc_id": "US03-TC02", "ma_buoc": "00", "mo_ta": "trang-thai-xuat-phat", "status": "PASS", "screenshot": "minh_chung/US03-TC02/00_trang-thai-xuat-phat.png", "error": null, "timestamp": "2026-12-12T10:59:41.328612+00:00"}
+{"tc_id": "US03-TC02", "ma_buoc": "01", "mo_ta": "tu-choi-de-xuat", "status": "PASS", "screenshot": "minh_chung/US03-TC02/01_tu-choi-de-xuat.png", "error": null, "timestamp": "2026-12-12T10:59:42.907327+00:00"}
+{"tc_id": "US03-TC02", "ma_buoc": "02", "mo_ta": "kiem-tra-outbox-tu-choi", "status": "PASS", "screenshot": "minh_chung/US03-TC02/02_kiem-tra-outbox-tu-choi.png", "error": null, "timestamp": "2026-12-12T10:59:43.405360+00:00"}

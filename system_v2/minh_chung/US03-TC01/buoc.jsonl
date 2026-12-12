@@ -1,5 +1,5 @@
-{"tc_id": "US03-TC01", "ma_buoc": "00", "mo_ta": "trang-thai-xuat-phat", "status": "PASS", "screenshot": "minh_chung/US03-TC01/00_trang-thai-xuat-phat.png", "error": null, "timestamp": "2026-12-11T15:44:47.458620+00:00"}
-{"tc_id": "US03-TC01", "ma_buoc": "01", "mo_ta": "chap-nhan-de-xuat", "status": "PASS", "screenshot": "minh_chung/US03-TC01/01_chap-nhan-de-xuat.png", "error": null, "timestamp": "2026-12-11T15:44:48.869032+00:00"}
-{"tc_id": "US03-TC01", "ma_buoc": "02", "mo_ta": "kiem-tra-outbox-nhap", "status": "PASS", "screenshot": "minh_chung/US03-TC01/02_kiem-tra-outbox-nhap.png", "error": null, "timestamp": "2026-12-11T15:44:49.262287+00:00"}
-{"tc_id": "US03-TC01", "ma_buoc": "03", "mo_ta": "gui-thu-outbox", "status": "PASS", "screenshot": "minh_chung/US03-TC01/03_gui-thu-outbox.png", "error": null, "timestamp": "2026-12-11T15:44:51.430045+00:00"}
-{"tc_id": "US03-TC01", "ma_buoc": "04", "mo_ta": "dien-gia-thay-thu", "status": "PASS", "screenshot": "minh_chung/US03-TC01/04_dien-gia-thay-thu.png", "error": null, "timestamp": "2026-12-11T15:44:52.178070+00:00"}
+{"tc_id": "US03-TC01", "ma_buoc": "00", "mo_ta": "trang-thai-xuat-phat", "status": "PASS", "screenshot": "minh_chung/US03-TC01/00_trang-thai-xuat-phat.png", "error": null, "timestamp": "2026-12-12T10:59:32.401797+00:00"}
+{"tc_id": "US03-TC01", "ma_buoc": "01", "mo_ta": "chap-nhan-de-xuat", "status": "PASS", "screenshot": "minh_chung/US03-TC01/01_chap-nhan-de-xuat.png", "error": null, "timestamp": "2026-12-12T10:59:34.859359+00:00"}
+{"tc_id": "US03-TC01", "ma_buoc": "02", "mo_ta": "kiem-tra-outbox-nhap", "status": "PASS", "screenshot": "minh_chung/US03-TC01/02_kiem-tra-outbox-nhap.png", "error": null, "timestamp": "2026-12-12T10:59:35.422339+00:00"}
+{"tc_id": "US03-TC01", "ma_buoc": "03", "mo_ta": "gui-thu-outbox", "status": "PASS", "screenshot": "minh_chung/US03-TC01/03_gui-thu-outbox.png", "error": null, "timestamp": "2026-12-12T10:59:38.151461+00:00"}
+{"tc_id": "US03-TC01", "ma_buoc": "04", "mo_ta": "dien-gia-thay-thu", "status": "PASS", "screenshot": "minh_chung/US03-TC01/04_dien-gia-thay-thu.png", "error": null, "timestamp": "2026-12-12T10:59:39.428353+00:00"}
