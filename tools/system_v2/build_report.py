@@ -18,10 +18,10 @@ CASES_MD = SYSTEM_V2 / "bo_test_he_thong.md"
 TRACE_CSV = SYSTEM_V2 / "ma_tran_truy_vet.csv"
 DECISION_CSV = SYSTEM_V2 / "bang_quyet_dinh.csv"
 MANUAL_CSV = SYSTEM_V2 / "chay_thu_cong.csv"
-JUNIT_XML = SYSTEM_V2 / "junit.xml"
+JUNIT_XML = SYSTEM_V2 / "junit_US02.xml"
 MINH_CHUNG_DIR = SYSTEM_V2 / "minh_chung"
 KET_QUA_JSON = SYSTEM_V2 / "ket_qua.json"
-REPORT_MD = SYSTEM_V2 / "BAO_CAO_KIEM_THU_HE_THONG.md"
+REPORT_MD = SYSTEM_V2 / "BAO_CAO_KIEM_THU_US02.md"
 
 TC_FN_RE = re.compile(r"test_(US\d+)_(TC\d+)_")
 

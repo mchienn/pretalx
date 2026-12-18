@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="7" time="40.784" timestamp="2026-12-10T23:25:44.977963+07:00" hostname="LAPTOP-BSHLOELH"><testcase classname="System_v2.test_US04_lich" name="test_US04_TC01_xep_p7_wip_chua_cong_bo[chromium]" time="7.388" /><testcase classname="System_v2.test_US04_lich" name="test_US04_TC02_release_v1_va_khach_xem_lich[chromium]" time="7.743" /><testcase classname="System_v2.test_US04_lich" name="test_US04_TC03_accepted_chua_confirmed_khong_xuat_hien[chromium]" time="6.163" /><testcase classname="System_v2.test_US04_lich" name="test_US04_TC04_release_v2_va_changelog[chromium]" time="8.455" /><testcase classname="System_v2.test_US04_lich" name="test_US04_TC05a_redirect_schedule_js[chromium]" time="4.255" /><testcase classname="System_v2.test_US04_lich" name="test_US04_TC05b_redirect_schedule_nojs[chromium]" time="3.446" /><testcase classname="System_v2.test_US04_lich" name="test_US04_TC05c_redirect_talk_p7[chromium]" time="3.025"><failure message="AssertionError: Expected a successful Featured response after redirect; got HTTP 404 at http://127.0.0.1:8000/stconf/talk/QC8UZH/&#10;assert (&lt;Response url='http://127.0.0.1:8000/stconf/talk/QC8UZH/' request=&lt;Request url='http://127.0.0.1:8000/stconf/talk/QC8UZH/' method='GET'&gt;&gt; is not None and 404 == 200)&#10; +  where 404 = &lt;Response url='http://127.0.0.1:8000/stconf/talk/QC8UZH/' request=&lt;Request url='http://127.0.0.1:8000/stconf/talk/QC8UZH/' method='GET'&gt;&gt;.status">page = &lt;Page url='http://127.0.0.1:8000/stconf/talk/QC8UZH/'&gt;
+prepare_case = &lt;function prepare_case.&lt;locals&gt;.prepare at 0x000001B7E7FA45E0&gt;
+
+    def test_US04_TC05c_redirect_talk_p7(page, prepare_case):
+        case_id = "US04-TC05c"
+        case_dir = _case_start(page, prepare_case, case_id)
+        _, p7, _ = get_case_data()
+        with buoc(page, case_id, 0, "Chưa có schedule release", case_dir):
+            page.goto(BASE + "/stconf/featured/")
+            expect(page).to_have_url(re.compile(r"/stconf/featured/"))
+        with buoc(page, case_id, 1, "Trang P7 chuyển hướng", case_dir):
+&gt;           _assert_redirect_to_featured(page, p7.urls.public)
+
+System_v2\test_US04_lich.py:169: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+page = &lt;Page url='http://127.0.0.1:8000/stconf/talk/QC8UZH/'&gt;
+source_url = '/stconf/talk/QC8UZH/'
+
+    def _assert_redirect_to_featured(page, source_url):
+        response = page.goto(BASE + source_url)
+&gt;       assert response is not None and response.status == 200, (
+            f"Expected a successful Featured response after redirect; got HTTP "
+            f"{response.status if response else 'no response'} at {page.url}"
+        )
+E       AssertionError: Expected a successful Featured response after redirect; got HTTP 404 at http://127.0.0.1:8000/stconf/talk/QC8UZH/
+E       assert (&lt;Response url='http://127.0.0.1:8000/stconf/talk/QC8UZH/' request=&lt;Request url='http://127.0.0.1:8000/stconf/talk/QC8UZH/' method='GET'&gt;&gt; is not None and 404 == 200)
+E        +  where 404 = &lt;Response url='http://127.0.0.1:8000/stconf/talk/QC8UZH/' request=&lt;Request url='http://127.0.0.1:8000/stconf/talk/QC8UZH/' method='GET'&gt;&gt;.status
+
+System_v2\test_US04_lich.py:130: AssertionError</failure></testcase></testsuite></testsuites>
