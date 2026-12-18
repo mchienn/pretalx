@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 900 240">
+  <rect width="900" height="240" fill="#ffffff"/>
+  <text x="32" y="38" font-family="Arial, sans-serif" font-size="22" font-weight="bold">C4 bottom-up — B1: real leaf modules</text>
+  <rect x="70" y="90" width="330" height="76" rx="8" fill="#d9ead3" stroke="#38761d" stroke-width="2"/>
+  <text x="235" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="17">event.domain.queries.team</text>
+  <text x="235" y="149" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">user_reviewer_teams_in_event</text>
+  <rect x="500" y="90" width="330" height="76" rx="8" fill="#d9ead3" stroke="#38761d" stroke-width="2"/>
+  <text x="665" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="17">submission.models.submission</text>
+  <text x="665" y="149" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">SpeakerRole ORM relationship</text>
+  <text x="450" y="213" text-anchor="middle" font-family="Arial, sans-serif" font-size="14">Real modules and test database; no stubs or mocks</text>
+</svg>

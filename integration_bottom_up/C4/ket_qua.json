@@ -1,0 +1,56 @@
+{
+  "cluster": "C4",
+  "method": "bottom-up",
+  "test_doubles": false,
+  "custom_driver_module": false,
+  "total_cases": 15,
+  "results": {
+    "Pass": 15,
+    "Fail": 0,
+    "Skip": 0,
+    "Chưa chạy": 0
+  },
+  "by_bottom_up_step": {
+    "B1": {
+      "Pass": 2,
+      "Fail": 0,
+      "Skip": 0,
+      "Chưa chạy": 0
+    },
+    "B2": {
+      "Pass": 2,
+      "Fail": 0,
+      "Skip": 0,
+      "Chưa chạy": 0
+    },
+    "B3": {
+      "Pass": 1,
+      "Fail": 0,
+      "Skip": 0,
+      "Chưa chạy": 0
+    },
+    "B4": {
+      "Pass": 3,
+      "Fail": 0,
+      "Skip": 0,
+      "Chưa chạy": 0
+    },
+    "B5": {
+      "Pass": 7,
+      "Fail": 0,
+      "Skip": 0,
+      "Chưa chạy": 0
+    }
+  },
+  "callsite_coverage": {
+    "covered": 8,
+    "total": 8
+  },
+  "artifacts": {
+    "cases": "integration_bottom_up/C4/ca_kiem_thu.csv",
+    "results": "integration_bottom_up/C4/bo_test_tich_hop.csv",
+    "junit": "integration_bottom_up/C4/junit.xml",
+    "coverage_contexts": "integration_bottom_up/C4/coverage_contexts.json",
+    "callsite_coverage": "integration_bottom_up/C4/callsite_coverage.csv"
+  }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+  <rect width="1000" height="420" fill="#ffffff"/>
+  <text x="32" y="38" font-family="Arial, sans-serif" font-size="22" font-weight="bold">C4 bottom-up — B5: add root question queries</text>
+  <rect x="300" y="62" width="400" height="68" rx="8" fill="#fce5cd" stroke="#e69138" stroke-width="2"/>
+  <text x="500" y="103" text-anchor="middle" font-family="Arial, sans-serif" font-size="17">submission.domain.queries.question</text>
+  <rect x="42" y="202" width="270" height="66" rx="8" fill="#cfe2f3" stroke="#1155cc" stroke-width="2"/>
+  <text x="177" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="16">orga.rules</text>
+  <rect x="365" y="202" width="270" height="66" rx="8" fill="#cfe2f3" stroke="#1155cc" stroke-width="2"/>
+  <text x="500" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="16">person.rules</text>
+  <rect x="688" y="202" width="270" height="66" rx="8" fill="#cfe2f3" stroke="#1155cc" stroke-width="2"/>
+  <text x="823" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="16">person.domain.queries.profile</text>
+  <line x1="400" y1="130" x2="190" y2="194" stroke="#333333" stroke-width="2"/>
+  <line x1="500" y1="130" x2="500" y2="194" stroke="#333333" stroke-width="2"/>
+  <line x1="600" y1="130" x2="810" y2="194" stroke="#333333" stroke-width="2"/>
+  <rect x="365" y="322" width="270" height="58" rx="8" fill="#d9ead3" stroke="#38761d" stroke-width="2"/>
+  <text x="500" y="357" text-anchor="middle" font-family="Arial, sans-serif" font-size="15">real team query + SpeakerRole ORM</text>
+  <line x1="177" y1="268" x2="410" y2="322" stroke="#333333" stroke-width="2"/>
+  <line x1="500" y1="268" x2="500" y2="314" stroke="#333333" stroke-width="2"/>
+  <line x1="823" y1="268" x2="590" y2="322" stroke="#333333" stroke-width="2"/>
+</svg>

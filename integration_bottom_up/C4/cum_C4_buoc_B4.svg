@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360">
+  <rect width="1000" height="360" fill="#ffffff"/>
+  <text x="32" y="38" font-family="Arial, sans-serif" font-size="22" font-weight="bold">C4 bottom-up — B4: add profile queries</text>
+  <rect x="295" y="65" width="390" height="68" rx="8" fill="#cfe2f3" stroke="#1155cc" stroke-width="2"/>
+  <text x="490" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="17">person.domain.queries.profile</text>
+  <line x1="490" y1="133" x2="490" y2="180" stroke="#333333" stroke-width="2"/>
+  <polygon points="490,188 483,176 497,176" fill="#333333"/>
+  <rect x="295" y="194" width="390" height="66" rx="8" fill="#d9ead3" stroke="#38761d" stroke-width="2"/>
+  <text x="490" y="234" text-anchor="middle" font-family="Arial, sans-serif" font-size="16">submission.models.submission.SpeakerRole</text>
+  <rect x="32" y="194" width="220" height="66" rx="8" fill="#d9ead3" stroke="#38761d" stroke-width="2"/>
+  <text x="142" y="234" text-anchor="middle" font-family="Arial, sans-serif" font-size="15">team query + rules</text>
+  <line x1="252" y1="227" x2="286" y2="227" stroke="#333333" stroke-width="2"/>
+  <polygon points="294,227 282,220 282,234" fill="#333333"/>
+  <text x="32" y="310" font-family="Arial, sans-serif" font-size="13">Tests cover real submitter scope and SpeakerRole-based email lookup.</text>
+</svg>
