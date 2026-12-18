@@ -1,0 +1,44 @@
+{
+  "cluster": "C1",
+  "method": "bottom-up",
+  "test_doubles": false,
+  "custom_driver_module": false,
+  "total_cases": 15,
+  "results": {
+    "Pass": 14,
+    "Fail": 1,
+    "Skip": 0,
+    "Chưa chạy": 0
+  },
+  "by_bottom_up_step": {
+    "B1": {
+      "Pass": 6,
+      "Fail": 0,
+      "Skip": 0,
+      "Chưa chạy": 0
+    },
+    "B2": {
+      "Pass": 6,
+      "Fail": 1,
+      "Skip": 0,
+      "Chưa chạy": 0
+    },
+    "B3": {
+      "Pass": 2,
+      "Fail": 0,
+      "Skip": 0,
+      "Chưa chạy": 0
+    }
+  },
+  "callsite_coverage": {
+    "covered": 6,
+    "total": 6
+  },
+  "known_failure": "C1-B2-G-KQ-04 reproduces RuntimeError in send_draft when save_draft returns None.",
+  "artifacts": {
+    "cases": "integration_bottom_up/C1/bo_test_tich_hop.csv",
+    "junit": "integration_bottom_up/C1/junit.xml",
+    "coverage_contexts": "integration_bottom_up/C1/coverage_contexts.json",
+    "callsite_coverage": "integration_bottom_up/C1/callsite_coverage.csv"
+  }
+}

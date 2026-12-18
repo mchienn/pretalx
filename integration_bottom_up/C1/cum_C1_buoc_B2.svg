@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300">
+  <rect width="900" height="300" fill="#ffffff"/>
+  <text x="450" y="36" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="#17365d">C1 bottom-up — B2: ghép nghiệp vụ access code</text>
+  <g font-family="Arial" font-size="15" text-anchor="middle">
+    <g fill="#d9ead3" stroke="#38761d" stroke-width="2">
+      <rect x="34" y="105" width="142" height="76" rx="10"/><rect x="192" y="105" width="142" height="76" rx="10"/>
+      <rect x="350" y="105" width="142" height="76" rx="10"/><rect x="508" y="105" width="142" height="76" rx="10"/>
+      <rect x="666" y="105" width="198" height="76" rx="10" fill="#cfe2f3" stroke="#1155cc"/>
+    </g>
+    <text x="105" y="137">person.profile</text><text x="263" y="137">mail.render</text><text x="421" y="137">mail.queue</text><text x="579" y="137">mail.send</text>
+    <text x="765" y="137">submission.domain</text><text x="765" y="159">access_code</text>
+    <path d="M176 143 H192 M334 143 H350 M492 143 H508 M650 143 H666" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
+    <text x="450" y="231" fill="#555">IF-02…IF-06: exception, lookup, render, save, send — tất cả module dưới là mã thật.</text>
+    <text x="450" y="258" fill="#8a1c1c">Recipient rỗng có thể làm send_draft nhận mail chưa lưu; ca kỳ vọng False, lỗi hiện hữu được ghi Fail.</text>
+  </g>
+  <defs><marker id="a" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#555"/></marker></defs>
+</svg>
