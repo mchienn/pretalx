@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="440" viewBox="0 0 1380 440">
+<rect width="1380" height="440" fill="#ffffff"/>
+<text x="40" y="38" font-family="Arial, sans-serif" font-size="20" font-weight="bold">C3 bottom-up — B1: các module lá</text>
+<line x1="692.5" y1="122" x2="142.5" y2="320" stroke="#bbbbbb" stroke-width="2"/>
+<text x="421.5" y="221.0" font-family="Arial, sans-serif" font-size="12" fill="#bbbbbb">IF-11</text>
+<line x1="692.5" y1="122" x2="362.5" y2="195" stroke="#bbbbbb" stroke-width="2"/>
+<text x="531.5" y="158.5" font-family="Arial, sans-serif" font-size="12" fill="#bbbbbb">IF-10</text>
+<line x1="692.5" y1="122" x2="978.5" y2="195" stroke="#bbbbbb" stroke-width="2"/>
+<text x="839.5" y="158.5" font-family="Arial, sans-serif" font-size="12" fill="#bbbbbb">IF-12/13</text>
+<line x1="362.5" y1="247" x2="362.5" y2="320" stroke="#bbbbbb" stroke-width="2"/>
+<text x="366.5" y="283.5" font-family="Arial, sans-serif" font-size="12" fill="#bbbbbb">IF-14</text>
+<line x1="978.5" y1="247" x2="582.5" y2="320" stroke="#bbbbbb" stroke-width="2"/>
+<text x="784.5" y="283.5" font-family="Arial, sans-serif" font-size="12" fill="#bbbbbb">IF-01</text>
+<line x1="978.5" y1="247" x2="802.5" y2="320" stroke="#bbbbbb" stroke-width="2"/>
+<text x="894.5" y="283.5" font-family="Arial, sans-serif" font-size="12" fill="#bbbbbb">IF-02/03/05/06</text>
+<line x1="978.5" y1="247" x2="1022.5" y2="320" stroke="#bbbbbb" stroke-width="2"/>
+<text x="1004.5" y="283.5" font-family="Arial, sans-serif" font-size="12" fill="#bbbbbb">IF-04/09</text>
+<line x1="978.5" y1="247" x2="1242.5" y2="320" stroke="#bbbbbb" stroke-width="2"/>
+<text x="1114.5" y="283.5" font-family="Arial, sans-serif" font-size="12" fill="#bbbbbb">IF-07/08</text>
+<rect x="590.0" y="70" width="205" height="52" rx="8" fill="#eeeeee" stroke="#999999" stroke-width="2"/>
+<text x="692.5" y="93" text-anchor="middle" font-family="Arial, sans-serif" font-size="12">mail.domain.smtp</text>
+<text x="692.5" y="111" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555555">chưa lắp</text>
+<rect x="260.0" y="195" width="205" height="52" rx="8" fill="#eeeeee" stroke="#999999" stroke-width="2"/>
+<text x="362.5" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="12">mail.smtp</text>
+<text x="362.5" y="236" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555555">chưa lắp</text>
+<rect x="876.0" y="195" width="205" height="52" rx="8" fill="#eeeeee" stroke="#999999" stroke-width="2"/>
+<text x="978.5" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="12">mail.domain.render</text>
+<text x="978.5" y="236" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555555">chưa lắp</text>
+<rect x="40.0" y="320" width="205" height="52" rx="8" fill="#cfe2f3" stroke="#1155cc" stroke-width="2"/>
+<text x="142.5" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="12">common.exceptions</text>
+<text x="142.5" y="361" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555555">thêm ở bước này</text>
+<rect x="260.0" y="320" width="205" height="52" rx="8" fill="#cfe2f3" stroke="#1155cc" stroke-width="2"/>
+<text x="362.5" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="12">common.ssrf</text>
+<text x="362.5" y="361" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555555">thêm ở bước này</text>
+<rect x="480.0" y="320" width="205" height="52" rx="8" fill="#cfe2f3" stroke="#1155cc" stroke-width="2"/>
+<text x="582.5" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="12">mail.domain.context</text>
+<text x="582.5" y="361" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555555">thêm ở bước này</text>
+<rect x="700.0" y="320" width="205" height="52" rx="8" fill="#cfe2f3" stroke="#1155cc" stroke-width="2"/>
+<text x="802.5" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="12">common.text.formatting</text>
+<text x="802.5" y="361" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555555">thêm ở bước này</text>
+<rect x="920.0" y="320" width="205" height="52" rx="8" fill="#cfe2f3" stroke="#1155cc" stroke-width="2"/>
+<text x="1022.5" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="12">common.templatetags.rich_text</text>
+<text x="1022.5" y="361" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555555">thêm ở bước này</text>
+<rect x="1140.0" y="320" width="205" height="52" rx="8" fill="#cfe2f3" stroke="#1155cc" stroke-width="2"/>
+<text x="1242.5" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="12">mail.models</text>
+<text x="1242.5" y="361" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555555">thêm ở bước này</text>
+<text x="40" y="420" font-family="Arial, sans-serif" font-size="13">Không có stub: module chưa lắp không tham gia lượt chạy; driver (pytest) gọi module vừa thêm.</text>
+</svg>
