@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420">
+<rect width="1100" height="420" fill="#ffffff"/>
+<text x="40" y="38" font-family="Arial, sans-serif" font-size="20" font-weight="bold">C2 bottom-up — B3: + person.domain.user</text>
+<line x1="560.0" y1="122" x2="350.0" y2="190" stroke="#bbbbbb" stroke-width="2"/>
+<text x="459.0" y="156.0" font-family="Arial, sans-serif" font-size="12" fill="#bbbbbb">IF-01</text>
+<line x1="560.0" y1="122" x2="770.0" y2="190" stroke="#bbbbbb" stroke-width="2"/>
+<text x="669.0" y="156.0" font-family="Arial, sans-serif" font-size="12" fill="#bbbbbb">IF-02</text>
+<line x1="350.0" y1="242" x2="140.0" y2="310" stroke="#333333" stroke-width="2"/>
+<text x="249.0" y="276.0" font-family="Arial, sans-serif" font-size="12" fill="#333333">IF-03/04/05</text>
+<line x1="770.0" y1="242" x2="980.0" y2="310" stroke="#333333" stroke-width="2"/>
+<text x="879.0" y="276.0" font-family="Arial, sans-serif" font-size="12" fill="#333333">IF-06/09</text>
+<line x1="770.0" y1="242" x2="560.0" y2="310" stroke="#333333" stroke-width="2"/>
+<text x="669.0" y="276.0" font-family="Arial, sans-serif" font-size="12" fill="#333333">IF-07</text>
+<line x1="770.0" y1="242" x2="770.0" y2="310" stroke="#333333" stroke-width="2"/>
+<text x="774.0" y="276.0" font-family="Arial, sans-serif" font-size="12" fill="#333333">IF-08</text>
+<line x1="770.0" y1="242" x2="350.0" y2="310" stroke="#333333" stroke-width="2"/>
+<text x="564.0" y="276.0" font-family="Arial, sans-serif" font-size="12" fill="#333333">IF-10/11</text>
+<rect x="460" y="70" width="200" height="52" rx="8" fill="#eeeeee" stroke="#999999" stroke-width="2"/>
+<text x="560.0" y="93" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">cfp.views.auth</text>
+<text x="560.0" y="111" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555555">chưa lắp</text>
+<rect x="250" y="190" width="200" height="52" rx="8" fill="#d9ead3" stroke="#38761d" stroke-width="2"/>
+<text x="350.0" y="213" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">common.views.redirect</text>
+<text x="350.0" y="231" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555555">thật, đã lắp</text>
+<rect x="670" y="190" width="200" height="52" rx="8" fill="#cfe2f3" stroke="#1155cc" stroke-width="2"/>
+<text x="770.0" y="213" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">person.domain.user</text>
+<text x="770.0" y="231" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555555">thêm ở bước này</text>
+<rect x="40" y="310" width="200" height="52" rx="8" fill="#d9ead3" stroke="#38761d" stroke-width="2"/>
+<text x="140.0" y="333" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">common.views.helpers</text>
+<text x="140.0" y="351" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555555">thật, đã lắp</text>
+<rect x="250" y="310" width="200" height="52" rx="8" fill="#d9ead3" stroke="#38761d" stroke-width="2"/>
+<text x="350.0" y="333" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">mail.domain.send</text>
+<text x="350.0" y="351" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555555">thật, đã lắp</text>
+<rect x="460" y="310" width="200" height="52" rx="8" fill="#d9ead3" stroke="#38761d" stroke-width="2"/>
+<text x="560.0" y="333" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">common.exceptions</text>
+<text x="560.0" y="351" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555555">thật, đã lắp</text>
+<rect x="670" y="310" width="200" height="52" rx="8" fill="#d9ead3" stroke="#38761d" stroke-width="2"/>
+<text x="770.0" y="333" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">common.domain.queries.log</text>
+<text x="770.0" y="351" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555555">thật, đã lắp</text>
+<rect x="880" y="310" width="200" height="52" rx="8" fill="#d9ead3" stroke="#38761d" stroke-width="2"/>
+<text x="980.0" y="333" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">person.signals</text>
+<text x="980.0" y="351" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#555555">thật, đã lắp</text>
+<text x="40" y="400" font-family="Arial, sans-serif" font-size="13">Không có stub: module chưa lắp không tham gia lượt chạy; driver (pytest) gọi module vừa thêm.</text>
+</svg>
